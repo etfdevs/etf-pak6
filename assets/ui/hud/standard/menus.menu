@@ -1,0 +1,675 @@
+#include "ui/menudef.h"
+
+{
+	menuDef {
+		name "menubox_specteam"
+		fullScreen MENU_FALSE				
+		rect 40 90 200 212
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 30 28 184 20
+			visible MENU_TRUE
+			decoration
+			textalign ITEM_ALIGN_LEFT
+			textscale .4
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Join a team"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(56, 0)
+		FORT_MENU_ITEM_NUMBER(56, 0)
+		FORT_MENU_ITEM_RIGHT( 56, 0)
+
+		FORT_MENU_ITEM_OPTION(75, 1)
+		FORT_MENU_ITEM_NUMBER(75, 1)
+		FORT_MENU_ITEM_RIGHT( 75, 1)
+
+		FORT_MENU_ITEM_OPTION(94, 2)
+		FORT_MENU_ITEM_NUMBER(94, 2)
+		FORT_MENU_ITEM_RIGHT( 94, 2)
+
+		FORT_MENU_ITEM_OPTION(113, 3)
+		FORT_MENU_ITEM_NUMBER(113, 3)
+		FORT_MENU_ITEM_RIGHT( 113, 3)
+
+		FORT_MENU_ITEM_OPTION(152, 4)
+		FORT_MENU_ITEM_NUMBER(152, 4)
+
+		FORT_MENU_ITEM_OPTION(171, 5)
+		FORT_MENU_ITEM_NUMBER(171, 5)
+	}
+
+	menuDef {
+		name "menubox_specopts"
+		fullScreen MENU_FALSE				
+		rect 50 90 224 292
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect -10 13 208 20
+			visible MENU_TRUE
+			decoration
+			textscale .4
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Spectator Modes"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		itemDef {
+			rect 10 38 208 20
+			visible MENU_TRUE
+			decoration
+			textscale .3
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Third Person"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		itemDef {
+			rect 10 148 208 20
+			visible MENU_TRUE
+			decoration
+			textscale .3
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "First Person"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(56, 0)
+		FORT_MENU_ITEM_NUMBER(56, 0)
+
+		FORT_MENU_ITEM_OPTION(75, 1)
+		FORT_MENU_ITEM_NUMBER(75, 1)
+
+		FORT_MENU_ITEM_OPTION(94, 2)
+		FORT_MENU_ITEM_NUMBER(94, 2)
+
+		FORT_MENU_ITEM_OPTION(113, 3)
+		FORT_MENU_ITEM_NUMBER(113, 3)
+
+
+		FORT_MENU_ITEM_OPTION(166, 4)
+		FORT_MENU_ITEM_NUMBER(166, 4)
+
+		FORT_MENU_ITEM_OPTION(185, 5)
+		FORT_MENU_ITEM_NUMBER(185, 5)
+
+		FORT_MENU_ITEM_OPTION(204, 6)
+		FORT_MENU_ITEM_NUMBER(204, 6)
+
+		FORT_MENU_ITEM_OPTION(223, 7)
+		FORT_MENU_ITEM_NUMBER(223, 7)
+
+
+		FORT_MENU_ITEM_OPTION(260, 9)
+		FORT_MENU_ITEM_NUMBER(260, 9)
+	}
+
+	menuDef {
+		name "menubox_changeclass"
+		fullScreen MENU_FALSE				
+		rect 45 70 184 272
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 40 16 168 20
+			visible MENU_TRUE
+			decoration
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 84
+			textaligny 12
+			textscale .45
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Choose Class"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(	56, 0)
+		FORT_MENU_ITEM_NUMBER(	56, 0)
+		FORT_MENU_ITEM_RIGHT(	56, 0)
+
+		FORT_MENU_ITEM_OPTION(	72, 1)
+		FORT_MENU_ITEM_NUMBER(	72, 1)
+		FORT_MENU_ITEM_RIGHT(	72, 1)
+
+		FORT_MENU_ITEM_OPTION(	88, 2)
+		FORT_MENU_ITEM_NUMBER(	88, 2)
+		FORT_MENU_ITEM_RIGHT(	88, 2)
+
+		FORT_MENU_ITEM_OPTION(	104, 3)
+		FORT_MENU_ITEM_NUMBER(	104, 3)
+		FORT_MENU_ITEM_RIGHT(	104, 3)
+
+		FORT_MENU_ITEM_OPTION(	120, 4)
+		FORT_MENU_ITEM_NUMBER(	120, 4)
+		FORT_MENU_ITEM_RIGHT(	120, 4)
+
+		FORT_MENU_ITEM_OPTION(	136, 5)
+		FORT_MENU_ITEM_NUMBER(	136, 5)
+		FORT_MENU_ITEM_RIGHT(	136, 5)
+
+		FORT_MENU_ITEM_OPTION(	152, 6)
+		FORT_MENU_ITEM_NUMBER(	152, 6)
+		FORT_MENU_ITEM_RIGHT(	152, 6)
+
+		FORT_MENU_ITEM_OPTION(	168, 7)
+		FORT_MENU_ITEM_NUMBER(	168, 7)
+		FORT_MENU_ITEM_RIGHT(	168, 7)
+
+		FORT_MENU_ITEM_OPTION(	184, 8)
+		FORT_MENU_ITEM_NUMBER(	184, 8)
+		FORT_MENU_ITEM_RIGHT(	184, 8)
+
+		FORT_MENU_ITEM_OPTION(	200, 9)
+		FORT_MENU_ITEM_NUMBER(	200, 9)
+		FORT_MENU_ITEM_RIGHT(	200, 9)
+	}
+
+	menuDef {
+		name "menubox_changeteam"
+		fullScreen MENU_FALSE				
+		rect 20 90 200 236
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 8 16 168 20
+			visible MENU_TRUE
+			decoration
+			textalign ITEM_ALIGN_CENTER
+			textalignx 84
+			textaligny 12
+			textscale .33
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Choose Team"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(56, 0)
+		FORT_MENU_ITEM_NUMBER(56, 0)
+		FORT_MENU_ITEM_RIGHT( 56, 0)
+
+		FORT_MENU_ITEM_OPTION(80, 1)
+		FORT_MENU_ITEM_NUMBER(80, 1)
+		FORT_MENU_ITEM_RIGHT( 80, 1)
+
+		FORT_MENU_ITEM_OPTION(104, 2)
+		FORT_MENU_ITEM_NUMBER(104, 2)
+		FORT_MENU_ITEM_RIGHT( 104, 2)
+
+		FORT_MENU_ITEM_OPTION(128, 3)
+		FORT_MENU_ITEM_NUMBER(128, 3)
+		FORT_MENU_ITEM_RIGHT( 128, 3)
+
+		FORT_MENU_ITEM_OPTION(200, 9)
+		FORT_MENU_ITEM_NUMBER(200, 9)
+	}
+
+	menuDef {
+		name "menubox_agentteam"
+		fullScreen MENU_FALSE
+		rect 55 104 200 188
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 0 25 168 20
+			visible MENU_TRUE
+			decoration
+			textscale .4
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Disguise Team"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(56, 0)
+		FORT_MENU_ITEM_NUMBER(56, 0)
+
+		FORT_MENU_ITEM_OPTION(74, 1)
+		FORT_MENU_ITEM_NUMBER(74, 1)
+
+		FORT_MENU_ITEM_OPTION(94, 2)
+		FORT_MENU_ITEM_NUMBER(94, 2)
+
+		FORT_MENU_ITEM_OPTION(113, 3)
+		FORT_MENU_ITEM_NUMBER(113, 3)
+
+		FORT_MENU_ITEM_OPTION(152, 4)
+		FORT_MENU_ITEM_NUMBER(152, 4)
+
+		FORT_MENU_ITEM_OPTION(176, 5)
+		FORT_MENU_ITEM_NUMBER(176, 5)
+
+		FORT_MENU_ITEM_OPTION(156, 9)
+		FORT_MENU_ITEM_NUMBER(156, 9)
+	}		
+
+	menuDef {
+		name "menubox_agentclass"
+		fullScreen MENU_FALSE				
+		rect 50 64 184 272
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 0 25 168 20
+			visible MENU_TRUE
+			decoration
+			textscale .4
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Disguise Class"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(	56, 0)
+		FORT_MENU_ITEM_NUMBER(	56, 0)
+
+		FORT_MENU_ITEM_OPTION(	76, 1)
+		FORT_MENU_ITEM_NUMBER(	76, 1)
+
+		FORT_MENU_ITEM_OPTION(	96, 2)
+		FORT_MENU_ITEM_NUMBER(	96, 2)
+
+		FORT_MENU_ITEM_OPTION(	116, 3)
+		FORT_MENU_ITEM_NUMBER(	116, 3)
+
+		FORT_MENU_ITEM_OPTION(	136, 4)
+		FORT_MENU_ITEM_NUMBER(	136, 4)
+
+		FORT_MENU_ITEM_OPTION(	156, 5)
+		FORT_MENU_ITEM_NUMBER(	156, 5)
+
+		FORT_MENU_ITEM_OPTION(	176, 6)
+		FORT_MENU_ITEM_NUMBER(	176, 6)
+
+		FORT_MENU_ITEM_OPTION(	196, 7)
+		FORT_MENU_ITEM_NUMBER(	196, 7)
+
+		FORT_MENU_ITEM_OPTION(	216, 8)
+		FORT_MENU_ITEM_NUMBER(	216, 8)
+
+		FORT_MENU_ITEM_OPTION(	236, 9)
+		FORT_MENU_ITEM_NUMBER(	236, 9)
+	}
+
+	menuDef {
+		name "menubox_agentopts"
+		fullScreen MENU_FALSE				
+		rect 45 70 224 272
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 20 16 184 20
+			visible MENU_TRUE
+			decoration
+			textalign ITEM_ALIGN_CENTER
+			textalignx 92
+			textaligny 12
+			textscale .45
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Disguise Menu"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(	56, 0)
+		FORT_MENU_ITEM_NUMBER(	56, 0)
+
+		FORT_MENU_ITEM_OPTION(	72, 1)
+		FORT_MENU_ITEM_NUMBER(	72, 1)
+
+		FORT_MENU_ITEM_OPTION(	88, 2)
+		FORT_MENU_ITEM_NUMBER(	88, 2)
+
+		FORT_MENU_ITEM_OPTION(	104, 3)
+		FORT_MENU_ITEM_NUMBER(	104, 3)
+
+		FORT_MENU_ITEM_OPTION(	120, 4)
+		FORT_MENU_ITEM_NUMBER(	120, 4)
+
+		FORT_MENU_ITEM_OPTION(	136, 5)
+		FORT_MENU_ITEM_NUMBER(	136, 5)
+
+		FORT_MENU_ITEM_OPTION(	152, 6)
+		FORT_MENU_ITEM_NUMBER(	152, 6)
+
+		FORT_MENU_ITEM_OPTION(	168, 7)
+		FORT_MENU_ITEM_NUMBER(	168, 7)
+
+		FORT_MENU_ITEM_OPTION(	184, 8)
+		FORT_MENU_ITEM_NUMBER(	184, 8)
+
+		FORT_MENU_ITEM_OPTION(	200, 9)
+		FORT_MENU_ITEM_NUMBER(	200, 9)
+	}
+
+	menuDef {
+		name "menubox_agentauto"
+		fullScreen MENU_FALSE
+		rect 55 100 224 140
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 20 16 184 20
+			visible MENU_TRUE
+			decoration
+			textalign ITEM_ALIGN_CENTER
+			textalignx 92
+			textaligny 12
+			textscale .45
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Auto-Disguise"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(	56, 0)
+		FORT_MENU_ITEM_NUMBER(	56, 0)
+
+		FORT_MENU_ITEM_OPTION(	76, 1)
+		FORT_MENU_ITEM_NUMBER(	76, 1)
+
+		FORT_MENU_ITEM_OPTION(	116, 9)
+		FORT_MENU_ITEM_NUMBER(	116, 9)
+	}
+
+	menuDef {
+		name "menubox_charge"
+		fullScreen MENU_FALSE				
+		rect 50 64 224 272
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 0 25 208 20
+			visible MENU_TRUE
+			decoration
+			textscale .4
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Lay your charge..."
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(	56, 0)
+		FORT_MENU_ITEM_NUMBER(	56, 0)
+
+		FORT_MENU_ITEM_OPTION(	76, 1)
+		FORT_MENU_ITEM_NUMBER(	76, 1)
+
+		FORT_MENU_ITEM_OPTION(	96, 2)
+		FORT_MENU_ITEM_NUMBER(	96, 2)
+
+		FORT_MENU_ITEM_OPTION(	116, 3)
+		FORT_MENU_ITEM_NUMBER(	116, 3)
+
+		FORT_MENU_ITEM_OPTION(	136, 4)
+		FORT_MENU_ITEM_NUMBER(	136, 4)
+
+		FORT_MENU_ITEM_OPTION(	156, 5)
+		FORT_MENU_ITEM_NUMBER(	156, 5)
+
+		FORT_MENU_ITEM_OPTION(	176, 6)
+		FORT_MENU_ITEM_NUMBER(	176, 6)
+
+		FORT_MENU_ITEM_OPTION(	216, 8)
+		FORT_MENU_ITEM_NUMBER(	216, 8)
+
+		FORT_MENU_ITEM_OPTION(	236, 9)
+		FORT_MENU_ITEM_NUMBER(	236, 9)
+	}
+
+	menuDef {
+		name "menubox_build"
+		fullScreen MENU_FALSE				
+		rect 50 84 400 212
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 8 25 400 20
+			visible MENU_TRUE
+			decoration
+			textscale .4
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Build Menu"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(	56, 0)
+		FORT_MENU_ITEM_NUMBER(	56, 0)
+
+		FORT_MENU_ITEM_OPTION(	76, 1)
+		FORT_MENU_ITEM_NUMBER(	76, 1)
+
+		FORT_MENU_ITEM_OPTION(	116, 7)
+		FORT_MENU_ITEM_NUMBER(	116, 7)
+
+		FORT_MENU_ITEM_OPTION(	136, 8)
+		FORT_MENU_ITEM_NUMBER(	136, 8)
+
+		FORT_MENU_ITEM_OPTION(	176, 9)
+		FORT_MENU_ITEM_NUMBER(	176, 9)
+	}
+
+	menuDef {
+		name "menubox_upgrade"
+		fullScreen MENU_FALSE				
+		rect 50 84 224 172
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 8 25 208 20
+			visible MENU_TRUE
+			decoration
+			textscale .4
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Sentry Menu"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(	56, 0)
+		FORT_MENU_ITEM_NUMBER(	56, 0)
+
+		FORT_MENU_ITEM_OPTION(	76, 1)
+		FORT_MENU_ITEM_NUMBER(	76, 1)
+		
+		FORT_MENU_ITEM_OPTION(	96, 2)
+		FORT_MENU_ITEM_NUMBER(	96, 2)
+		
+		FORT_MENU_ITEM_OPTION(	116, 3)
+		FORT_MENU_ITEM_NUMBER(	116, 3)
+
+		FORT_MENU_ITEM_OPTION(	136, 4)
+		FORT_MENU_ITEM_NUMBER(	136, 4)
+
+		FORT_MENU_ITEM_OPTION(	156, 9)
+		FORT_MENU_ITEM_NUMBER(	156, 9)
+	}
+
+	menuDef {
+		name "menubox_drop"
+		fullScreen MENU_FALSE				
+		rect 50 64 224 272
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 0 25 208 20
+			visible MENU_TRUE
+			decoration
+			textscale .4
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Drop ammo..."
+			ownerDraw CG_FORT_MENU_TITLE
+			forecolor 1 1 1 1
+		}
+
+		FORT_MENU_ITEM_OPTION(	56, 0)
+		FORT_MENU_ITEM_NUMBER(	56, 0)
+
+		FORT_MENU_ITEM_OPTION(	76, 1)
+		FORT_MENU_ITEM_NUMBER(	76, 1)
+
+		FORT_MENU_ITEM_OPTION(	96, 2)
+		FORT_MENU_ITEM_NUMBER(	96, 2)
+
+		FORT_MENU_ITEM_OPTION(	116, 3)
+		FORT_MENU_ITEM_NUMBER(	116, 3)
+
+		FORT_MENU_ITEM_OPTION(	136, 4)
+		FORT_MENU_ITEM_NUMBER(	136, 4)
+
+		FORT_MENU_ITEM_OPTION(	156, 5)
+		FORT_MENU_ITEM_NUMBER(	156, 5)
+
+		FORT_MENU_ITEM_OPTION(	176, 6)
+		FORT_MENU_ITEM_NUMBER(	176, 6)
+
+		FORT_MENU_ITEM_OPTION(	196, 7)
+		FORT_MENU_ITEM_NUMBER(	196, 7)
+
+		FORT_MENU_ITEM_OPTION(	236, 9)
+		FORT_MENU_ITEM_NUMBER(	236, 9)
+	}
+	
+	menuDef {
+		name "menubox_ready"
+		fullScreen MENU_FALSE				
+		rect 50 94 224 192
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 0 25 208 20
+			visible MENU_TRUE
+			decoration
+			textscale .4
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Ready?"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+
+		FORT_MENU_ITEM_OPTION(	56, 0)
+		FORT_MENU_ITEM_NUMBER(	56, 0)
+
+		FORT_MENU_ITEM_OPTION(	76, 1)
+		FORT_MENU_ITEM_NUMBER(	76, 1)
+	}	
+
+	menuDef {
+		name "menubox_vote"
+		fullScreen MENU_FALSE				
+		rect 40 90 200 212
+		visible MENU_FALSE
+		nonSticky
+
+ 	   	font "fonts/standard-2" 24
+  	  	smallFont "fonts/standard-2" 24
+  	  	bigFont "fonts/standard-2" 36
+
+		itemDef {
+			rect 30 28 184 20
+			visible MENU_TRUE
+			decoration
+			textalign ITEM_ALIGN_LEFT
+			textscale .4
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			text "Vote!"
+			forecolor 1 1 1 1
+			ownerDraw CG_FORT_MENU_TITLE
+		}
+		itemDef {
+			rect 30 45 184 20
+			visible MENU_TRUE
+			decoration
+			textalign ITEM_ALIGN_LEFT
+			textscale .35
+			textstyle ITEM_TEXTSTYLE_SHADOWEDMORE
+			forecolor 1 1 1 1
+			ownerDraw HUD_VOTE_STRING
+		}		
+
+		FORT_MENU_ITEM_OPTION(66, 0)
+		FORT_MENU_ITEM_NUMBER(66, 0)
+		FORT_MENU_ITEM_RIGHT( 66, 0)
+
+		FORT_MENU_ITEM_OPTION(85, 1)
+		FORT_MENU_ITEM_NUMBER(85, 1)
+		FORT_MENU_ITEM_RIGHT( 85, 1)
+
+		FORT_MENU_ITEM_OPTION(124, 2)
+		FORT_MENU_ITEM_NUMBER(124, 2)	
+	}	
+}
