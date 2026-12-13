@@ -1,0 +1,34 @@
+#include "include/f2rdef.h"
+
+spirittags
+{
+	{
+		tag_circle "models/weapons2/minigun/minigun_smoke_firing.spirit"
+	}
+}
+
+/*init
+{
+	client
+	{
+		tagemitter tag_circle minigunsmoke
+		(
+			shader smokePuff 12 12
+			color .7 .7 .7 .4
+			colorrange 0.6 0.65 0.65 0.7 0.75 0.75
+			spawnrate 175
+			velocity -150
+			angles NORANDOM 0 NORANDOM 0 CRANDOM 360
+			avelocity NORANDOM 0 NORANDOM 0 CRANDOM 20
+			life .5
+			scalemin 0.3
+			scalemax 0.5
+			scalerate 4.8
+			randvel CRANDOM 35 CRANDOM 35 NORANDOM 40
+			fadein .1
+			fade
+			collision COL_SOLID
+			bouncefactor 0.15
+		)
+	}
+}*/

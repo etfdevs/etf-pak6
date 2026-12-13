@@ -1,0 +1,30 @@
+#include "include/spirit.h"
+
+// Ported from q3f2 models/weapons2/minigun/minigun_smoke_startup.f2r.
+// Same puff as the firing smoke, just slower and darker.
+system {
+	sprite		2.4 0.6	24 2
+	scalewave	sin 0.5 -0.25 0
+	shader		smokePuff
+
+	spawnrate	20
+	life		0.5
+
+	angles		0 0	0 0	0 360
+	avelocity	0 0	0 0	-20 40
+
+	// q3f2: color 0 0 0 .7 / colorrange .1 .15 .10 -> .25 .25 .25
+	// Tinted for ETF's white smokePuff texture; see the firing script.
+	// (Untinted q3f2 values would be .1 .15 .10 -> .25 .25 .25.)
+	rgbrange	0.066 0.066 0.035 0.165 0.11 0.087
+	// q3f2: fadein .1 / fade
+	alpha		0.7	0.2	0
+
+	// q3f2: velocity -150 plus randvel CRANDOM 35 CRANDOM 35 NORANDOM 40.
+	direction	-35 70	-35 70	-150 0
+	velocity	150 0
+	accel		0 0 160
+
+	collision COL_SOLID
+	bouncefactor 0.15
+}

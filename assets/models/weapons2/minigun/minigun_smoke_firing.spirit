@@ -1,0 +1,43 @@
+#include "include/spirit.h"
+
+// Ported from q3f2 models/weapons2/minigun/minigun_smoke_firing.f2r.
+//
+// q3f2: shader smokePuff 12 12, scale 0.3..0.5, scalerate 4.8, life .5
+// A 12 unit sprite at scale 0.3..0.5 has a 1.8..3.0 unit radius, so grow it
+// from small instead of spawning it at its final size. The old system grew
+// the scale exponentially; this sin wave is a close visual match.
+system {
+	sprite		2.4 0.6	24 2
+	scalewave	sin 0.5 -0.25 0
+	shader		smokePuff
+
+	spawnrate	175
+	life		0.5
+
+	angles		0 0	0 0	0 360
+	avelocity	0 0	0 0	-20 40
+
+	// q3f2: color .7 .7 .7 .4 / colorrange .6 .65 .65 -> .7 .75 .75
+	// ETF's shared smokePuff shader uses the white ET puff texture, while
+	// q3f2 used the brown gfx/misc/smokepuff3.tga. Because smokePuff is
+	// rgbGen vertex, tint the vertex color by the texture ratio to get the
+	// q3f2 color without changing the shared shader.
+	// (Untinted q3f2 values would be .6 .65 .65 -> .7 .75 .75.)
+	rgbrange	0.395 0.287 0.225 0.461 0.331 0.26
+	// q3f2: fadein .1 / fade
+	// fadein .1 is 20% of the .5s life; no fadedelay means fade out
+	// over the whole remaining life.
+	alpha		0.4	0.2	0
+
+	// q3f2: velocity -150 plus randvel CRANDOM 35 CRANDOM 35 NORANDOM 40.
+	// ETF has no additive randvel, so fold the +/-35 spread into the cone.
+	// The fixed -150 stays on the emitter axis.
+	direction	-35 70	-35 70	-150 0
+	velocity	150 0
+	// q3f2's randvel has +40 world-up; approximate it with acceleration
+	// (0.5 * 160 * 0.5s^2 = 20 units of lift, same as 40 u/s for .5s).
+	accel		0 0 160
+
+	collision COL_SOLID
+	bouncefactor 0.15
+}
