@@ -1,0 +1,7 @@
+{
+  "product": "etf-assets",
+  "requires": {
+    "etf": ">=2.0.0",
+    "compat": 200
+  }
+}

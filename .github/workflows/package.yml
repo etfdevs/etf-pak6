@@ -1,43 +1,81 @@
-name: build
+name: package
 
 on:
-  # Run on pushes to tags, the "master" branch, and PR's
   push:
-    tags-ignore:
-    branches:
-      - master
+    branches: [master]
+    tags: ['v*']
     paths-ignore:
       - '**.md'
-      - '*.txt'
       - '.gitignore'
-      - 'docs/*'
+      - 'docs/**'
   pull_request:
     paths-ignore:
       - '**.md'
-      - '*.txt'
       - '.gitignore'
-      - 'docs/*'
-
+      - 'docs/**'
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   package:
+    name: Package pak6
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
-          submodules: recursive
-      
-      - name: Create etf_pak6.pk3
-        run: |
-          7z a -r -tzip etf_pak6.pk3 ./assets/*
+          fetch-depth: 0
 
-      - name: Create latest build
-        uses: marvinpinto/action-automatic-releases@6273874b61ebc8c71f1a61b2d98e234cf389b303
+      - name: Validate release tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: python3 ci/check_version.py "${GITHUB_REF_NAME}"
+
+      - name: Package
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            python3 ci/package.py --assets assets --output dist --channel stable --require-release
+          else
+            python3 ci/package.py --assets assets --output dist --channel dev
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          automatic_release_tag: "latest"
-          prerelease: false
-          title: Latest Build
-          files: |
-            *.pk3
+          name: etf-pak6-${{ github.sha }}
+          path: dist
+          retention-days: 14
+
+      - name: Publish dev prerelease
+        if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release="$(python3 -c 'import json; print(json.load(open("dist/manifest.json"))["release"])')"
+          build="$(python3 -c 'import json; print(json.load(open("dist/manifest.json"))["build"])')"
+          if gh release view dev >/dev/null 2>&1; then
+            gh release delete dev --yes --cleanup-tag
+          fi
+          gh release create dev dist/* \
+            --prerelease \
+            --target "${GITHUB_SHA}" \
+            --title "ETF assets ${release} (${build})" \
+            --notes "Rolling pak6 development build. Release: ${release}; build: ${build}; commit: ${GITHUB_SHA}. Asset filenames include the build ID; verify with manifest.json or SHA256SUMS."
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --verify-tag \
+            --title "ETF assets ${GITHUB_REF_NAME#v}" \
+            --generate-notes \
+            --latest
