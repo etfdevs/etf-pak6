@@ -21,9 +21,9 @@ itemDef { \
 	style WINDOW_STYLE_FILLED \
 	noPulseOnFocus \
 	tooltip TIP \
-	action { closeallothermenus ; open MENU } \
+	action { openmenutab MENU } \
 	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .26 ; } \
-	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .26 ; closeallothermenus ; open MENU } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .26 ; openmenutab MENU } \
 	mouseExit { setitemcolor NAME forecolor .58 .63 .69 1 ; setitemcolor NAME backcolor .77 .23 .20 0 ; } \
 	leaveFocus { setitemcolor NAME forecolor .58 .63 .69 1 ; setitemcolor NAME backcolor .77 .23 .20 0 ; } \
 }
@@ -50,6 +50,19 @@ itemDef { \
 	style WINDOW_STYLE_EMPTY \
 	noPulseOnFocus \
 	action { close MENU ; setmenufocus ingame } \
+}
+
+#define IG_TAB_SCRIM_HIT(NAME, MENU) \
+itemDef { \
+	name NAME \
+	rect 0 56 0 0 \
+	layout stretch stretch \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text "" \
+	style WINDOW_STYLE_EMPTY \
+	noPulseOnFocus \
+	action { closemenutab MENU } \
 }
 
 #define IG_BTN(NAME, XOFF, Y, W, AX, LABEL, TIP, ACTION) \

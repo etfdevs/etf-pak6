@@ -57,260 +57,6 @@
 	}
 
 	// ----------------------------------------------------------------
-	// PLAY
-	// ----------------------------------------------------------------
-	menuDef {
-		name "menu_ingame_play"
-		visible MENU_FALSE
-		fullscreen MENU_FALSE
-		rect 0 0 640 480
-		focusColor .77 .23 .20 1
-		disableColor .45 .48 .52 1
-		drawAlwaysOnTop
-
-		font "fonts/veramobd" 26
-		smallFont "fonts/veramobd" 20
-		bigFont "fonts/veramobd" 32
-
-		onOpen { setfocus ig_play_team }
-		onESC { close menu_ingame_play ; setmenufocus ingame }
-		onClose { setmenufocus ingame }
-
-		itemDef {
-			name "ig_play_panel"
-			rect -180 56 152 104
-			layout center top
-			visible MENU_TRUE
-			decoration
-			style WINDOW_STYLE_FILLED
-			backcolor .030 .040 .054 .96
-			border WINDOW_BORDER_FULL
-			bordercolor .24 .30 .36 .45
-		}
-
-		IG_BTN(ig_play_team, -180, 60, 144, 72, "SELECT TEAM", "Choose a team or spectate", close menu_ingame_play ; open tab_chooseteam)
-
-		IG_BTN(ig_play_class, -180, 84, 144, 72, "SELECT CLASS", "Choose your class", close menu_ingame_play ; open tab_chooseclass)
-
-		IG_BTN(ig_play_ready, -180, 108, 144, 72, "SET READY", "Change your ready status", close menu_ingame_play ; open men_ready)
-
-		IG_BTN(ig_play_resume, -180, 132, 144, 72, "RETURN TO GAME", "Close the in-game menu", close menu_ingame_play ; close ingame)
-
-		IG_POPUP_SCRIM_HIT(ig_play_scrim, menu_ingame_play)
-	}
-
-	// ----------------------------------------------------------------
-	// SETUP
-	// ----------------------------------------------------------------
-	menuDef {
-		name "menu_ingame_setup"
-		visible MENU_FALSE
-		fullscreen MENU_FALSE
-		rect 0 0 640 480
-		focusColor .77 .23 .20 1
-		disableColor .45 .48 .52 1
-		drawAlwaysOnTop
-
-		font "fonts/veramobd" 26
-		smallFont "fonts/veramobd" 20
-		bigFont "fonts/veramobd" 32
-
-		onOpen { setfocus ig_setup_options }
-		onESC { close menu_ingame_setup ; setmenufocus ingame }
-		onClose { setmenufocus ingame }
-
-		itemDef {
-			name "ig_setup_panel"
-			rect -94 56 152 128
-			layout center top
-			visible MENU_TRUE
-			decoration
-			style WINDOW_STYLE_FILLED
-			backcolor .030 .040 .054 .96
-			border WINDOW_BORDER_FULL
-			bordercolor .24 .30 .36 .45
-		}
-
-		IG_BTN(ig_setup_options, -94, 60, 144, 72, "OPTIONS", "Gameplay and player options", close menu_ingame_setup ; open menu_options)
-
-		IG_BTN(ig_setup_view, -94, 84, 144, 72, "VIEW", "Crosshair / view / HUD options", close menu_ingame_setup ; open menu_viewoptions)
-
-		IG_BTN(ig_setup_controls, -94, 108, 144, 72, "CONTROLS", "Key bindings / mouse and sensitivity", close menu_ingame_setup ; open menu_controls)
-
-		IG_BTN(ig_setup_system, -94, 132, 144, 72, "SYSTEM", "Display / sound / network / memory", close menu_ingame_setup ; open menu_system)
-
-		IG_BTN(ig_setup_selhud, -94, 156, 144, 72, "SELECT HUD", "Choose a HUD layout and style", close menu_ingame_setup ; open menu_selecthud)
-
-		IG_POPUP_SCRIM_HIT(ig_setup_scrim, menu_ingame_setup)
-	}
-
-	// ----------------------------------------------------------------
-	// VOTE
-	// ----------------------------------------------------------------
-	menuDef {
-		name "menu_ingame_vote"
-		visible MENU_FALSE
-		fullscreen MENU_FALSE
-		rect 0 0 640 480
-		focusColor .77 .23 .20 1
-		disableColor .45 .48 .52 1
-		drawAlwaysOnTop
-
-		font "fonts/veramobd" 26
-		smallFont "fonts/veramobd" 20
-		bigFont "fonts/veramobd" 32
-
-		onOpen { setfocus ig_vote_cast }
-		onESC { close menu_ingame_vote ; setmenufocus ingame }
-		onClose { setmenufocus ingame }
-
-		itemDef {
-			name "ig_vote_panel"
-			rect -8 56 152 56
-			layout center top
-			visible MENU_TRUE
-			decoration
-			style WINDOW_STYLE_FILLED
-			backcolor .030 .040 .054 .96
-			border WINDOW_BORDER_FULL
-			bordercolor .24 .30 .36 .45
-		}
-
-		IG_BTN(ig_vote_cast, -8, 60, 144, 72, "VOTE!", "Open the current vote", close menu_ingame_vote ; open menu_dovote)
-
-		IG_BTN(ig_vote_start, -8, 84, 144, 72, "START VOTE", "Start a map / timelimit / player vote", close menu_ingame_vote ; open men_svote)
-
-		IG_POPUP_SCRIM_HIT(ig_vote_scrim, menu_ingame_vote)
-	}
-
-	// ----------------------------------------------------------------
-	// HELP
-	// ----------------------------------------------------------------
-	menuDef {
-		name "menu_ingame_help"
-		visible MENU_FALSE
-		fullscreen MENU_FALSE
-		rect 0 0 640 480
-		focusColor .77 .23 .20 1
-		disableColor .45 .48 .52 1
-		drawAlwaysOnTop
-
-		font "fonts/veramobd" 26
-		smallFont "fonts/veramobd" 20
-		bigFont "fonts/veramobd" 32
-
-		onOpen { setfocus ig_help_started }
-		onESC { close menu_ingame_help ; setmenufocus ingame }
-		onClose { setmenufocus ingame }
-
-		itemDef {
-			name "ig_help_panel"
-			rect 78 56 152 104
-			layout center top
-			visible MENU_TRUE
-			decoration
-			style WINDOW_STYLE_FILLED
-			backcolor .030 .040 .054 .96
-			border WINDOW_BORDER_FULL
-			bordercolor .24 .30 .36 .45
-		}
-
-		IG_BTN(ig_help_started, 78, 60, 144, 72, "GETTING STARTED", "Play / classes / HUD and game basics", close menu_ingame_help ; open menu_help_started)
-
-		IG_BTN(ig_help_classes, 78, 84, 144, 72, "KNOW YOUR ROLE", "Class roles / stats and abilities", close menu_ingame_help ; open menu_help_classes)
-
-		IG_BTN(ig_help_weapons, 78, 108, 144, 72, "YOUR WEAPONS", "Weapons / grenades and deployables", close menu_ingame_help ; open menu_help_weapons)
-
-		IG_BTN(ig_help_maps, 78, 132, 144, 72, "ABOUT THE MAPS", "Map previews and game mode briefings", close menu_ingame_help ; open menu_help_maps)
-
-		IG_POPUP_SCRIM_HIT(ig_help_scrim, menu_ingame_help)
-	}
-
-	// ----------------------------------------------------------------
-	// SERVER / ADMIN
-	// ----------------------------------------------------------------
-	menuDef {
-		name "menu_ingame_admin"
-		visible MENU_FALSE
-		fullscreen MENU_FALSE
-		rect 0 0 640 480
-		focusColor .77 .23 .20 1
-		disableColor .45 .48 .52 1
-		drawAlwaysOnTop
-
-		font "fonts/veramobd" 26
-		smallFont "fonts/veramobd" 20
-		bigFont "fonts/veramobd" 32
-
-		onOpen { setfocus ig_admin_clients }
-		onESC { close menu_ingame_admin ; setmenufocus ingame }
-		onClose { setmenufocus ingame }
-
-		itemDef {
-			name "ig_admin_panel"
-			rect 164 56 152 104
-			layout center top
-			visible MENU_TRUE
-			decoration
-			style WINDOW_STYLE_FILLED
-			backcolor .030 .040 .054 .96
-			border WINDOW_BORDER_FULL
-			bordercolor .24 .30 .36 .45
-		}
-
-		IG_BTN(ig_admin_clients, 164, 60, 144, 72, "ADMIN", "Administer connected players", close menu_ingame_admin ; open men_clients)
-
-		IG_BTN_DISABLED(ig_admin_bots, 164, 84, 144, 72, "BOTS", "Manage bots", close menu_ingame_admin ; open men_bots, "omnibot_enable", "0")
-
-		IG_BTN(ig_admin_match, 164, 108, 144, 72, "MATCH", "Match and game settings", close menu_ingame_admin ; open men_match)
-
-		IG_BTN(ig_admin_info, 164, 132, 144, 72, "INFO", "Show server information", close menu_ingame_admin ; open menu_serverinfo)
-
-		IG_POPUP_SCRIM_HIT(ig_admin_scrim, menu_ingame_admin)
-	}
-
-	// ----------------------------------------------------------------
-	// QUIT
-	// ----------------------------------------------------------------
-	menuDef {
-		name "menu_ingame_quit"
-		visible MENU_FALSE
-		fullscreen MENU_FALSE
-		rect 0 0 640 480
-		focusColor .77 .23 .20 1
-		disableColor .45 .48 .52 1
-		drawAlwaysOnTop
-
-		font "fonts/veramobd" 26
-		smallFont "fonts/veramobd" 20
-		bigFont "fonts/veramobd" 32
-
-		onOpen { setfocus ig_quit_disconnect }
-		onESC { close menu_ingame_quit ; setmenufocus ingame }
-		onClose { setmenufocus ingame }
-
-		itemDef {
-			name "ig_quit_panel"
-			rect 180 56 152 80
-			layout center top
-			visible MENU_TRUE
-			decoration
-			style WINDOW_STYLE_FILLED
-			backcolor .030 .040 .054 .96
-			border WINDOW_BORDER_FULL
-			bordercolor .24 .30 .36 .45
-		}
-
-		IG_BTN_DISABLED(ig_quit_reconnect, 180, 60, 144, 72, "RECONNECT", "Reconnect to this server", close menu_ingame_quit ; open etf_ingame_reconnect, "sv_running", "1")
-
-		IG_BTN(ig_quit_disconnect, 180, 84, 144, 72, "DISCONNECT", "Leave this game", close menu_ingame_quit ; open etf_ingame_disconnect)
-
-		IG_BTN(ig_quit_quit, 180, 108, 144, 72, "QUIT ETF", "Exit the game", close menu_ingame_quit ; open etf_ingame_quit_confirm)
-
-		IG_POPUP_SCRIM_HIT(ig_quit_scrim, menu_ingame_quit)
-	}
-
-	// ----------------------------------------------------------------
 	// CONFIRM DIALOGS
 	// ----------------------------------------------------------------
 	menuDef {
@@ -383,5 +129,259 @@
 		IG_CBTN(ig_quitconfirm_cancel, -78, 24, 140, 70, "CANCEL", close etf_ingame_quit_confirm ; setmenufocus ingame)
 		IG_CBTN_PRIMARY(ig_quitconfirm_confirm, 78, 24, 140, 70, "QUIT", close etf_ingame_quit_confirm ; uiScript "quit")
 		IG_POPUP_SCRIM_HIT(ig_quitconfirm_scrim, etf_ingame_quit_confirm)
+	}
+
+	// ----------------------------------------------------------------
+	// PLAY
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_ingame_play"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		drawAlwaysOnTop
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus ig_play_team }
+		onESC { closemenutab menu_ingame_play }
+		onClose { setmenufocus ingame }
+
+		itemDef {
+			name "ig_play_panel"
+			rect -180 56 152 104
+			layout center top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .030 .040 .054 .96
+			border WINDOW_BORDER_FULL
+			bordercolor .24 .30 .36 .45
+		}
+
+		IG_BTN(ig_play_team, -180, 60, 144, 72, "SELECT TEAM", "Choose a team or spectate", openfromtab tab_chooseteam)
+
+		IG_BTN(ig_play_class, -180, 84, 144, 72, "SELECT CLASS", "Choose your class", openfromtab tab_chooseclass)
+
+		IG_BTN(ig_play_ready, -180, 108, 144, 72, "SET READY", "Change your ready status", openfromtab men_ready)
+
+		IG_BTN(ig_play_resume, -180, 132, 144, 72, "RETURN TO GAME", "Close the in-game menu", close menu_ingame_play ; close ingame)
+
+		IG_TAB_SCRIM_HIT(ig_play_scrim, menu_ingame_play)
+	}
+
+	// ----------------------------------------------------------------
+	// SETUP
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_ingame_setup"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		drawAlwaysOnTop
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus ig_setup_options }
+		onESC { closemenutab menu_ingame_setup }
+		onClose { setmenufocus ingame }
+
+		itemDef {
+			name "ig_setup_panel"
+			rect -94 56 152 128
+			layout center top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .030 .040 .054 .96
+			border WINDOW_BORDER_FULL
+			bordercolor .24 .30 .36 .45
+		}
+
+		IG_BTN(ig_setup_options, -94, 60, 144, 72, "OPTIONS", "Gameplay and player options", openfromtab menu_options)
+
+		IG_BTN(ig_setup_view, -94, 84, 144, 72, "VIEW", "Crosshair / view / HUD options", openfromtab menu_viewoptions)
+
+		IG_BTN(ig_setup_controls, -94, 108, 144, 72, "CONTROLS", "Key bindings / mouse and sensitivity", openfromtab menu_controls)
+
+		IG_BTN(ig_setup_system, -94, 132, 144, 72, "SYSTEM", "Display / sound / network / memory", openfromtab menu_system)
+
+		IG_BTN(ig_setup_selhud, -94, 156, 144, 72, "SELECT HUD", "Choose a HUD layout and style", openfromtab menu_selecthud)
+
+		IG_TAB_SCRIM_HIT(ig_setup_scrim, menu_ingame_setup)
+	}
+
+	// ----------------------------------------------------------------
+	// VOTE
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_ingame_vote"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		drawAlwaysOnTop
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus ig_vote_cast }
+		onESC { closemenutab menu_ingame_vote }
+		onClose { setmenufocus ingame }
+
+		itemDef {
+			name "ig_vote_panel"
+			rect -8 56 152 56
+			layout center top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .030 .040 .054 .96
+			border WINDOW_BORDER_FULL
+			bordercolor .24 .30 .36 .45
+		}
+
+		IG_BTN(ig_vote_cast, -8, 60, 144, 72, "VOTE!", "Open the current vote", openfromtab menu_dovote)
+
+		IG_BTN(ig_vote_start, -8, 84, 144, 72, "START VOTE", "Start a map / timelimit / player vote", openfromtab men_svote)
+
+		IG_TAB_SCRIM_HIT(ig_vote_scrim, menu_ingame_vote)
+	}
+
+	// ----------------------------------------------------------------
+	// HELP
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_ingame_help"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		drawAlwaysOnTop
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus ig_help_started }
+		onESC { closemenutab menu_ingame_help }
+		onClose { setmenufocus ingame }
+
+		itemDef {
+			name "ig_help_panel"
+			rect 78 56 152 104
+			layout center top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .030 .040 .054 .96
+			border WINDOW_BORDER_FULL
+			bordercolor .24 .30 .36 .45
+		}
+
+		IG_BTN(ig_help_started, 78, 60, 144, 72, "GETTING STARTED", "Play / classes / HUD and game basics", openfromtab menu_help_started)
+
+		IG_BTN(ig_help_classes, 78, 84, 144, 72, "KNOW YOUR ROLE", "Class roles / stats and abilities", openfromtab menu_help_classes)
+
+		IG_BTN(ig_help_weapons, 78, 108, 144, 72, "YOUR WEAPONS", "Weapons / grenades and deployables", openfromtab menu_help_weapons)
+
+		IG_BTN(ig_help_maps, 78, 132, 144, 72, "ABOUT THE MAPS", "Map previews and game mode briefings", openfromtab menu_help_maps)
+
+		IG_TAB_SCRIM_HIT(ig_help_scrim, menu_ingame_help)
+	}
+
+	// ----------------------------------------------------------------
+	// SERVER / ADMIN
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_ingame_admin"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		drawAlwaysOnTop
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus ig_admin_clients }
+		onESC { closemenutab menu_ingame_admin }
+		onClose { setmenufocus ingame }
+
+		itemDef {
+			name "ig_admin_panel"
+			rect 164 56 152 104
+			layout center top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .030 .040 .054 .96
+			border WINDOW_BORDER_FULL
+			bordercolor .24 .30 .36 .45
+		}
+
+		IG_BTN(ig_admin_clients, 164, 60, 144, 72, "ADMIN", "Administer connected players", openfromtab men_clients)
+
+		IG_BTN_DISABLED(ig_admin_bots, 164, 84, 144, 72, "BOTS", "Manage bots", openfromtab men_bots, "omnibot_enable", "0")
+
+		IG_BTN(ig_admin_match, 164, 108, 144, 72, "MATCH", "Match and game settings", openfromtab men_match)
+
+		IG_BTN(ig_admin_info, 164, 132, 144, 72, "INFO", "Show server information", openfromtab menu_serverinfo)
+
+		IG_TAB_SCRIM_HIT(ig_admin_scrim, menu_ingame_admin)
+	}
+
+	// ----------------------------------------------------------------
+	// QUIT
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_ingame_quit"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		drawAlwaysOnTop
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus ig_quit_disconnect }
+		onESC { closemenutab menu_ingame_quit }
+		onClose { setmenufocus ingame }
+
+		itemDef {
+			name "ig_quit_panel"
+			rect 180 56 152 80
+			layout center top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .030 .040 .054 .96
+			border WINDOW_BORDER_FULL
+			bordercolor .24 .30 .36 .45
+		}
+
+		IG_BTN_DISABLED(ig_quit_reconnect, 180, 60, 144, 72, "RECONNECT", "Reconnect to this server", openfromtab etf_ingame_reconnect, "sv_running", "1")
+
+		IG_BTN(ig_quit_disconnect, 180, 84, 144, 72, "DISCONNECT", "Leave this game", openfromtab etf_ingame_disconnect)
+
+		IG_BTN(ig_quit_quit, 180, 108, 144, 72, "QUIT ETF", "Exit the game", openfromtab etf_ingame_quit_confirm)
+
+		IG_TAB_SCRIM_HIT(ig_quit_scrim, menu_ingame_quit)
 	}
 }
