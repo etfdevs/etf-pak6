@@ -1,0 +1,3258 @@
+#include "ui/menudef.h"
+#include "ui/fui/etf_shell.h"
+
+{
+	assetGlobalDef {
+		font		"fonts/veramobd" 26
+		smallFont	"fonts/veramobd" 20
+		bigFont		"fonts/veramobd" 32
+		cursor		"ui/gfx/3_cursor2"
+
+		fadeClamp	1.0
+		fadeCycle	1
+		fadeAmount	0.1
+
+		shadowColor	0.1 0.1 0.1 0.25
+	}
+
+	menuDef {
+		name "main"
+		visible MENU_TRUE
+		fullscreen MENU_TRUE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+		soundLoop "music/fui.wav"
+
+		onOpen { shellhome }
+		onESC { uiScript StopRefresh ; uiScript applyBindingsOnBack ; shellback }
+		onKey 127 { uiScript clearBindingOnPage }
+		onClose { uiScript StopRefresh }
+
+		// Flat background
+		itemDef {
+			name "shell_bg"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .043 .055 .071 1
+		}
+
+		// Left rail panel
+		itemDef {
+			name "shell_rail_bg"
+			rect 0 0 230 0
+			layout left stretch
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .030 .040 .054 1
+		}
+
+		itemDef {
+			name "shell_rail_divider"
+			rect 230 0 1 0
+			layout left stretch
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .24 .30 .36 .45
+		}
+
+		// Home button / wordmark
+		itemDef {
+			name "shell_brand"
+			rect 44 34 140 64
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "ETF"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 48
+			textscale 1.30
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .77 .23 .20 1
+			style WINDOW_STYLE_EMPTY
+			noPulseOnFocus
+			action { shellhome }
+			onFocus { setitemcolor shell_brand forecolor .93 .90 .84 1 ; }
+			mouseEnter { setitemcolor shell_brand forecolor .93 .90 .84 1 ; }
+			mouseExit { setitemcolor shell_brand forecolor .77 .23 .20 1 ; }
+			leaveFocus { setitemcolor shell_brand forecolor .77 .23 .20 1 ; }
+		}
+
+		itemDef {
+			name "shell_tagline"
+			rect 46 96 220 14
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "ENEMY TERRITORY FORTRESS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 12
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			name "shell_rule"
+			rect 46 118 42 3
+			layout left top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .77 .23 .20 1
+		}
+
+		// Footer
+		itemDef {
+			name "shell_version"
+			rect 44 22 280 12
+			layout left bottom
+			visible MENU_TRUE
+			decoration
+			text FORTS_VERSION
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 10
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		itemDef {
+			name "shell_hints"
+			rect 40 22 380 12
+			layout right bottom
+			visible MENU_TRUE
+			decoration
+			text "UP/DOWN  NAVIGATE      ENTER  SELECT      ESC  BACK"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 380
+			textaligny 10
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// ----------------------------------------------------------------
+		// HOME
+		// ----------------------------------------------------------------
+		ETF_NAV_BAR(rail_home, page_home, 176)
+		ETF_NAV(rail_home, page_home, home_nav_play, 176, "PLAY", .93, .90, .84, .14, shellgoto page_play play_nav_play)
+		ETF_NAV(rail_home, page_home, home_nav_setup, 202, "SETUP", .56, .61, .67, 0, shellgoto page_setup setup_nav_setup)
+		ETF_NAV(rail_home, page_home, home_nav_extras, 228, "EXTRAS", .56, .61, .67, 0, shellgoto page_extras extras_nav_extras)
+		ETF_NAV(rail_home, page_home, home_nav_help, 254, "HELP", .56, .61, .67, 0, shellgoto page_help help_nav_help)
+		ETF_NAV(rail_home, page_home, home_nav_quit, 280, "QUIT", .78, .41, .37, 0, open etf_quit)
+
+		itemDef {
+			group page_home
+			cvarTest "ui_shell_page"
+			showCvar { page_home }
+			name "home_silhouette"
+			rect 20 30 360 360
+			layout right bottom
+			visible MENU_TRUE
+			decoration
+			background "ui/gfx/etf_fortress"
+			style WINDOW_STYLE_SHADER
+			forecolor .115 .165 .215 1
+		}
+
+		// ----------------------------------------------------------------
+		// PLAY (rail group is shared by the Play landing page and its subpages)
+		// ----------------------------------------------------------------
+		ETF_NAV_BAR(rail_play, page_play page_play_browser page_play_create page_play_quick page_play_find, 176)
+		ETF_NAV(rail_play, page_play page_play_browser page_play_create page_play_quick page_play_find, play_nav_play, 176, "PLAY", .93, .90, .84, .14, shellgoto page_play play_nav_play)
+		ETF_NAV(rail_play, page_play page_play_browser page_play_create page_play_quick page_play_find, play_nav_setup, 202, "SETUP", .56, .61, .67, 0, shellgoto page_setup setup_nav_setup)
+		ETF_NAV(rail_play, page_play page_play_browser page_play_create page_play_quick page_play_find, play_nav_extras, 228, "EXTRAS", .56, .61, .67, 0, shellgoto page_extras extras_nav_extras)
+		ETF_NAV(rail_play, page_play page_play_browser page_play_create page_play_quick page_play_find, play_nav_help, 254, "HELP", .56, .61, .67, 0, shellgoto page_help help_nav_help)
+		ETF_NAV(rail_play, page_play page_play_browser page_play_create page_play_quick page_play_find, play_nav_quit, 280, "QUIT", .78, .41, .37, 0, open etf_quit)
+
+		// Play landing
+		ETF_PAGE_PANEL(page_play)
+		ETF_PAGE_HEADING(page_play, "PLAY", "JOIN OR HOST A GAME")
+		ETF_PAGE_BACK(page_play, play_back, shellback)
+		ETF_PAGE_BUTTON(page_play, play_browser, 104, "SERVER BROWSER", uiScript UpdateFilter ; shellpush page_play_browser play_browser_list)
+		ETF_PAGE_BUTTON(page_play, play_create, 136, "CREATE GAME", uiScript loadArenas main ; uiScript setupGameIndexMulti ; shellpush page_play_create play_create_maps)
+		ETF_PAGE_BUTTON(page_play, play_quick, 168, "QUICK CONNECT", shellpush page_play_quick play_quick_server)
+		ETF_PAGE_BUTTON(page_play, play_find, 200, "FIND A PLAYER", shellpush page_play_find play_find_name)
+		itemDef {
+			group page_play
+			cvarTest "ui_shell_page"
+			showCvar { page_play }
+			name "play_reconnect"
+			rect 272 232 40 26
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "RECONNECT LAST"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 14
+			textaligny 19
+			textscale .38
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+			backcolor .070 .088 .110 .70
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			disableEmptyCvar "cl_reconnectArgs"
+			noPulseOnFocus
+			action { uiScript reconnect }
+			onFocus { setitemcolor play_reconnect forecolor .93 .90 .84 1 ; setitemcolor play_reconnect backcolor .77 .23 .20 .24 ; setitemcolor play_reconnect bordercolor .77 .23 .20 .65 ; }
+			mouseEnter { setitemcolor play_reconnect forecolor .93 .90 .84 1 ; setitemcolor play_reconnect backcolor .77 .23 .20 .24 ; setitemcolor play_reconnect bordercolor .77 .23 .20 .65 ; }
+			mouseExit { setitemcolor play_reconnect forecolor .80 .84 .88 1 ; setitemcolor play_reconnect backcolor .070 .088 .110 .70 ; setitemcolor play_reconnect bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor play_reconnect forecolor .80 .84 .88 1 ; setitemcolor play_reconnect backcolor .070 .088 .110 .70 ; setitemcolor play_reconnect bordercolor .20 .26 .32 .55 ; }
+		}
+
+		// Play / Server Browser
+		ETF_PAGE_PANEL(page_play_browser)
+		ETF_PAGE_HEADING(page_play_browser, "SERVER BROWSER", "SELECT A SERVER TO JOIN")
+		ETF_PAGE_BACK(page_play_browser, play_browser_back, uiScript StopRefresh ; shellback)
+
+		// Server source selector
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_source"
+			rect 272 88 214 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_OWNERDRAW
+			ownerdraw UI_NETSOURCE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 8
+			textscale .21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .071 .090 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Click to cycle server source: Local, Internet or Favorites"
+			action { uiScript UpdateFilter }
+			onFocus { setitemcolor play_browser_source bordercolor .77 .23 .20 .8 ; }
+			mouseEnter { setitemcolor play_browser_source bordercolor .77 .23 .20 .8 ; }
+			mouseExit { setitemcolor play_browser_source bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor play_browser_source bordercolor .28 .34 .40 .65 ; }
+		}
+
+		// Search and game-type filter fields (left of the map preview)
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_search"
+			rect 272 110 214 22
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 32
+			maxPaintChars 12
+			cvar "ui_browserSearch"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 58
+			textaligny 15
+			textscale .21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			action { uiScript RefreshFilter }
+			onFocus { setitemcolor play_browser_search bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_browser_search bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			rect 278 110 68 22
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "SEARCH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_gameindex"
+			rect 272 136 214 22
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 24
+			maxPaintChars 10
+			cvar "ui_browserGameIndexFilter"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 78
+			textaligny 15
+			textscale .21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			action { uiScript RefreshFilter }
+			onFocus { setitemcolor play_browser_gameindex bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_browser_gameindex bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			rect 278 136 100 22
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "GAMEINDEX"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_empty"
+			rect 272 164 13 13
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			cvar "ui_browserShowEmpty"
+			text "EMPTY"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .72 .76 .80 1
+			action { uiScript RefreshFilter }
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_full"
+			rect 336 164 13 13
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			cvar "ui_browserShowFull"
+			text "FULL"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .72 .76 .80 1
+			action { uiScript RefreshFilter }
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_clearfilters"
+			rect 380 163 44 15
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLEAR"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 22
+			textaligny 12
+			textscale .16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+			backcolor .085 .105 .13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Clear search and reset all browser filters"
+			noPulseOnFocus
+			action { uiScript ClearFilters }
+			onFocus { setitemcolor play_browser_clearfilters forecolor .93 .90 .84 1 ; setitemcolor play_browser_clearfilters backcolor .77 .23 .20 .28 ; setitemcolor play_browser_clearfilters bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor play_browser_clearfilters forecolor .93 .90 .84 1 ; setitemcolor play_browser_clearfilters backcolor .77 .23 .20 .28 ; setitemcolor play_browser_clearfilters bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor play_browser_clearfilters forecolor .80 .84 .88 1 ; setitemcolor play_browser_clearfilters backcolor .085 .105 .13 1 ; setitemcolor play_browser_clearfilters bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor play_browser_clearfilters forecolor .80 .84 .88 1 ; setitemcolor play_browser_clearfilters backcolor .085 .105 .13 1 ; setitemcolor play_browser_clearfilters bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_pass"
+			rect 272 180 13 13
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			cvar "ui_browserShowPasswordProtected"
+			text "PASSWORD"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .72 .76 .80 1
+			action { uiScript RefreshFilter }
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_redirect"
+			rect 350 180 13 13
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			cvar "allowRedirect"
+			text "REDIRECT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .72 .76 .80 1
+		}
+
+		// Map preview (static levelshot)
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_preview_frame"
+			rect 40 88 164 94
+			layout right top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .025 .033 .044 .95
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_preview"
+			rect 42 90 160 90
+			layout right top
+			visible MENU_TRUE
+			decoration
+			ownerdraw UI_NETMAPPREVIEW
+		}
+
+			// Server list with integrated header, flex columns and favorite toggle
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_list"
+			rect 272 196 40 180
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementwidth 120
+			elementheight 16
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_SERVERS
+			flexcolumns
+			columnmap { 5 7 0 1 2 3 }
+			columnsortkeys { -1 -1 0 1 2 3 }
+			columns 6	0 -28 4
+					0 -34 4
+					0 60 40
+					0 40 24
+					0 -50 7
+					0 -38 4
+			headerheight 18
+			columntitles { "FAV"; "PASS"; "SERVER"; "MAP"; "PLAYERS"; "PING" }
+			columnsort { uiScript ServerSort }
+			columnsortcvar "ui_browserSortKey"
+			cellaction { uiScript FavoriteColumnClick }
+			cellactioncolumn 0
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .025 .033 .044 .85
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			doubleclick { uiScript JoinServer }
+		}
+
+		ETF_BAR_BUTTON(page_play_browser, play_browser_join, 272, 380, 44, 22, "JOIN", "Join the selected server", uiScript JoinServer)
+		ETF_BAR_BUTTON(page_play_browser, play_browser_refresh, 320, 380, 62, 31, "REFRESH", "Query master servers for a fresh server list", uiScript RefreshServers)
+		ETF_BAR_BUTTON(page_play_browser, play_browser_info, 386, 380, 42, 21, "INFO", "Show server details and player list", uiScript BrowserServerInfo)
+		ETF_BAR_BUTTON(page_play_browser, play_browser_addfav, 432, 380, 42, 21, "+FAV", "Add selected server to favorites", uiScript addFavorite)
+		ETF_BAR_BUTTON(page_play_browser, play_browser_delfav, 478, 380, 42, 21, "-FAV", "Remove selected server from favorites", uiScript deleteFavorite)
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			rect 272 406 180 22
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "ENTER TO JOIN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16
+			textscale .15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			rect 208 406 90 22
+			layout right top
+			visible MENU_TRUE
+			decoration
+			text "JOIN PASSWORD"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 90
+			textaligny 16
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_password"
+			rect 40 406 160 22
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 32
+			maxPaintChars 18
+			cvar "password"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 16
+			textscale .21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Password used when joining a password-protected server; press ENTER to join"
+			action { uiScript JoinServer }
+			onFocus { setitemcolor play_browser_password bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_browser_password bordercolor .28 .34 .40 .65 ; }
+		}
+
+		// Play / Quick Connect
+		ETF_PAGE_PANEL(page_play_quick)
+		ETF_PAGE_HEADING(page_play_quick, "QUICK CONNECT", "CONNECT DIRECTLY BY SERVER ADDRESS")
+		ETF_PAGE_BACK(page_play_quick, play_quick_back, shellback)
+
+		itemDef {
+			group page_play_quick
+			cvarTest "ui_shell_page"
+			showCvar { page_play_quick }
+			rect 272 120 220 12
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "SERVER ADDRESS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			group page_play_quick
+			cvarTest "ui_shell_page"
+			showCvar { page_play_quick }
+			name "play_quick_server"
+			rect 272 136 40 23
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 45
+			maxPaintChars 30
+			cvar "ui_specifyserver"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 16
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_quick_server bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_quick_server bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_quick
+			cvarTest "ui_shell_page"
+			showCvar { page_play_quick }
+			rect 272 174 110 12
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "PORT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			group page_play_quick
+			cvarTest "ui_shell_page"
+			showCvar { page_play_quick }
+			name "play_quick_port"
+			rect 272 188 110 23
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 8
+			maxPaintChars 8
+			cvar "ui_specifyport"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 16
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_quick_port bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_quick_port bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_quick
+			cvarTest "ui_shell_page"
+			showCvar { page_play_quick }
+			rect 420 174 200 12
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "PASSWORD (OPTIONAL)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			group page_play_quick
+			cvarTest "ui_shell_page"
+			showCvar { page_play_quick }
+			name "play_quick_pass"
+			rect 420 188 40 23
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 15
+			maxPaintChars 20
+			cvar "password"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 16
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_quick_pass bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_quick_pass bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_quick
+			cvarTest "ui_shell_page"
+			showCvar { page_play_quick }
+			name "play_quick_addfav"
+			rect 272 234 14 14
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			cvar "ui_addSpecifyFavorites"
+			text "ADD TO FAVOURITES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 12
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+		}
+
+		itemDef {
+			group page_play_quick
+			cvarTest "ui_shell_page"
+			showCvar { page_play_quick }
+			rect 272 262 240 12
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "FAVOURITE NAME (OPTIONAL)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			group page_play_quick
+			cvarTest "ui_shell_page"
+			showCvar { page_play_quick }
+			name "play_quick_favname"
+			rect 272 278 40 23
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 50
+			maxPaintChars 30
+			cvar "ui_favServerName"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 16
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_quick_favname bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_quick_favname bordercolor .28 .34 .40 .65 ; }
+		}
+
+		ETF_PAGE_BUTTON(page_play_quick, play_quick_connect, 338, "CONNECT", uiScript JoinSpecifiedServer)
+
+		// Play / Find a Player
+		ETF_PAGE_PANEL(page_play_find)
+		ETF_PAGE_HEADING(page_play_find, "FIND A PLAYER", "SEARCH SERVER PLAYER LISTS")
+		ETF_PAGE_BACK(page_play_find, play_find_back, shellback)
+
+		itemDef {
+			group page_play_find
+			cvarTest "ui_shell_page"
+			showCvar { page_play_find }
+			rect 272 120 180 12
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "PLAYER NAME"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			group page_play_find
+			cvarTest "ui_shell_page"
+			showCvar { page_play_find }
+			name "play_find_name"
+			rect 272 136 40 23
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 15
+			maxPaintChars 15
+			cvar "ui_findplayer"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 16
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_find_name bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_find_name bordercolor .28 .34 .40 .65 ; }
+		}
+
+		ETF_PAGE_BUTTON(page_play_find, play_find_search, 170, "SEARCH", uiScript FindPlayer)
+
+		itemDef {
+			group page_play_find
+			cvarTest "ui_shell_page"
+			showCvar { page_play_find }
+			name "play_find_list"
+			rect 272 206 40 116
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementwidth 120
+			elementheight 16
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_FINDPLAYER
+			columns 2	2 125 18
+					128 190 32
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textscale .23
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .025 .033 .044 .85
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			doubleclick { uiScript FoundPlayerJoinServer }
+		}
+
+		ETF_PAGE_BUTTON(page_play_find, play_find_join, 334, "JOIN SELECTED", uiScript FoundPlayerJoinServer)
+
+		itemDef {
+			group page_play_find
+			cvarTest "ui_shell_page"
+			showCvar { page_play_find }
+			rect 272 370 220 12
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "SERVER PASSWORD (OPTIONAL)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			group page_play_find
+			cvarTest "ui_shell_page"
+			showCvar { page_play_find }
+			name "play_find_pass"
+			rect 272 386 40 23
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 15
+			maxPaintChars 20
+			cvar "password"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 16
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_find_pass bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_find_pass bordercolor .28 .34 .40 .65 ; }
+		}
+
+		// Play / Create Game
+		ETF_PAGE_PANEL(page_play_create)
+		ETF_PAGE_HEADING(page_play_create, "CREATE GAME", "HOST A LOCAL OR DEDICATED MATCH")
+		ETF_PAGE_BACK(page_play_create, play_create_back, shellback)
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_maps"
+			rect 272 88 216 136
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementwidth 130
+			elementheight 16
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_ALLMAPS
+			flexcolumns
+			columns 1	0 100 36
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textscale .23
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .025 .033 .044 .85
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { syncFeederSelection play_create_maps ui_currentNetMap }
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_preview_frame"
+			rect 40 88 164 94
+			layout right top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .025 .033 .044 .95
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_preview"
+			rect 42 90 160 90
+			layout right top
+			visible MENU_TRUE
+			decoration
+			ownerdraw UI_MAPPREVIEW
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_mapname"
+			rect 42 188 160 14
+			layout right top
+			visible MENU_TRUE
+			decoration
+			ownerdraw UI_ALLMAPS_SELECTION
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 5
+			textscale .21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .72 .76 .80 1
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_name"
+			rect 272 230 40 22
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 15
+			maxPaintChars 24
+			cvar "hostname"
+			text "SERVER NAME"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 15
+			textscale .21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_create_name bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_create_name bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_mode"
+			rect 272 256 202 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_OWNERDRAW
+			ownerdraw UI_GAMEINDEX_MAPNAME
+			textalign ITEM_ALIGN_LEFT
+			textalignx 30
+			textaligny 7
+			textscale .21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			action { uiScript changeGameIndex }
+			onFocus { setitemcolor play_create_mode bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_create_mode bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			rect 278 256 50 20
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "MODE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_dedicated"
+			rect 40 256 156 20
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			cvar "ui_dedicated"
+			cvarFloatList { "OFF" 0 "LAN" 1 "INTERNET" 2 }
+			text "DEDICATED:"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 15
+			textscale .21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_create_dedicated bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_create_dedicated bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_ff"
+			rect 272 282 14 14
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			cvar "g_friendlyFire"
+			text "FRIENDLY FIRE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 12
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_pure"
+			rect 386 282 14 14
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			cvar "sv_pure"
+			text "PURE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 12
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_dl"
+			rect 442 282 14 14
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			cvar "sv_allowDownload"
+			text "DOWNLOADS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 12
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_vote"
+			rect 528 282 14 14
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			cvar "g_allowVote"
+			text "VOTES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 12
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_maxclients"
+			rect 272 304 164 20
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 4
+			maxPaintChars 4
+			cvar "sv_maxclients"
+			text "MAX CLIENTS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_create_maxclients bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_create_maxclients bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_timelimit"
+			rect 442 304 40 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 4
+			maxPaintChars 4
+			cvar "timelimit"
+			text "TIME LIMIT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_create_timelimit bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_create_timelimit bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_password"
+			rect 272 328 164 20
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 12
+			maxPaintChars 10
+			cvar "password"
+			text "PASSWORD"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_create_password bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_create_password bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_rcon"
+			rect 442 328 40 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 12
+			maxPaintChars 10
+			cvar "rconPassword"
+			text "RCON"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_create_rcon bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_create_rcon bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_admin"
+			rect 272 352 164 20
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 12
+			maxPaintChars 10
+			cvar "g_adminPassword"
+			text "ADMIN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_create_admin bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_create_admin bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_match"
+			rect 442 352 40 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 12
+			maxPaintChars 10
+			cvar "g_matchPassword"
+			text "MATCH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			onFocus { setitemcolor play_create_match bordercolor .77 .23 .20 .8 ; }
+			leaveFocus { setitemcolor play_create_match bordercolor .28 .34 .40 .65 ; }
+		}
+
+		ETF_PAGE_BUTTON(page_play_create, play_create_start, 380, "START GAME", uiScript StartServer)
+
+		// ----------------------------------------------------------------
+		// SETUP
+		// ----------------------------------------------------------------
+		// Every Setup page keeps the shared rail visible.
+		ETF_NAV_BAR(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, 202)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, setup_nav_play, 176, "PLAY", .56, .61, .67, 0, shellgoto page_play play_nav_play)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, setup_nav_setup, 202, "SETUP", .93, .90, .84, .14, shellgoto page_setup setup_nav_setup)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, setup_nav_extras, 228, "EXTRAS", .56, .61, .67, 0, shellgoto page_extras extras_nav_extras)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, setup_nav_help, 254, "HELP", .56, .61, .67, 0, shellgoto page_help help_nav_help)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, setup_nav_quit, 280, "QUIT", .78, .41, .37, 0, open etf_quit)
+
+		// Setup landing page
+		ETF_PAGE_PANEL(page_setup)
+		ETF_PAGE_HEADING(page_setup, "SETUP", "GAMEPLAY, VIEW, CONTROLS, CLASSES, FORTRESS AND SYSTEM")
+		ETF_PAGE_BACK(page_setup, setup_back, shellback)
+		ETF_SETUP_HUB_ROW(page_setup, setup_nav_game, 104, "GAMEPLAY", "Player name, tooltips, prediction, reload and downloads", uiScript readname ; shellpush page_setup_game setup_game_name)
+		ETF_SETUP_HUB_ROW(page_setup, setup_nav_view, 144, "VIEW & HUD", "Crosshair, HUD readouts, effects and HUD selection", shellpush page_setup_view setup_view_crosshair)
+		ETF_SETUP_HUB_ROW(page_setup, setup_nav_controls, 184, "CONTROLS", "Key bindings, mouse and sensitivity", shellpush page_setup_controls setup_controls_mouse)
+		ETF_SETUP_HUB_ROW(page_setup, setup_nav_classes, 224, "CLASS OPTIONS", "Per-class configs and class-specific options", shellpush page_setup_classes setup_class_recon)
+		ETF_SETUP_HUB_ROW(page_setup, setup_nav_fortress, 264, "FORTRESS OPTIONS", "ETF-specific gameplay, scoreboard, timer and ammo features", shellpush page_setup_fortress setup_fortress_configs)
+		ETF_SETUP_HUB_ROW(page_setup, setup_nav_system, 304, "SYSTEM", "Display and graphics, sound, network and memory", shellpush page_setup_system setup_system_display)
+		itemDef {
+			group page_setup
+			cvarTest "ui_shell_page"
+			showCvar { page_setup }
+			rect 272 394 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "CHANGES APPLY IMMEDIATELY UNLESS A PAGE SAYS OTHERWISE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / Gameplay
+		ETF_PAGE_PANEL(page_setup_game)
+		ETF_PAGE_HEADING(page_setup_game, "GAMEPLAY", "PLAYER, RELOAD AND INPUT OPTIONS")
+		ETF_PAGE_BACK(page_setup_game, setup_game_back, shellback)
+		ETF_SETTING_SECTION(page_setup_game, 100, "PLAYER NAME")
+		itemDef {
+			group page_setup_game
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_game }
+			name "setup_game_name"
+			rect 272 116 128 22
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 31
+			maxPaintChars 24
+			cvar "ui_name"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 15
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "The name you are playing as"
+			onFocus { setitemcolor setup_game_name bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor setup_game_name bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor setup_game_name bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor setup_game_name bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			group page_setup_game
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_game }
+			name "setup_game_setname"
+			rect 40 116 76 22
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SET NAME"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 38
+			textaligny 15
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .085 .105 .13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			noPulseOnFocus
+			tooltip "Apply the player name"
+			action { uiScript setname }
+			onFocus { setitemcolor setup_game_setname forecolor .93 .90 .84 1 ; setitemcolor setup_game_setname backcolor .77 .23 .20 .28 ; setitemcolor setup_game_setname bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor setup_game_setname forecolor .93 .90 .84 1 ; setitemcolor setup_game_setname backcolor .77 .23 .20 .28 ; setitemcolor setup_game_setname bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor setup_game_setname forecolor .82 .86 .90 1 ; setitemcolor setup_game_setname backcolor .085 .105 .13 1 ; setitemcolor setup_game_setname bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor setup_game_setname forecolor .82 .86 .90 1 ; setitemcolor setup_game_setname backcolor .085 .105 .13 1 ; setitemcolor setup_game_setname bordercolor .28 .34 .40 .65 ; }
+		}
+		ETF_SETTING_SECTION(page_setup_game, 150, "GAMEPLAY")
+		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_tooltips, 166, "ui_showtooltips", "SHOW TOOLTIPS", "Enables or disables the display of tooltips")
+		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_predict, 190, "cg_predictWeapons", "WEAPON PREDICTION", "Enables prediction of hitscan weapons")
+		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_download, 214, "cl_allowDownload", "AUTO DOWNLOAD", "Automatically download missing files from the server")
+		ETF_SETTING_MULTI(page_setup_game, setup_game_reload, 240, "cg_autoReload", "AUTO RELOAD", { "NEVER" 0 "WHEN IDLE" 1 "EMPTY CLIP" 2 "CLIP EMPTY" 3 }, "Determines when your weapon reloads")
+		itemDef {
+			group page_setup_game
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_game }
+			rect 272 294 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "PLAYER NAME IS APPLIED WHEN YOU CLICK SET NAME"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / View & HUD landing
+		ETF_PAGE_PANEL(page_setup_view)
+		ETF_PAGE_HEADING(page_setup_view, "VIEW & HUD", "CROSSHAIR, HUD READOUTS, EFFECTS AND HUD SELECTION")
+		ETF_PAGE_BACK(page_setup_view, setup_view_back, shellback)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_crosshair, 110, "CROSSHAIR", "Size, colours, transparency and health display", shellpush page_setup_view_crosshair setup_view_crosshair_preview)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_hud, 152, "HUD", "Readouts, markers, chat and team overlay", shellpush page_setup_view_hud setup_view_hud_aids)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_effects, 194, "EFFECTS", "Visual effects, skies, flares and timings", shellpush page_setup_view_effects setup_view_fx_low)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_selecthud, 236, "SELECT HUD", "Choose a HUD layout and style", uiScript FindHuds ; shellpush page_setup_view_selecthud setup_hud_hud_list)
+
+		// Setup / View / Crosshair
+		ETF_PAGE_PANEL(page_setup_view_crosshair)
+		ETF_PAGE_HEADING(page_setup_view_crosshair, "CROSSHAIR", "SIZE, COLOURS AND HEALTH DISPLAY")
+		ETF_PAGE_BACK(page_setup_view_crosshair, setup_crosshair_back, shellback)
+		itemDef {
+			group page_setup_view_crosshair
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_crosshair }
+			rect 272 100 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "CROSSHAIR STYLE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+		}
+		itemDef {
+			group page_setup_view_crosshair
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_crosshair }
+			rect 272 116 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "CLICK PREVIEW TO CYCLE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		itemDef {
+			group page_setup_view_crosshair
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_crosshair }
+			rect 40 98 68 68
+			layout right top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .025 .033 .044 .95
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+		}
+		itemDef {
+			group page_setup_view_crosshair
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_crosshair }
+			name "setup_view_crosshair_preview"
+			rect 42 100 64 64
+			layout right top
+			visible MENU_TRUE
+			ownerdraw UI_CROSSHAIR
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Click to cycle crosshair style"
+			onFocus { setitemcolor setup_view_crosshair_preview bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor setup_view_crosshair_preview bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor setup_view_crosshair_preview bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor setup_view_crosshair_preview bordercolor .28 .34 .40 .65 ; }
+		}
+		ETF_SETTING_MULTI(page_setup_view_crosshair, setup_view_crosshair_size, 178, "cg_crosshairSize", "CROSSHAIR SIZE", { "TINY" 24 "SMALL" 32 "MEDIUM" 48 "LARGE" 64 "HUGE" 96 }, "Set the size of the in-game crosshair")
+		itemDef {
+			group page_setup_view_crosshair
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_crosshair }
+			name "setup_view_crosshair_color"
+			rect 272 204 40 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			cvar "cg_crosshairColor"
+			cvarTest "cg_crosshairHealth"
+			disableCvar { "1" }
+			text "PRIMARY COLOR"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 15
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			noPulseOnFocus
+			cvarStrList { "White"; "white"; "Yellow"; "yellow"; "Red"; "red"; "Green"; "green"; "Blue"; "blue"; "Magenta"; "magenta"; "Cyan"; "cyan"; "Orange"; "orange"; "Light Blue"; "0xa0c0ff"; "Medium Blue"; "mdblue"; "Light Red"; "0xffc0a0"; "Medium Red"; "mdred"; "Light Green"; "0xa0ffc0"; "Medium Green"; "mdgreen"; "Dark Green"; "dkgreen"; "Medium Cyan"; "mdcyan"; "Medium Yellow"; "mdyellow"; "Medium Orange"; "mdorange"; "Light Grey"; "ltgrey"; "Medium Grey"; "mdgrey"; "Dark Grey"; "dkgrey"; "Black"; "black" }
+			tooltip "Select the colour of the primary crosshair"
+			onFocus { setitemcolor setup_view_crosshair_color forecolor .93 .90 .84 1 ; setitemcolor setup_view_crosshair_color backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor setup_view_crosshair_color forecolor .93 .90 .84 1 ; setitemcolor setup_view_crosshair_color backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor setup_view_crosshair_color forecolor .82 .86 .90 1 ; setitemcolor setup_view_crosshair_color backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor setup_view_crosshair_color forecolor .82 .86 .90 1 ; setitemcolor setup_view_crosshair_color backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			group page_setup_view_crosshair
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_crosshair }
+			name "setup_view_crosshair_altcolor"
+			rect 272 230 40 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			cvar "cg_crosshairColorAlt"
+			cvarTest "cg_crosshairHealth"
+			disableCvar { "1" }
+			text "ALTERNATE COLOR"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 15
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			noPulseOnFocus
+			cvarStrList { "White"; "white"; "Yellow"; "yellow"; "Red"; "red"; "Green"; "green"; "Blue"; "blue"; "Magenta"; "magenta"; "Cyan"; "cyan"; "Orange"; "orange"; "Light Blue"; "0xa0c0ff"; "Medium Blue"; "mdblue"; "Light Red"; "0xffc0a0"; "Medium Red"; "mdred"; "Light Green"; "0xa0ffc0"; "Medium Green"; "mdgreen"; "Dark Green"; "dkgreen"; "Medium Cyan"; "mdcyan"; "Medium Yellow"; "mdyellow"; "Medium Orange"; "mdorange"; "Light Grey"; "ltgrey"; "Medium Grey"; "mdgrey"; "Dark Grey"; "dkgrey"; "Black"; "black" }
+			tooltip "Select the colour of the alternate crosshair"
+			onFocus { setitemcolor setup_view_crosshair_altcolor forecolor .93 .90 .84 1 ; setitemcolor setup_view_crosshair_altcolor backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor setup_view_crosshair_altcolor forecolor .93 .90 .84 1 ; setitemcolor setup_view_crosshair_altcolor backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor setup_view_crosshair_altcolor forecolor .82 .86 .90 1 ; setitemcolor setup_view_crosshair_altcolor backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor setup_view_crosshair_altcolor forecolor .82 .86 .90 1 ; setitemcolor setup_view_crosshair_altcolor backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			group page_setup_view_crosshair
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_crosshair }
+			rect 272 256 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "PRIMARY ALPHA"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 12
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+		}
+		itemDef {
+			group page_setup_view_crosshair
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_crosshair }
+			name "setup_view_crosshair_alpha"
+			rect 40 256 128 18
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			cvarFloat "cg_crosshairAlpha" 1 0 1
+			cvarTest "cg_crosshairHealth"
+			disableCvar { "1" }
+			scale 1
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			tooltip "Transparency level of the primary crosshair"
+			noPulseOnFocus
+			onFocus { setitemcolor setup_view_crosshair_alpha backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor setup_view_crosshair_alpha backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor setup_view_crosshair_alpha backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor setup_view_crosshair_alpha backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			group page_setup_view_crosshair
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_crosshair }
+			rect 272 282 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "ALTERNATE ALPHA"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 12
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+		}
+		itemDef {
+			group page_setup_view_crosshair
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_crosshair }
+			name "setup_view_crosshair_altalpha"
+			rect 40 282 128 18
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			cvarFloat "cg_crosshairAlphaAlt" 1 0 1
+			cvarTest "cg_crosshairHealth"
+			disableCvar { "1" }
+			scale 1
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			tooltip "Transparency level of the alternate crosshair"
+			noPulseOnFocus
+			onFocus { setitemcolor setup_view_crosshair_altalpha backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor setup_view_crosshair_altalpha backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor setup_view_crosshair_altalpha backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor setup_view_crosshair_altalpha backcolor .055 .070 .090 .55 ; }
+		}
+		ETF_SETTING_CHECKBOX(page_setup_view_crosshair, setup_view_crosshair_friendly, 310, "cg_friendlyCrosshair", "FRIENDLY CROSSHAIR", "Change crosshair colour to indicate teammates")
+		ETF_SETTING_CHECKBOX(page_setup_view_crosshair, setup_view_crosshair_health, 334, "cg_crosshairHealth", "HEALTH IN CROSSHAIR", "Crosshair colour represents your health")
+
+		// Setup / View / HUD
+		ETF_PAGE_PANEL(page_setup_view_hud)
+		ETF_PAGE_HEADING(page_setup_view_hud, "HUD", "READOUTS, MARKERS, CHAT AND TEAM OVERLAY")
+		ETF_PAGE_BACK(page_setup_view_hud, setup_hud_back, shellback)
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_aids, 102, "cg_visualAids", "DRAW VISUAL AIDS", "Draw icons corresponding to sounds and events")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_panels, 126, "cg_drawPanel", "DRAW PANELS", "Draw in-game panels such as scoreboards")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_speed, 150, "cg_drawSpeedometer", "DRAW SPEEDOMETER", "Displays your current speed on the HUD")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_fps, 174, "cg_drawFPS", "SHOW FPS", "Displays your current FPS on the HUD")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_timer, 198, "cg_drawTimer", "SHOW TIMER", "Displays the current game timer on the HUD")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_attacker, 222, "cg_drawAttacker", "IDENTIFY ATTACKER", "Displays your most recent attacker on the HUD")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_markers, 246, "cg_drawFriend", "DRAW TEAM MARKERS", "Places a marker over teammates")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_targets, 270, "cg_drawCrosshairNames", "IDENTIFY TARGETS", "Show the name of the person in your crosshairs")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_chat, 294, "cg_mergemm2", "SINGLE CHATBOX", "Put all chat messages in one location")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_sentry, 318, "cg_showSentryCam", "SHOW SENTRY CAM", "Shows an engineer what their sentry sees")
+		ETF_SETTING_MULTI(page_setup_view_hud, setup_view_hud_overlay, 342, "cg_drawTeamOverlay", "TEAM OVERLAY", { "OFF" 0 "UPPER RIGHT" 1 "LOWER RIGHT" 2 "LOWER LEFT" 3 }, "Where to draw the team overlay")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_reload, 368, "cg_drawReloadBar", "RELOAD BAR", "Show a reload progress bar on the HUD")
+
+		// Setup / View / Effects
+		ETF_PAGE_PANEL(page_setup_view_effects)
+		ETF_PAGE_HEADING(page_setup_view_effects, "EFFECTS", "VISUAL EFFECTS, SKIES AND TIMINGS")
+		ETF_PAGE_BACK(page_setup_view_effects, setup_fx_back, shellback)
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_low, 272, 98, 150, left, "cg_lowEffects", "LOW EFFECTS", "Increase framerate by using fewer effects")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_impact, 272, 124, 150, left, "cg_impactVibration", "IMPACT VIBRATIONS", "Shake the screen when big impacts occur")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_3dexpl, 272, 150, 150, left, "cg_no3DExplosions", "NO 3D EXPLOSIONS", "Don't use 3D effects for explosions")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_flares, 272, 176, 150, left, "cg_flares", "DRAW FLARES", "Draw sun flares; disable to increase FPS")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_fastsky, 272, 202, 150, left, "r_fastSky", "LOW QUALITY SKY", "Reduces sky quality to gain FPS")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_simple, 44, 98, 150, right, "cg_simpleItems", "SIMPLE ITEMS", "Replace some models with 2D sprites to save FPS")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_dynlight, 44, 124, 150, right, "r_dynamiclight", "DYNAMIC LIGHTS", "Enable dynamic lighting")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_dotcolor, 44, 150, 150, right, "cg_sniperDotColors", "SNIPER DOT COLORS", "Colour sniper dots with team colours")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_dotpredict, 44, 176, 150, right, "cg_sniperHistoricalSight", "SNIPER DOT PREDICTION", "Use historical data for sniper dot prediction")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_skies, 44, 202, 150, right, "cg_drawSkyPortal", "DRAW PORTAL SKIES", "Render portal skyboxes")
+		ETF_SETTING_SLIDER(page_setup_view_effects, setup_view_fx_brass, 240, "cg_brassTime", 2500, 0, 2500, 1, "EJECTING BRASS", "How long to show shells ejected from your weapon")
+		ETF_SETTING_SLIDER(page_setup_view_effects, setup_view_fx_atmos, 268, "cg_atmosphericEffects", 10, 0, 10, 10, "ATMOSPHERIC EFFECTS", "Strength of effects such as rain and snow")
+		ETF_SETTING_SLIDER(page_setup_view_effects, setup_view_fx_marks, 296, "cg_markTime", 20000, 0, 50000, 1, "WALLMARK TIME", "How long wallmarks are shown for")
+		ETF_SETTING_SLIDER(page_setup_view_effects, setup_view_fx_dotscale, 324, "cg_sniperDotScale", 2, 1, 3, 10, "SNIPER DOT SCALE", "Size of the sniper dot")
+
+		// Setup / View / Select HUD
+		ETF_PAGE_PANEL(page_setup_view_selecthud)
+		ETF_PAGE_HEADING(page_setup_view_selecthud, "SELECT HUD", "CHOOSE A HUD LAYOUT AND STYLE")
+		ETF_PAGE_BACK(page_setup_view_selecthud, setup_hud_select_back, shellback)
+		itemDef {
+			group page_setup_view_selecthud
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_selecthud }
+			rect 272 94 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "HUD"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		itemDef {
+			group page_setup_view_selecthud
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_selecthud }
+			name "setup_hud_hud_list"
+			rect 272 108 208 88
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 16
+			textscale .21
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_HUDS
+			columns 1 0 100 36
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .24
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			tooltip "Select a HUD layout"
+		}
+		itemDef {
+			group page_setup_view_selecthud
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_selecthud }
+			rect 272 204 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "STYLE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		itemDef {
+			group page_setup_view_selecthud
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_selecthud }
+			name "setup_hud_style_list"
+			rect 272 218 208 80
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 16
+			textscale .21
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_HUDSVARIANT
+			columns 1 0 100 36
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .24
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			tooltip "Select a HUD style"
+		}
+		itemDef {
+			group page_setup_view_selecthud
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_selecthud }
+			rect 40 108 164 94
+			layout right top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .025 .033 .044 .95
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+		}
+		itemDef {
+			group page_setup_view_selecthud
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_selecthud }
+			rect 42 110 160 90
+			layout right top
+			visible MENU_TRUE
+			decoration
+			ownerdraw UI_HUD_PREVIEW
+		}
+		itemDef {
+			group page_setup_view_selecthud
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_selecthud }
+			rect 272 304 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "DESCRIPTION"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		itemDef {
+			group page_setup_view_selecthud
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_selecthud }
+			name "setup_hud_desc"
+			rect 272 318 40 50
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 14
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_HUDDESCR
+			notselectable
+			columns 1 0 100 90
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .72 .76 .80 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+		ETF_SETUP_LINK(page_setup_view_selecthud, setup_hud_apply, 384, "APPLY HUD", uiScript applyHud)
+
+		// Setup / Controls landing
+		ETF_PAGE_PANEL(page_setup_controls)
+		ETF_PAGE_HEADING(page_setup_controls, "CONTROLS", "MOUSE, SENSITIVITY AND KEY BINDINGS")
+		ETF_PAGE_BACK(page_setup_controls, setup_controls_back, shellback)
+		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_mouse, 104, "MOUSE & SENSITIVITY", "Sensitivity, invert mouse and smoothing", shellpush page_setup_controls_mouse setup_controls_sensitivity)
+		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_move, 146, "MOVEMENT", "Forward, back, strafe, jump, crouch and walk", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_MOVE ; shellpush page_setup_controls_move setup_bind_move_list)
+		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_shoot, 188, "ATTACKING", "Fire, weapon slots, reload and grenades", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_SHOOT ; shellpush page_setup_controls_shoot setup_bind_shoot_list)
+		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_misc, 230, "MISCELLANEOUS", "Class, team, zoom, flag and screenshot binds", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_MISC ; shellpush page_setup_controls_misc setup_bind_misc_list)
+		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_coms, 272, "COMMUNICATIONS", "Radio commands, medic and engineer calls", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_COMS ; shellpush page_setup_controls_coms setup_bind_coms_list)
+		itemDef {
+			group page_setup_controls
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_controls }
+			rect 272 336 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "BACK APPLIES AND SAVES KEY BINDINGS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / Controls / Mouse
+		ETF_PAGE_PANEL(page_setup_controls_mouse)
+		ETF_PAGE_HEADING(page_setup_controls_mouse, "MOUSE", "POINTER AND MOVEMENT RESPONSE")
+		ETF_PAGE_BACK(page_setup_controls_mouse, setup_mouse_back, shellback)
+		ETF_SETTING_SLIDER(page_setup_controls_mouse, setup_controls_sensitivity, 116, "sensitivity", 5, 2, 30, 1, "SENSITIVITY", "How much mouse movement affects aiming")
+		ETF_SETTING_MULTI(page_setup_controls_mouse, setup_controls_invert, 146, "m_pitch", "INVERT MOUSE", { "NO" 0.022 "YES" -0.022 }, "Reverse the up and down direction of the mouse")
+		ETF_SETTING_CHECKBOX(page_setup_controls_mouse, setup_controls_smooth, 176, "m_filter", "SMOOTH MOUSE", "Smooths out mouse movement")
+		itemDef {
+			group page_setup_controls_mouse
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_controls_mouse }
+			rect 272 222 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "MOUSE CHANGES APPLY IMMEDIATELY"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / Controls / Bindings
+		ETF_BIND_PAGE(page_setup_controls_move, setup_bind_move_back, setup_bind_move_list, setup_bind_move_clear, "MOVEMENT BINDINGS", FEEDER_BIND_MOVE, BINDING_TABLE_MOVE)
+		ETF_BIND_PAGE(page_setup_controls_shoot, setup_bind_shoot_back, setup_bind_shoot_list, setup_bind_shoot_clear, "ATTACKING BINDINGS", FEEDER_BIND_SHOOT, BINDING_TABLE_SHOOT)
+		ETF_BIND_PAGE(page_setup_controls_misc, setup_bind_misc_back, setup_bind_misc_list, setup_bind_misc_clear, "MISCELLANEOUS BINDINGS", FEEDER_BIND_MISC, BINDING_TABLE_MISC)
+		ETF_BIND_PAGE(page_setup_controls_coms, setup_bind_coms_back, setup_bind_coms_list, setup_bind_coms_clear, "COMMUNICATIONS BINDINGS", FEEDER_BIND_COMS, BINDING_TABLE_COMS)
+
+		// Setup / Class options landing
+		ETF_PAGE_PANEL(page_setup_classes)
+		ETF_PAGE_HEADING(page_setup_classes, "CLASS OPTIONS", "PER-CLASS CONFIGS AND CLASS-SPECIFIC OPTIONS")
+		ETF_PAGE_BACK(page_setup_classes, setup_classes_back, shellback)
+		ETF_SETTING_SECTION(page_setup_classes, 96, "CHOOSE A CLASS")
+		ETF_SETUP_LINK(page_setup_classes, setup_class_recon, 118, "RECON", uiScript setClassConfigNum 1 ; shellpush page_setup_class_recon setup_class_recon_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_sniper, 146, "SNIPER", uiScript setClassConfigNum 2 ; shellpush page_setup_class_sniper setup_class_sniper_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_soldier, 174, "SOLDIER", uiScript setClassConfigNum 3 ; shellpush page_setup_class_soldier setup_class_soldier_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_grenadier, 202, "GRENADIER", uiScript setClassConfigNum 4 ; shellpush page_setup_class_grenadier setup_class_grenadier_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_paramedic, 230, "PARAMEDIC", uiScript setClassConfigNum 5 ; shellpush page_setup_class_paramedic setup_class_paramedic_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_minigunner, 258, "MINIGUNNER", uiScript setClassConfigNum 6 ; shellpush page_setup_class_minigunner setup_class_minigunner_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_flametrooper, 286, "FLAME TROOPER", uiScript setClassConfigNum 7 ; shellpush page_setup_class_flametrooper setup_class_flametrooper_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_agent, 314, "AGENT", uiScript setClassConfigNum 8 ; shellpush page_setup_class_agent setup_class_agent_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_engineer, 342, "ENGINEER", uiScript setClassConfigNum 9 ; shellpush page_setup_class_engineer setup_class_engineer_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_civilian, 370, "CIVILIAN", uiScript setClassConfigNum 10 ; shellpush page_setup_class_civilian setup_class_civilian_config)
+		itemDef {
+			group page_setup_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_classes }
+			rect 272 410 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "EACH CLASS STORES ITS OWN CONFIG AND OPTIONS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / Class pages
+		ETF_CLASS_PAGE(page_setup_class_recon, setup_class_recon_back, setup_class_recon_config, setup_class_recon_save, setup_class_recon_load, 1, "RECON", "An extremely fast, lightly armoured class.\nBuilt for flag runs and rapid response.")
+		ETF_CLASS_PAGE(page_setup_class_sniper, setup_class_sniper_back, setup_class_sniper_config, setup_class_sniper_save, setup_class_sniper_load, 2, "SNIPER", "Long-range specialist with high accuracy.\nControls sightlines with the sniper rifle.")
+		ETF_CLASS_PAGE(page_setup_class_soldier, setup_class_soldier_back, setup_class_soldier_config, setup_class_soldier_save, setup_class_soldier_load, 3, "SOLDIER", "General-purpose combat class.\nRocket launcher and heavy armour.")
+		ETF_CLASS_PAGE(page_setup_class_grenadier, setup_class_grenadier_back, setup_class_grenadier_config, setup_class_grenadier_save, setup_class_grenadier_load, 4, "GRENADIER", "Area denial and splash damage.\nGrenade launcher and pipe launcher.")
+		ETF_CLASS_PAGE(page_setup_class_paramedic, setup_class_paramedic_back, setup_class_paramedic_config, setup_class_paramedic_save, setup_class_paramedic_load, 5, "PARAMEDIC", "Medium-armoured support class.\nHeals teammates and revives the fallen.")
+		ETF_CLASS_PAGE(page_setup_class_minigunner, setup_class_minigunner_back, setup_class_minigunner_config, setup_class_minigunner_save, setup_class_minigunner_load, 6, "MINIGUNNER", "Heavy weapons and heavy armour.\nVery slow, but devastating up close.")
+		ETF_CLASS_PAGE(page_setup_class_flametrooper, setup_class_flametrooper_back, setup_class_flametrooper_config, setup_class_flametrooper_save, setup_class_flametrooper_load, 7, "FLAME TROOPER", "Fast lightweight attacker.\nFlamethrower and napalm cannon.")
+		ETF_CLASS_PAGE(page_setup_class_agent, setup_class_agent_back, setup_class_agent_config, setup_class_agent_save, setup_class_agent_load, 8, "AGENT", "Infiltrator with disguises.\nDart gun, double barrel and gas grenades.")
+		ETF_CLASS_PAGE(page_setup_class_engineer, setup_class_engineer_back, setup_class_engineer_config, setup_class_engineer_save, setup_class_engineer_load, 9, "ENGINEER", "Ultimate defensive class.\nBuilds autosentries and supply stations.")
+		ETF_CLASS_PAGE(page_setup_class_civilian, setup_class_civilian_back, setup_class_civilian_config, setup_class_civilian_save, setup_class_civilian_load, 10, "CIVILIAN", "Target-practice class.\nFragile and carrying only an axe.")
+
+		// Setup / Fortress options
+		ETF_PAGE_PANEL(page_setup_fortress)
+		ETF_PAGE_HEADING(page_setup_fortress, "FORTRESS OPTIONS", "ETF-SPECIFIC GAMEPLAY AND HUD FEATURES")
+		ETF_PAGE_BACK(page_setup_fortress, setup_fortress_back, shellback)
+		ETF_SETTING_SECTION(page_setup_fortress, 96, "FORTRESS GAMEPLAY")
+		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_configs, 114, "cg_execClassConfigs", "ALL CLASS CONFIGS", { "OFF" 0 "FIRST SPAWN" 1 "ALL SPAWNS" 2 }, "When to execute class config files")
+		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_mapconfigs, 142, "cg_execMapConfigs", "MAP CONFIGS", "Execute map-specific configuration files")
+		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_classsound, 166, "cg_playClassSound", "CLASS SPAWN SOUND", "Play a sound when spawn changed class")
+		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_agentspeed, 190, "cg_adjustAgentSpeed", "AGENT SPEED MATCHES DISGUISE", "Adjust agent speed to match the disguised class")
+		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_oldmenus, 214, "cg_oldSkoolMenu", "OLD STYLE POPUP MENUS", "Use the legacy popup menu style")
+		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_obits, 238, "cg_filterObituaries", "FILTER OBITUARIES", "Disable death messages")
+		ETF_SETTING_SECTION(page_setup_fortress, 268, "FORTRESS HUD")
+		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_sortmode, 286, "cg_scoreboardsortmode", "SCOREBOARD SORT", { "TEAM" 0 "NAME" 1 "SCORE" 2 "PING" 3 }, "Default scoreboard sorting mode")
+		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_snapshot, 310, "cg_scoreSnapshot", "SCOREBOARD SNAPSHOT", { "OFF" 0 "TGA" 1 "JPEG" 2 }, "Save an image of the scoreboard at game end")
+		ETF_SETUP_LINK(page_setup_fortress, setup_fortress_extra, 344, "TIMERS & AMMO LIMITS", shellpush page_setup_fortress_extra setup_fortress_timer1)
+
+		// Setup / Fortress timers & ammo
+		ETF_PAGE_PANEL(page_setup_fortress_extra)
+		ETF_PAGE_HEADING(page_setup_fortress_extra, "TIMERS & AMMO", "GRENADE TIMERS AND AMMO DISCARD LIMITS")
+		ETF_PAGE_BACK(page_setup_fortress_extra, setup_fortress_extra_back, shellback)
+		ETF_SETTING_SECTION(page_setup_fortress_extra, 96, "VISUAL GRENADE TIMERS")
+		ETF_SETTING_CHECKBOX(page_setup_fortress_extra, setup_fortress_timer1, 114, "cg_showGrenadeTimer1", "GRENADE TIMER 1", "Show visual timer for grenade 1")
+		ETF_SETTING_CHECKBOX(page_setup_fortress_extra, setup_fortress_timer2, 138, "cg_showGrenadeTimer2", "GRENADE TIMER 2", "Show visual timer for grenade 2")
+		ETF_SETTING_SECTION(page_setup_fortress_extra, 168, "PRIME SOUND")
+		itemDef {
+			group page_setup_fortress_extra
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_fortress_extra }
+			name "setup_fortress_primesound"
+			rect 272 184 40 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			cvar "cg_grenadePrimeSound"
+			text "TIMER SOUND"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 15
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			noPulseOnFocus
+			cvarStrList { "None"; ""; "Countdown"; "sound/grentimer/grentimer.wav"; "Countdown 2"; "sound/grentimer/grentimer_zzprime2.wav"; "Beep"; "sound/grentimer/grentimer1.wav"; "Beep 2"; "sound/grentimer/grentimer2.wav"; "Loud Beep"; "sound/grentimer/grentimer_deaf.wav"; "BH 1"; "sound/grentimer/grentimer_bh1.wav"; "BH 2"; "sound/grentimer/grentimer_bh2.wav"; "DON 1"; "sound/grentimer/grentimer_don1.wav"; "DON 2"; "sound/grentimer/grentimer_don2.wav"; "ELD 1"; "sound/grentimer/grentimer_eld1.wav"; "EQ 1"; "sound/grentimer/grentimer_eq1.wav"; "EQ 2"; "sound/grentimer/grentimer_eq2.wav"; "EQ 3"; "sound/grentimer/grentimer_eq3.wav"; "EQ 4"; "sound/grentimer/grentimer_eq4.wav"; "GBMH 1"; "sound/grentimer/grentimer_gmbh1.wav"; "GT 1"; "sound/grentimer/grentimer_gt1.wav"; "JM 1"; "sound/grentimer/grentimer_jm1.wav"; "JM 2"; "sound/grentimer/grentimer_jm2.wav"; "JM 3"; "sound/grentimer/grentimer_jm3.wav"; "JM 4"; "sound/grentimer/grentimer_jm4.wav"; "LOL 1"; "sound/grentimer/grentimer_lol1.wav"; "LOL 2"; "sound/grentimer/grentimer_lol2.wav"; "LOL 3"; "sound/grentimer/grentimer_lol3.wav"; "MOV"; "sound/grentimer/grentimer_mov1.wav"; "Swiss"; "sound/grentimer/grentimer_swiss.wav" }
+			tooltip "Sound played when a grenade is primed"
+			onFocus { setitemcolor setup_fortress_primesound forecolor .93 .90 .84 1 ; setitemcolor setup_fortress_primesound backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor setup_fortress_primesound forecolor .93 .90 .84 1 ; setitemcolor setup_fortress_primesound backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor setup_fortress_primesound forecolor .82 .86 .90 1 ; setitemcolor setup_fortress_primesound backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor setup_fortress_primesound forecolor .82 .86 .90 1 ; setitemcolor setup_fortress_primesound backcolor .055 .070 .090 .55 ; }
+		}
+		ETF_SETUP_LINK(page_setup_fortress_extra, setup_fortress_playsound, 214, "PLAY TIMER SOUND", uiScript playGrenSound)
+		ETF_SETTING_SECTION(page_setup_fortress_extra, 252, "AMMO DISCARD LIMITS")
+		ETF_SETTING_SLIDER(page_setup_fortress_extra, setup_fortress_cells, 268, "discard_cells", -1, -1, 100, 1, "DISCARD CELLS", "How many cells to discard")
+		ETF_SETTING_SLIDER(page_setup_fortress_extra, setup_fortress_shells, 296, "discard_shells", -1, -1, 100, 1, "DISCARD SHELLS", "How many shells to discard")
+		ETF_SETTING_SLIDER(page_setup_fortress_extra, setup_fortress_rockets, 324, "discard_rockets", -1, -1, 100, 1, "DISCARD ROCKETS", "How many rockets to discard")
+		itemDef {
+			group page_setup_fortress_extra
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_fortress_extra }
+			rect 272 358 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "DISCARD LIMITS ARE APPLIED WHEN DISCARDING AMMO"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / System landing
+		ETF_PAGE_PANEL(page_setup_system)
+		ETF_PAGE_HEADING(page_setup_system, "SYSTEM", "DISPLAY AND GRAPHICS, SOUND, NETWORK AND MEMORY")
+		ETF_PAGE_BACK(page_setup_system, setup_system_back, shellback)
+		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_display, 110, "DISPLAY & GRAPHICS", "Resolution, textures, brightness, view size and FPS", uiScript ETFreadSystemSettings ; shellpush page_setup_system_display setup_sys_mode)
+		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_sound, 152, "SOUND", "Effects, music, sound quality and radio comms", shellpush page_setup_system_sound setup_sound_volume)
+		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_network, 194, "NETWORK", "Connection preset and network rates", shellpush page_setup_system_network setup_net_preset)
+		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_memory, 236, "MEMORY & PERFORMANCE", "Hunk memory and engine restart options", uiScript ETFreadSystemSettings ; shellpush page_setup_system_memory setup_sys_hunk)
+
+		// Setup / System / Display & Graphics
+		ETF_PAGE_PANEL(page_setup_system_display)
+		ETF_PAGE_HEADING(page_setup_system_display, "DISPLAY & GRAPHICS", "VIDEO MODE, TEXTURES AND VISUAL QUALITY")
+		ETF_PAGE_BACK(page_setup_system_display, setup_sys_video_back, shellback)
+		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_mode, 272, 94, 150, left, "ui_r_mode", "VIDEO MODE", { "DESKTOP" -2 "CUSTOM" -1 "320x240" 0 "400x300" 1 "512x384" 2 "640x480" 3 "800x600" 4 "960x720" 5 "1024x768" 6 "1152x864" 7 "1280x1024" 8 "1600x1200" 9 "2048x1536" 10 "856x480" 11 "1280x960" 12 "1280x720" 13 "1280x800" 14 "1366x768" 15 "1440x900" 16 "1600x900" 17 "1680x1050" 18 "1920x1080" 19 "1920x1200" 20 "2560x1080" 21 "3440x1440" 22 "3840x2160" 23 "4096x2160" 24 }, "Select the desired video resolution")
+		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_colorbits, 272, 118, 150, left, "ui_r_colorbits", "COLOR DEPTH", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Select the desired colour depth")
+		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_depthbits, 272, 142, 150, left, "ui_r_depthbits", "Z-BUFFER DEPTH", { "DEFAULT" 0 "16 BIT" 16 "24 BIT" 24 }, "Select the desired Z-buffer depth")
+		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_fullscreen, 272, 166, 150, left, "ui_r_fullscreen", "FULLSCREEN", { "OFF" 0 "ON" 1 }, "Toggle between windowed and fullscreen display")
+		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_subdivisions, 272, 190, 150, left, "ui_r_subdivisions", "CURVE DETAIL", { "LOW" 20 "MEDIUM" 12 "HIGH" 4 "VERY HIGH" 2 }, "Affects the roundness of curves")
+		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_lodbias, 272, 214, 150, left, "ui_r_lodbias", "CURVE LOD BIAS", { "LOW" 1 "HIGH" 0 "HIGHER" -1 "ULTRA" -2 }, "Select the level of detail shown in models")
+		itemDef {
+			group page_setup_system_display
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_display }
+			name "setup_sys_texturemode"
+			rect 44 94 150 20
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			cvar "ui_r_textureMode"
+			text "TEXTURE FILTER"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 4
+			textaligny 15
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			cvarStrList { "BILINEAR"; "GL_LINEAR_MIPMAP_NEAREST"; "TRILINEAR"; "GL_LINEAR_MIPMAP_LINEAR" }
+			tooltip "Choose bilinear or trilinear texture filtering"
+			onFocus { setitemcolor setup_sys_texturemode backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor setup_sys_texturemode backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor setup_sys_texturemode backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor setup_sys_texturemode backcolor .055 .070 .090 .55 ; }
+		}
+		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_picmip, 44, 118, 150, right, "ui_r_picmip", "TEXTURE DETAIL", { "LOWEST" 4 "LOW" 3 "MEDIUM" 2 "HIGH" 1 "MAX" 0 }, "Lower detail improves performance")
+		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_texturebits, 44, 142, 150, right, "ui_r_texturebits", "TEXTURE QUALITY", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Controls the quality of textures")
+		ETF_SETTING_CHECKBOX_AT(page_setup_system_display, setup_sys_compressed, 44, 166, 150, right, "ui_r_ext_compressed_textures", "COMPRESSED TEXTURES", "Enable compressed textures")
+		ETF_SETTING_CHECKBOX_AT(page_setup_system_display, setup_sys_ignoregamma, 44, 190, 150, right, "ui_r_ignorehwgamma", "IGNORE HW GAMMA", "Do not use hardware gamma correction")
+		ETF_SETTING_SLIDER(page_setup_system_display, setup_sys_gamma, 244, "ui_r_gamma", 1.3, 0.5, 3, 1, "BRIGHTNESS", "Set the brightness level of the game graphics")
+		ETF_SETTING_SLIDER(page_setup_system_display, setup_sys_viewsize, 270, "ui_cg_viewsize", 100, 30, 100, 1, "SCREEN SIZE", "Scale the displayed image down with black borders")
+		itemDef {
+			group page_setup_system_display
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_display }
+			rect 272 296 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "MAX FPS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 12
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+		}
+		itemDef {
+			group page_setup_system_display
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_display }
+			name "setup_sys_maxfps"
+			rect 40 296 90 20
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 4
+			maxPaintChars 4
+			cvar "ui_com_maxfps"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14
+			textscale .21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Limits the frames per second the game will display"
+			onFocus { setitemcolor setup_sys_maxfps bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor setup_sys_maxfps bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor setup_sys_maxfps bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor setup_sys_maxfps bordercolor .28 .34 .40 .65 ; }
+		}
+		ETF_SETUP_LINK(page_setup_system_display, setup_sys_apply, 332, "APPLY & RESTART VIDEO", uiScript ETFapplySystemSettings ; exec vid_restart)
+		ETF_SETUP_LINK(page_setup_system_display, setup_sys_revert, 360, "REVERT CHANGES", uiScript ETFreadSystemSettings)
+		itemDef {
+			group page_setup_system_display
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_display }
+			rect 272 394 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "APPLY SAVES DISPLAY SETTINGS AND RESTARTS THE VIDEO SYSTEM"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / System / Sound
+		ETF_PAGE_PANEL(page_setup_system_sound)
+		ETF_PAGE_HEADING(page_setup_system_sound, "SOUND", "VOLUME, QUALITY AND RADIO COMMS")
+		ETF_PAGE_BACK(page_setup_system_sound, setup_sound_back, shellback)
+		ETF_SETTING_SLIDER(page_setup_system_sound, setup_sound_volume, 112, "s_volume", .8, 0, 1, 1, "EFFECTS VOLUME", "Sets the volume level of sound effects")
+		ETF_SETTING_SLIDER(page_setup_system_sound, setup_sound_music, 142, "s_musicvolume", .8, 0, 1, 1, "MUSIC VOLUME", "Sets the music volume level")
+		ETF_SETTING_MULTI(page_setup_system_sound, setup_sound_khz, 172, "s_khz", "SOUND QUALITY", { "LOW" 11 "HIGH" 22 "VERY HIGH" 44 "ULTRA" 48 }, "Modifies the sound quality")
+		ETF_SETTING_CHECKBOX(page_setup_system_sound, setup_sound_radio, 202, "cg_teamchatsounds", "RADIO COMM SOUNDS", "Play radio communication sounds from teammates")
+		itemDef {
+			group page_setup_system_sound
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_sound }
+			rect 272 240 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "SOUND QUALITY CHANGES MAY REQUIRE A MAP RESTART"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / System / Network
+		ETF_PAGE_PANEL(page_setup_system_network)
+		ETF_PAGE_HEADING(page_setup_system_network, "NETWORK", "CONNECTION PRESET AND NETWORK RATES")
+		ETF_PAGE_BACK(page_setup_system_network, setup_net_back, shellback)
+		itemDef {
+			group page_setup_system_network
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_network }
+			name "setup_net_preset"
+			rect 272 116 40 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			cvar "ui_netspeed"
+			cvarFloatList { "DIALUP" 0 "ISDN" 1 "LAN / CABLE" 2 }
+			text "CONNECTION PRESET"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 15
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			noPulseOnFocus
+			tooltip "Configure network rates for your connection"
+			action { uiScript setNetwork }
+			onFocus { setitemcolor setup_net_preset forecolor .93 .90 .84 1 ; setitemcolor setup_net_preset backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor setup_net_preset forecolor .93 .90 .84 1 ; setitemcolor setup_net_preset backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor setup_net_preset forecolor .82 .86 .90 1 ; setitemcolor setup_net_preset backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor setup_net_preset forecolor .82 .86 .90 1 ; setitemcolor setup_net_preset backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			group page_setup_system_network
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_network }
+			rect 272 156 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "RATE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		itemDef {
+			group page_setup_system_network
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_network }
+			rect 40 156 80 12
+			layout right top
+			visible MENU_TRUE
+			decoration
+			cvar "rate"
+			textasint
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 80
+			textaligny 11
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+		}
+		itemDef {
+			group page_setup_system_network
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_network }
+			rect 272 180 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "SNAPS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		itemDef {
+			group page_setup_system_network
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_network }
+			rect 40 180 80 12
+			layout right top
+			visible MENU_TRUE
+			decoration
+			cvar "snaps"
+			textasint
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 80
+			textaligny 11
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+		}
+		itemDef {
+			group page_setup_system_network
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_network }
+			rect 272 204 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "MAX PACKETS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		itemDef {
+			group page_setup_system_network
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_network }
+			rect 40 204 80 12
+			layout right top
+			visible MENU_TRUE
+			decoration
+			cvar "cl_maxpackets"
+			textasint
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 80
+			textaligny 11
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+		}
+		itemDef {
+			group page_setup_system_network
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_network }
+			rect 272 240 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "PRESET UPDATES RATE, SNAPS AND MAX PACKETS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / System / Memory
+		ETF_PAGE_PANEL(page_setup_system_memory)
+		ETF_PAGE_HEADING(page_setup_system_memory, "MEMORY & PERFORMANCE", "HUNK MEMORY AND ENGINE SETTINGS")
+		ETF_PAGE_BACK(page_setup_system_memory, setup_memory_back, shellback)
+		ETF_SETTING_SECTION(page_setup_system_memory, 112, "HUNK MEMORY (MB)")
+		itemDef {
+			group page_setup_system_memory
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_memory }
+			name "setup_sys_hunk"
+			rect 272 128 40 22
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 6
+			maxPaintChars 6
+			cvar "ui_com_hunkmegs"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 15
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Amount of memory used by the hunk memory manager"
+			onFocus { setitemcolor setup_sys_hunk bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor setup_sys_hunk bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor setup_sys_hunk bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor setup_sys_hunk bordercolor .28 .34 .40 .65 ; }
+		}
+		ETF_SETUP_LINK(page_setup_system_memory, setup_sys_memory_apply, 166, "APPLY MEMORY & RESTART VIDEO", uiScript ETFapplySystemSettings ; exec vid_restart)
+		itemDef {
+			group page_setup_system_memory
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_memory }
+			rect 272 210 40 44
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_MLTEXT
+			special 11
+			decoration
+			text "HUNK MEMORY REQUIRES A VIDEO RESTART TO TAKE EFFECT.\nDEFAULT IS USUALLY 128 MB; INCREASE IT IF MAPS FAIL\nTO LOAD OR THE GAME RUNS OUT OF MEMORY."
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		// SETUP PAGES
+
+		// ----------------------------------------------------------------
+		// EXTRAS
+		// ----------------------------------------------------------------
+		ETF_NAV_BAR(rail_extras, page_extras page_extras_movies page_extras_demos page_extras_credits page_extras_community, 228)
+		ETF_NAV(rail_extras, page_extras page_extras_movies page_extras_demos page_extras_credits page_extras_community, extras_nav_play, 176, "PLAY", .56, .61, .67, 0, shellgoto page_play play_nav_play)
+		ETF_NAV(rail_extras, page_extras page_extras_movies page_extras_demos page_extras_credits page_extras_community, extras_nav_setup, 202, "SETUP", .56, .61, .67, 0, shellgoto page_setup setup_nav_setup)
+		ETF_NAV(rail_extras, page_extras page_extras_movies page_extras_demos page_extras_credits page_extras_community, extras_nav_extras, 228, "EXTRAS", .93, .90, .84, .14, shellgoto page_extras extras_nav_extras)
+		ETF_NAV(rail_extras, page_extras page_extras_movies page_extras_demos page_extras_credits page_extras_community, extras_nav_help, 254, "HELP", .56, .61, .67, 0, shellgoto page_help help_nav_help)
+		ETF_NAV(rail_extras, page_extras page_extras_movies page_extras_demos page_extras_credits page_extras_community, extras_nav_quit, 280, "QUIT", .78, .41, .37, 0, open etf_quit)
+
+		// Extras landing page
+		ETF_PAGE_PANEL(page_extras)
+		ETF_PAGE_HEADING(page_extras, "EXTRAS", "MEDIA, CREDITS AND COMMUNITY")
+		ETF_PAGE_BACK(page_extras, extras_back, shellback)
+		ETF_SETUP_HUB_ROW(page_extras, extras_movies, 110, "MOVIES", "Play ETF cinematic movies", uiScript LoadMovies ; shellpush page_extras_movies extras_movies_list)
+		ETF_SETUP_HUB_ROW(page_extras, extras_demos, 152, "DEMOS", "List and play recorded demos", uiScript LoadDemos ; shellpush page_extras_demos extras_demos_list)
+		ETF_SETUP_HUB_ROW(page_extras, extras_credits, 194, "CREDITS", "ETF team, contributors and special thanks", shellpush page_extras_credits extras_credits_list)
+		ETF_SETUP_HUB_ROW(page_extras, extras_community, 236, "COMMUNITY", "Discord, GitHub and archive links", shellpush page_extras_community extras_community_back)
+		itemDef {
+			group page_extras
+			cvarTest "ui_shell_page"
+			showCvar { page_extras }
+			rect 272 300 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "GAMEPLAY REFERENCE PAGES LIVE UNDER HELP"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Extras / Movies
+		ETF_PAGE_PANEL(page_extras_movies)
+		ETF_PAGE_HEADING(page_extras_movies, "MOVIES", "PLAY ETF CINEMATICS")
+		ETF_PAGE_BACK(page_extras_movies, extras_movies_back, shellback)
+		itemDef {
+			group page_extras_movies
+			cvarTest "ui_shell_page"
+			showCvar { page_extras_movies }
+			name "extras_movies_list"
+			rect 272 104 40 270
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 18
+			textscale .21
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_CINEMATICS
+			columns 1 0 100 40
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .24
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			doubleclick { uiScript playMovie }
+		}
+		ETF_SETUP_LINK(page_extras_movies, extras_movies_play, 388, "PLAY MOVIE", uiScript playMovie)
+
+		// Extras / Demos
+		ETF_PAGE_PANEL(page_extras_demos)
+		ETF_PAGE_HEADING(page_extras_demos, "DEMOS", "PLAY RECORDED DEMOS")
+		ETF_PAGE_BACK(page_extras_demos, extras_demos_back, shellback)
+		itemDef {
+			group page_extras_demos
+			cvarTest "ui_shell_page"
+			showCvar { page_extras_demos }
+			name "extras_demos_list"
+			rect 272 104 40 270
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 18
+			textscale .21
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_DEMOS
+			columns 1 0 100 40
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .24
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			doubleclick { uiScript RunDemo }
+		}
+		ETF_SETUP_LINK(page_extras_demos, extras_demos_play, 388, "RUN DEMO", uiScript RunDemo)
+
+		// Extras / Credits
+		ETF_PAGE_PANEL(page_extras_credits)
+		ETF_PAGE_HEADING(page_extras_credits, "CREDITS", "ETF TEAM AND CONTRIBUTORS")
+		ETF_PAGE_BACK(page_extras_credits, extras_credits_back, shellback)
+		itemDef {
+			group page_extras_credits
+			cvarTest "ui_shell_page"
+			showCvar { page_extras_credits }
+			name "extras_credits_list"
+			rect 272 104 40 304
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 14
+			textscale .19
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_CREDITS
+			columns 1 0 100 70
+			notselectable
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor 0 0 0 0
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+
+		// Extras / Community
+		ETF_PAGE_PANEL(page_extras_community)
+		ETF_PAGE_HEADING(page_extras_community, "COMMUNITY", "WEBSITES AND IRC CHANNELS")
+		ETF_PAGE_BACK(page_extras_community, extras_community_back, shellback)
+		itemDef {
+			group page_extras_community
+			cvarTest "ui_shell_page"
+			showCvar { page_extras_community }
+			rect 272 110 40 290
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_MLTEXT
+			special 17
+			decoration
+			text "ACTIVE\nDiscord\nhttps://discord.gg/ZgD2NQSMad\n\nGitHub\nhttps://github.com/etfdevs/ETF\nhttps://github.com/etfdevs/etf-pak6\nhttps://github.com/etfdevs/ETe\n\nARCHIVE\nwww.etfgame.com\nwww.splashdamage.com\nwww.planetetf.com\nwww.etf-center.com\n#etfgame and #spontanetf on QuakeNet"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .24
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+		}
+
+		// ----------------------------------------------------------------
+		// HELP
+		// ----------------------------------------------------------------
+		ETF_NAV_BAR(rail_help, page_help page_help_started page_help_classes page_help_weapons page_help_maps, 254)
+		ETF_NAV(rail_help, page_help page_help_started page_help_classes page_help_weapons page_help_maps, help_nav_play, 176, "PLAY", .56, .61, .67, 0, shellgoto page_play play_nav_play)
+		ETF_NAV(rail_help, page_help page_help_started page_help_classes page_help_weapons page_help_maps, help_nav_setup, 202, "SETUP", .56, .61, .67, 0, shellgoto page_setup setup_nav_setup)
+		ETF_NAV(rail_help, page_help page_help_started page_help_classes page_help_weapons page_help_maps, help_nav_extras, 228, "EXTRAS", .56, .61, .67, 0, shellgoto page_extras extras_nav_extras)
+		ETF_NAV(rail_help, page_help page_help_started page_help_classes page_help_weapons page_help_maps, help_nav_help, 254, "HELP", .93, .90, .84, .14, shellgoto page_help help_nav_help)
+		ETF_NAV(rail_help, page_help page_help_started page_help_classes page_help_weapons page_help_maps, help_nav_quit, 280, "QUIT", .78, .41, .37, 0, open etf_quit)
+
+		ETF_PAGE_PANEL(page_help)
+		ETF_PAGE_HEADING(page_help, "HELP", "GETTING STARTED AND GAME REFERENCE")
+		ETF_PAGE_BACK(page_help, help_back, shellback)
+		ETF_SETUP_HUB_ROW(page_help, help_started, 110, "GETTING STARTED", "Play, classes, HUD and game basics", shellpush page_help_started help_started_back)
+		ETF_SETUP_HUB_ROW(page_help, help_classes, 152, "CLASSES", "Know your role: stats, gear and abilities", uiScript initClasses ; shellpush page_help_classes help_classes_list)
+		ETF_SETUP_HUB_ROW(page_help, help_weapons, 194, "WEAPONS", "Weapons, grenades and deployables", uiScript initWeapons ; shellpush page_help_weapons help_weapons_list)
+		ETF_SETUP_HUB_ROW(page_help, help_maps, 236, "MAPS", "Map previews and game mode briefings", uiScript loadArenas main ; shellpush page_help_maps help_maps_list)
+
+		// Help / Getting Started
+		ETF_PAGE_PANEL(page_help_started)
+		ETF_PAGE_HEADING(page_help_started, "GETTING STARTED", "PLAY, FIGHT AND FIND YOUR WAY AROUND ETF")
+		ETF_PAGE_BACK(page_help_started, help_started_back, shellback)
+		ETF_HELP_SECTION(page_help_started, 100, "THE BASICS")
+		ETF_HELP_TEXT(page_help_started, 114, 13, "ETF is a team-based class shooter. Pick a class that fits your\nrole: fast Recon, sniper support, heavy Soldier, medic, engineer\nor stealthy Agent. Each class carries its own weapons,\nabilities and equipment.")
+		ETF_HELP_SECTION(page_help_started, 174, "DURING A MATCH")
+		ETF_HELP_TEXT(page_help_started, 188, 13, "Press ESC in-game for class selection, the map briefing, votes\nand team controls. Watch the HUD timers, health and objective\nmarkers, and work with your team to attack or defend.\nOptions live under SETUP in this menu.")
+		ETF_HELP_SECTION(page_help_started, 248, "FINDING A GAME")
+		ETF_HELP_TEXT(page_help_started, 262, 13, "Open PLAY and use Server Browser to search, filter, sort and\nfavorite servers. Quick Connect joins an address directly.\nCreate Game hosts a local or dedicated match on a map and mode.\nFind a Player locates a friend on a server.")
+		ETF_HELP_SECTION(page_help_started, 322, "SETUP & COMMUNITY")
+		ETF_HELP_TEXT(page_help_started, 336, 13, "Rebind keys, per-class configs, crosshair, HUD readouts, Fortress\nOptions, display, sound and network settings are all in SETUP.\nDiscord, GitHub and archive links are under EXTRAS > COMMUNITY.\nUse the Help hub to browse classes, weapons and maps.")
+		itemDef {
+			group page_help_started
+			cvarTest "ui_shell_page"
+			showCvar { page_help_started }
+			rect 272 404 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "SELECT A SECTION IN THE HELP HUB FOR REFERENCE PAGES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Help / Classes
+		ETF_PAGE_PANEL(page_help_classes)
+		ETF_PAGE_HEADING(page_help_classes, "CLASSES", "KNOW YOUR ROLE: STATS, GEAR AND ABILITIES")
+		ETF_PAGE_BACK(page_help_classes, help_classes_back, shellback)
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			name "help_classes_list"
+			rect 272 100 114 162
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 16
+			textscale .20
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_HELP_CLASSES
+			flexcolumns
+			columns 1 0 100 16
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			onFocus { syncFeederSelection help_classes_list hud_chosenClass }
+		}
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			name "help_classes_model_frame"
+			rect 392 98 88 170
+			layout left top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .025 .033 .044 .95
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			name "help_classes_model"
+			rect 395 101 82 164
+			layout left top
+			visible MENU_TRUE
+			ownerdraw UI_CLASS_MODEL
+			decoration
+		}
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			name "help_classes_title"
+			rect 488 116 40 20
+			layout stretch top
+			visible MENU_TRUE
+			ownerdraw UI_CLASS_TITLE
+			decoration
+			textscale .34
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+		}
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			rect 488 140 40 11
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "LOADOUT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			name "help_classes_inventory"
+			rect 488 158 40 100
+			layout stretch top
+			visible MENU_TRUE
+			ownerdraw UI_CLASS_INVENTORY
+			decoration
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+		}
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			rect 272 280 40 11
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "BASE STATS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			rect 272 298 114 11
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "HEALTH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_HEALTH, 272, 310, 0)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_HEALTH, 283, 310, 1)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_HEALTH, 294, 310, 2)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_HEALTH, 305, 310, 3)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_HEALTH, 316, 310, 4)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_HEALTH, 327, 310, 5)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_HEALTH, 338, 310, 6)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_HEALTH, 349, 310, 7)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_HEALTH, 360, 310, 8)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_HEALTH, 371, 310, 9)
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			rect 272 324 114 11
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "ARMOUR"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_ARMOUR, 272, 336, 0)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_ARMOUR, 283, 336, 1)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_ARMOUR, 294, 336, 2)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_ARMOUR, 305, 336, 3)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_ARMOUR, 316, 336, 4)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_ARMOUR, 327, 336, 5)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_ARMOUR, 338, 336, 6)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_ARMOUR, 349, 336, 7)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_ARMOUR, 360, 336, 8)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_ARMOUR, 371, 336, 9)
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			rect 272 350 114 11
+			layout left top
+			visible MENU_TRUE
+			decoration
+			text "SPEED"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_SPEED, 272, 362, 0)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_SPEED, 283, 362, 1)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_SPEED, 294, 362, 2)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_SPEED, 305, 362, 3)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_SPEED, 316, 362, 4)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_SPEED, 327, 362, 5)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_SPEED, 338, 362, 6)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_SPEED, 349, 362, 7)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_SPEED, 360, 362, 8)
+		ETF_HELP_STAT_BLOCK(page_help_classes, HUD_CLASS_STAT_SPEED, 371, 362, 9)
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			rect 394 280 40 11
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "ROLE & ABILITIES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+		itemDef {
+			group page_help_classes
+			cvarTest "ui_shell_page"
+			showCvar { page_help_classes }
+			name "help_classes_info"
+			rect 394 294 40 124
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 12
+			textscale .18
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_CLASSINFO
+			notselectable
+			columns 1 0 180 100
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor 0 0 0 0
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+
+		// Help / Weapons
+		ETF_PAGE_PANEL(page_help_weapons)
+		ETF_PAGE_HEADING(page_help_weapons, "WEAPONS", "WEAPONS, GRENADES AND DEPLOYABLES")
+		ETF_PAGE_BACK(page_help_weapons, help_weapons_back, shellback)
+		itemDef {
+			group page_help_weapons
+			cvarTest "ui_shell_page"
+			showCvar { page_help_weapons }
+			name "help_weapons_list"
+			rect 272 100 124 126
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 15
+			textscale .19
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_WEAPONS
+			flexcolumns
+			columns 1 0 110 20
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			onFocus { uiScript resetWeapon FEEDER_WEAPONS }
+		}
+		itemDef {
+			group page_help_weapons
+			cvarTest "ui_shell_page"
+			showCvar { page_help_weapons }
+			name "help_weapons_grenades"
+			rect 272 234 124 96
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 15
+			textscale .19
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_GRENADES
+			flexcolumns
+			columns 1 0 110 20
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			onFocus { uiScript resetWeapon FEEDER_GRENADES }
+		}
+		itemDef {
+			group page_help_weapons
+			cvarTest "ui_shell_page"
+			showCvar { page_help_weapons }
+			name "help_weapons_items"
+			rect 272 338 124 80
+			layout left top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 15
+			textscale .19
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_ITEMS
+			flexcolumns
+			columns 1 0 110 20
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			onFocus { uiScript resetWeapon FEEDER_ITEMS }
+		}
+		itemDef {
+			group page_help_weapons
+			cvarTest "ui_shell_page"
+			showCvar { page_help_weapons }
+			name "help_weapons_preview_frame"
+			rect 407 99 194 100
+			layout left top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .025 .033 .044 .95
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+		itemDef {
+			group page_help_weapons
+			cvarTest "ui_shell_page"
+			showCvar { page_help_weapons }
+			name "help_weapons_preview"
+			rect 409 101 190 95
+			layout left top
+			visible MENU_TRUE
+			ownerdraw UI_WEAPON_PREVIEW
+			decoration
+		}
+		itemDef {
+			group page_help_weapons
+			cvarTest "ui_shell_page"
+			showCvar { page_help_weapons }
+			name "help_weapons_desc"
+			rect 408 216 40 202
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 12
+			textscale .18
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_WEAPINFO
+			notselectable
+			columns 1 0 166 100
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor 0 0 0 0
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+
+		// Help / Maps
+		ETF_PAGE_PANEL(page_help_maps)
+		ETF_PAGE_HEADING(page_help_maps, "MAPS", "MAP PREVIEWS AND GAME MODE BRIEFINGS")
+		ETF_PAGE_BACK(page_help_maps, help_maps_back, shellback)
+		itemDef {
+			group page_help_maps
+			cvarTest "ui_shell_page"
+			showCvar { page_help_maps }
+			name "help_maps_list"
+			rect 272 100 240 146
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 16
+			textscale .20
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_ALLMAPS
+			flexcolumns
+			columns 1 0 120 48
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			onFocus { syncFeederSelection help_maps_list ui_currentNetMap }
+		}
+		itemDef {
+			group page_help_maps
+			cvarTest "ui_shell_page"
+			showCvar { page_help_maps }
+			name "help_maps_preview_frame"
+			rect 40 101 192 145
+			layout right top
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .025 .033 .044 .95
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+		itemDef {
+			group page_help_maps
+			cvarTest "ui_shell_page"
+			showCvar { page_help_maps }
+			name "help_maps_preview"
+			rect 42 103 188 141
+			layout right top
+			visible MENU_TRUE
+			ownerdraw UI_MAPPREVIEW
+			decoration
+		}
+		itemDef {
+			group page_help_maps
+			cvarTest "ui_shell_page"
+			showCvar { page_help_maps }
+			name "help_maps_name"
+			rect 272 260 40 18
+			layout stretch top
+			visible MENU_TRUE
+			ownerdraw UI_ALLMAPS_SELECTION
+			decoration
+			textscale .32
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+		}
+		ETF_SETTING_SECTION(page_help_maps, 276, "GAME MODES & BRIEFING")
+		itemDef {
+			group page_help_maps
+			cvarTest "ui_shell_page"
+			showCvar { page_help_maps }
+			name "help_maps_desc"
+			rect 272 292 40 126
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 12
+			textscale .18
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_MAPBLURB
+			notselectable
+			columns 1 0 300 100
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor 0 0 0 0
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+	}
+
+	menuDef {
+		name "etf_quit"
+		visible MENU_FALSE
+		fullscreen MENU_TRUE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		popup
+		drawAlwaysOnTop
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus quit_no }
+		onESC { close etf_quit ; setmenufocus main }
+
+		itemDef {
+			name "quit_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .02 .025 .035 .82
+		}
+
+		itemDef {
+			name "quit_panel"
+			rect 0 0 300 150
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .055 .07 .09 .98
+			border WINDOW_BORDER_FULL
+			bordercolor .30 .36 .42 .70
+		}
+
+		itemDef {
+			name "quit_title"
+			rect 0 -46 240 26
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "QUIT ETF?"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 120
+			textaligny 22
+			textscale .50
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+		}
+
+		itemDef {
+			name "quit_message"
+			rect 0 -8 240 18
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "ARE YOU SURE YOU WANT TO EXIT?"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 120
+			textaligny 14
+			textscale .26
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			name "quit_no"
+			rect -70 26 100 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CANCEL"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 50
+			textaligny 19
+			textscale .30
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+			backcolor .10 .13 .16 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .30 .36 .42 .65
+			noPulseOnFocus
+			action { close etf_quit ; setmenufocus main }
+			onFocus { setitemcolor quit_no backcolor .16 .20 .25 1 ; setitemcolor quit_no forecolor .93 .90 .84 1 ; }
+			mouseEnter { setitemcolor quit_no backcolor .16 .20 .25 1 ; setitemcolor quit_no forecolor .93 .90 .84 1 ; }
+			mouseExit { setitemcolor quit_no backcolor .10 .13 .16 1 ; setitemcolor quit_no forecolor .80 .84 .88 1 ; }
+			leaveFocus { setitemcolor quit_no backcolor .10 .13 .16 1 ; setitemcolor quit_no forecolor .80 .84 .88 1 ; }
+		}
+
+		itemDef {
+			name "quit_yes"
+			rect 70 26 100 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "QUIT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 50
+			textaligny 19
+			textscale .30
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .57 .15 .13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .77 .23 .20 .75
+			noPulseOnFocus
+			action { uiScript "quit" }
+			onFocus { setitemcolor quit_yes backcolor .77 .23 .20 1 ; setitemcolor quit_yes forecolor .93 .90 .84 1 ; }
+			mouseEnter { setitemcolor quit_yes backcolor .77 .23 .20 1 ; setitemcolor quit_yes forecolor .93 .90 .84 1 ; }
+			mouseExit { setitemcolor quit_yes backcolor .57 .15 .13 1 ; setitemcolor quit_yes forecolor .93 .90 .84 1 ; }
+			leaveFocus { setitemcolor quit_yes backcolor .57 .15 .13 1 ; setitemcolor quit_yes forecolor .93 .90 .84 1 ; }
+		}
+	}
+
+	menuDef {
+		name "etf_serverinfo"
+		visible MENU_FALSE
+		fullscreen MENU_TRUE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		popup
+		drawAlwaysOnTop
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus serverinfo_list }
+		onESC { close etf_serverinfo ; setmenufocus main }
+
+		itemDef {
+			name "serverinfo_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .02 .025 .035 .82
+		}
+
+		itemDef {
+			name "serverinfo_panel"
+			rect 0 0 560 360
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .055 .07 .09 .98
+			border WINDOW_BORDER_FULL
+			bordercolor .30 .36 .42 .70
+		}
+
+		itemDef {
+			name "serverinfo_title"
+			rect 0 -154 520 20
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "SERVER INFO"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 20
+			textaligny 15
+			textscale .44
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+		}
+
+		itemDef {
+			name "serverinfo_close"
+			rect 230 -154 60 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLOSE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 30
+			textaligny 16
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+			backcolor .085 .105 .13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Close server info"
+			noPulseOnFocus
+			action { close etf_serverinfo ; setmenufocus main }
+			onFocus { setitemcolor serverinfo_close forecolor .93 .90 .84 1 ; setitemcolor serverinfo_close backcolor .77 .23 .20 .28 ; setitemcolor serverinfo_close bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor serverinfo_close forecolor .93 .90 .84 1 ; setitemcolor serverinfo_close backcolor .77 .23 .20 .28 ; setitemcolor serverinfo_close bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor serverinfo_close forecolor .80 .84 .88 1 ; setitemcolor serverinfo_close backcolor .085 .105 .13 1 ; setitemcolor serverinfo_close bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor serverinfo_close forecolor .80 .84 .88 1 ; setitemcolor serverinfo_close backcolor .085 .105 .13 1 ; setitemcolor serverinfo_close bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			name "serverinfo_list"
+			rect 0 12 520 296
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 16
+			textscale .20
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_SERVERINFO
+			flexcolumns
+			columns 1 0 100 120
+			notselectable
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .025 .033 .044 .85
+			outlinecolor 0 0 0 0
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+	}
+}

@@ -1,15 +1,7 @@
 // menu defs
 // 
 {	
-	loadMenu { "ui/fui/newmain.menu" }
-
-	// menu bar
-	loadMenu { "ui/fui/newmenubar.menu" }
-	loadMenu { "ui/fui/newmenu_play.menu" }
-	loadMenu { "ui/fui/newmenu_setup.menu" }
-	loadMenu { "ui/fui/newmenu_extras.menu" }
-	loadMenu { "ui/fui/newmenu_help.menu" }
-	loadMenu { "ui/fui/newmenu_favourites.menu" }
+	loadMenu { "ui/fui/etf_shell.menu" }
 
 	//error popup
 	loadMenu { "ui/fui/error.menu" }
