@@ -1,0 +1,1060 @@
+#include "ui/menudef.h"
+#include "ui/fui/etf_ingame.h"
+
+{
+	// ----------------------------------------------------------------
+	// HELP: GETTING STARTED
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_help_started"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus ig_help_started_close }
+		onESC { close menu_help_started }
+		onClose { setmenufocus ingame }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("GETTING STARTED")
+		IG_MODAL_CLOSE(ig_help_started_close, close menu_help_started, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "ig_help_started_hdr_1"
+			rect 0 -110 560 12
+			layout center middle
+			visible MENU_TRUE
+			text "THE BASICS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_started_txt_1"
+			rect 0 -80 560 44
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MLTEXT
+			special 14
+			text "ETF is a team-based class shooter. Pick a class that fits your role: fast Recon,\nsniper support, heavy Soldier, medic, engineer or stealthy Agent. Each class\ncarries its own weapons, abilities and equipment."
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 10
+			textscale 0.21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_started_hdr_2"
+			rect 0 -34 560 12
+			layout center middle
+			visible MENU_TRUE
+			text "DURING A MATCH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_started_txt_2"
+			rect 0 -4 560 44
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MLTEXT
+			special 14
+			text "Hold ESC for this menu to pick a team or class, set ready, vote, check server\ninfo or change SETUP options. Watch the HUD timers, health and objective\nmarkers, and work with your team to attack or defend."
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 10
+			textscale 0.21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_started_hdr_3"
+			rect 0 42 560 12
+			layout center middle
+			visible MENU_TRUE
+			text "CONTROLS & HUD"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_started_txt_3"
+			rect 0 72 560 44
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MLTEXT
+			special 14
+			text "Bind keys and adjust crosshair, HUD, display, sound and network settings under\nSETUP. Choose a HUD layout or style from SETUP > SELECT HUD. Class selection\nshows live stats and loadouts for every class."
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 10
+			textscale 0.21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_started_hdr_4"
+			rect 0 118 560 12
+			layout center middle
+			visible MENU_TRUE
+			text "HELP & REFERENCE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_started_txt_4"
+			rect 0 148 560 44
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MLTEXT
+			special 14
+			text "Open HELP > KNOW YOUR ROLE for class stats, gear and abilities, YOUR WEAPONS\nfor weapon, grenade and item details, or ABOUT THE MAPS for map previews\nand game mode briefings."
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 10
+			textscale 0.21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			decoration
+		}
+	}
+
+	// ----------------------------------------------------------------
+	// HELP: KNOW YOUR ROLE
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_help_classes"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus ig_help_classes_list }
+		onKey 49 { setCvar hud_chosenClass "0" ; syncFeederSelection ig_help_classes_list hud_chosenClass ; resetFeederScroll ig_help_classes_info }
+		onKey 50 { setCvar hud_chosenClass "1" ; syncFeederSelection ig_help_classes_list hud_chosenClass ; resetFeederScroll ig_help_classes_info }
+		onKey 51 { setCvar hud_chosenClass "2" ; syncFeederSelection ig_help_classes_list hud_chosenClass ; resetFeederScroll ig_help_classes_info }
+		onKey 52 { setCvar hud_chosenClass "3" ; syncFeederSelection ig_help_classes_list hud_chosenClass ; resetFeederScroll ig_help_classes_info }
+		onKey 53 { setCvar hud_chosenClass "4" ; syncFeederSelection ig_help_classes_list hud_chosenClass ; resetFeederScroll ig_help_classes_info }
+		onKey 54 { setCvar hud_chosenClass "5" ; syncFeederSelection ig_help_classes_list hud_chosenClass ; resetFeederScroll ig_help_classes_info }
+		onKey 55 { setCvar hud_chosenClass "6" ; syncFeederSelection ig_help_classes_list hud_chosenClass ; resetFeederScroll ig_help_classes_info }
+		onKey 56 { setCvar hud_chosenClass "7" ; syncFeederSelection ig_help_classes_list hud_chosenClass ; resetFeederScroll ig_help_classes_info }
+		onKey 57 { setCvar hud_chosenClass "8" ; syncFeederSelection ig_help_classes_list hud_chosenClass ; resetFeederScroll ig_help_classes_info }
+		onKey 48 { setCvar hud_chosenClass "9" ; syncFeederSelection ig_help_classes_list hud_chosenClass ; resetFeederScroll ig_help_classes_info }
+		onESC { close menu_help_classes }
+		onClose { setmenufocus ingame }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("KNOW YOUR ROLE")
+		IG_MODAL_CLOSE(ig_help_classes_close, close menu_help_classes, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "ig_help_classes_hdr_class"
+			rect -205 -118 150 12
+			layout center middle
+			visible MENU_TRUE
+			text "CLASS  (1-0)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_classes_list"
+			rect -205 -17 150 182
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 18
+			textscale 0.21
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_HELP_CLASSES
+			flexcolumns
+			columns 1 0 130 18
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			onFocus { syncFeederSelection ig_help_classes_list hud_chosenClass }
+			action { resetFeederScroll ig_help_classes_info }
+		}
+		itemDef {
+			name "ig_help_classes_hdr_preview"
+			rect -66 -118 104 12
+			layout center middle
+			visible MENU_TRUE
+			text "PREVIEW"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_classes_model_frame"
+			rect -66 -17 104 182
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .025 .033 .044 .95
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+		itemDef {
+			name "ig_help_classes_model"
+			rect -66 -17 100 178
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw UI_CLASS_MODEL
+			decoration
+		}
+		itemDef {
+			name "ig_help_classes_title"
+			rect 139 -113 282 22
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw UI_CLASS_TITLE
+			decoration
+			textscale 0.34
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+		}
+		itemDef {
+			name "ig_help_classes_hdr_loadout"
+			rect 139 -90 282 12
+			layout center middle
+			visible MENU_TRUE
+			text "LOADOUT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_classes_inventory"
+			rect 139 -38 282 88
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw UI_CLASS_INVENTORY
+			decoration
+			textscale 0.17
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+		}
+		itemDef {
+			name "ig_help_classes_hdr_role"
+			rect 139 18 282 12
+			layout center middle
+			visible MENU_TRUE
+			text "ROLE & ABILITIES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_classes_info"
+			rect 139 113 282 170
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 12
+			textscale 0.18
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_CLASSINFO
+			flexcolumns
+			columns 1 0 260 12
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			notselectable
+		}
+		itemDef {
+			name "ig_help_classes_hdr_stats"
+			rect -140 96 280 12
+			layout center middle
+			visible MENU_TRUE
+			text "BASE STATS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_classes_stat_lbl_health"
+			rect -250 112 60 12
+			layout center middle
+			visible MENU_TRUE
+			text "HEALTH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_classes_stat_health_0"
+			rect -201.5 111.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 0
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_health_1"
+			rect -185.5 111.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 1
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_health_2"
+			rect -169.5 111.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 2
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_health_3"
+			rect -153.5 111.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 3
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_health_4"
+			rect -137.5 111.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 4
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_health_5"
+			rect -121.5 111.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 5
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_health_6"
+			rect -105.5 111.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 6
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_health_7"
+			rect -89.5 111.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 7
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_health_8"
+			rect -73.5 111.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 8
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_health_9"
+			rect -57.5 111.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 9
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_lbl_armour"
+			rect -250 134 60 12
+			layout center middle
+			visible MENU_TRUE
+			text "ARMOUR"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_classes_stat_armour_0"
+			rect -201.5 133.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 0
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_armour_1"
+			rect -185.5 133.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 1
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_armour_2"
+			rect -169.5 133.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 2
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_armour_3"
+			rect -153.5 133.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 3
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_armour_4"
+			rect -137.5 133.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 4
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_armour_5"
+			rect -121.5 133.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 5
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_armour_6"
+			rect -105.5 133.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 6
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_armour_7"
+			rect -89.5 133.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 7
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_armour_8"
+			rect -73.5 133.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 8
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_armour_9"
+			rect -57.5 133.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 9
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_lbl_speed"
+			rect -250 156 60 12
+			layout center middle
+			visible MENU_TRUE
+			text "SPEED"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_classes_stat_speed_0"
+			rect -201.5 155.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 0
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_speed_1"
+			rect -185.5 155.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 1
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_speed_2"
+			rect -169.5 155.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 2
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_speed_3"
+			rect -153.5 155.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 3
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_speed_4"
+			rect -137.5 155.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 4
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_speed_5"
+			rect -121.5 155.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 5
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_speed_6"
+			rect -105.5 155.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 6
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_speed_7"
+			rect -89.5 155.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 7
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_speed_8"
+			rect -73.5 155.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 8
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+		itemDef {
+			name "ig_help_classes_stat_speed_9"
+			rect -57.5 155.5 13 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 9
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+		}
+	}
+
+	// ----------------------------------------------------------------
+	// HELP: YOUR WEAPONS
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_help_weapons"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { uiScript initWeapons ; setfocus ig_help_weapons_list }
+		onESC { close menu_help_weapons }
+		onClose { setmenufocus ingame }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("YOUR WEAPONS")
+		IG_MODAL_CLOSE(ig_help_weapons_close, close menu_help_weapons, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "ig_help_weapons_list_hdr"
+			rect -205 -118 150 12
+			layout center middle
+			visible MENU_TRUE
+			text "WEAPONS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_weapons_list"
+			rect -205 -47 150 126
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 16
+			textscale 0.2
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_WEAPONS
+			flexcolumns
+			columns 1 0 128 16
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			onFocus { resetFeederScroll ig_help_weapons_desc ; uiScript resetWeapon FEEDER_WEAPONS }
+			action { resetFeederScroll ig_help_weapons_desc ; uiScript resetWeapon FEEDER_WEAPONS }
+		}
+		itemDef {
+			name "ig_help_weapons_grenades_hdr"
+			rect -205 30 150 12
+			layout center middle
+			visible MENU_TRUE
+			text "GRENADES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_weapons_grenades"
+			rect -205 75 150 74
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 16
+			textscale 0.2
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_GRENADES
+			flexcolumns
+			columns 1 0 128 16
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			onFocus { resetFeederScroll ig_help_weapons_desc ; uiScript resetWeapon FEEDER_GRENADES }
+			action { resetFeederScroll ig_help_weapons_desc ; uiScript resetWeapon FEEDER_GRENADES }
+		}
+		itemDef {
+			name "ig_help_weapons_items_hdr"
+			rect -205 126 150 12
+			layout center middle
+			visible MENU_TRUE
+			text "ITEMS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_weapons_items"
+			rect -205 167 150 66
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 16
+			textscale 0.2
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_ITEMS
+			flexcolumns
+			columns 1 0 128 16
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			onFocus { resetFeederScroll ig_help_weapons_desc ; uiScript resetWeapon FEEDER_ITEMS }
+			action { resetFeederScroll ig_help_weapons_desc ; uiScript resetWeapon FEEDER_ITEMS }
+		}
+		itemDef {
+			name "ig_help_weapons_preview_frame"
+			rect 82 -46 280 144
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .025 .033 .044 .95
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+		itemDef {
+			name "ig_help_weapons_preview"
+			rect 82 -47 276 138
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw UI_WEAPON_PREVIEW
+			decoration
+		}
+		itemDef {
+			name "ig_help_weapons_hdr_desc"
+			rect 82 40 396 12
+			layout center middle
+			visible MENU_TRUE
+			text "WEAPON DESCRIPTION"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_weapons_desc"
+			rect 82 123 396 150
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 12
+			textscale 0.18
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_WEAPINFO
+			flexcolumns
+			columns 1 0 374 12
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			notselectable
+		}
+	}
+
+	// ----------------------------------------------------------------
+	// HELP: ABOUT THE MAPS
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_help_maps"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { uiScript loadArenas menu_help_maps ; setfocus ig_help_maps_list }
+		onESC { close menu_help_maps }
+		onClose { setmenufocus ingame }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("ABOUT THE MAPS")
+		IG_MODAL_CLOSE(ig_help_maps_close, close menu_help_maps, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "ig_help_maps_hdr_list"
+			rect -195 -118 170 12
+			layout center middle
+			visible MENU_TRUE
+			text "SELECT MAP"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_maps_list"
+			rect -195 44 170 308
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 17
+			textscale 0.2
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_ALLMAPS
+			flexcolumns
+			columns 1 0 148 17
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			onFocus { syncFeederSelection ig_help_maps_list ui_currentNetMap ; resetFeederScroll ig_help_maps_desc }
+			action { resetFeederScroll ig_help_maps_desc }
+		}
+		itemDef {
+			name "ig_help_maps_name"
+			rect 92 -113 376 22
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw UI_ALLMAPS_SELECTION
+			decoration
+			textscale 0.32
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+		}
+		itemDef {
+			name "ig_help_maps_preview_frame"
+			rect 92 -49 376 98
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .025 .033 .044 .95
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+		}
+		itemDef {
+			name "ig_help_maps_preview"
+			rect 92 -49 372 94
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw UI_MAPPREVIEW
+			decoration
+		}
+		itemDef {
+			name "ig_help_maps_hdr_desc"
+			rect 92 18 376 12
+			layout center middle
+			visible MENU_TRUE
+			text "GAME MODES & BRIEFING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+		}
+		itemDef {
+			name "ig_help_maps_desc"
+			rect 92 112 376 172
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 12
+			textscale 0.18
+			textaligny -3
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_MAPBLURB
+			flexcolumns
+			columns 1 0 354 12
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			notselectable
+		}
+	}
+}

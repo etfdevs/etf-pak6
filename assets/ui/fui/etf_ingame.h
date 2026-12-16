@@ -1,0 +1,281 @@
+// Shared in-game flat menu macros.
+// Includes the palette shared with the out-of-game shell header.
+
+#include "ui/fui/etf_shared.h"
+
+#define IG_TAB(NAME, XOFF, LABEL, TIP, MENU) \
+itemDef { \
+	name NAME \
+	rect XOFF 22 82 28 \
+	layout center top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text LABEL \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx 41 \
+	textaligny 19 \
+	textscale .21 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .58 .63 .69 1 \
+	backcolor .77 .23 .20 0 \
+	style WINDOW_STYLE_FILLED \
+	noPulseOnFocus \
+	tooltip TIP \
+	action { closeallothermenus ; open MENU } \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .26 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .26 ; closeallothermenus ; open MENU } \
+	mouseExit { setitemcolor NAME forecolor .58 .63 .69 1 ; setitemcolor NAME backcolor .77 .23 .20 0 ; } \
+	leaveFocus { setitemcolor NAME forecolor .58 .63 .69 1 ; setitemcolor NAME backcolor .77 .23 .20 0 ; } \
+}
+
+#define IG_POPUP_SCRIM(NAME, MENU) \
+itemDef { \
+	name NAME \
+	rect 0 56 0 0 \
+	layout stretch stretch \
+	visible MENU_TRUE \
+	decoration \
+	style WINDOW_STYLE_FILLED \
+	backcolor .02 .025 .035 .55 \
+}
+
+#define IG_POPUP_SCRIM_HIT(NAME, MENU) \
+itemDef { \
+	name NAME \
+	rect 0 56 0 0 \
+	layout stretch stretch \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text "" \
+	style WINDOW_STYLE_EMPTY \
+	noPulseOnFocus \
+	action { close MENU ; setmenufocus ingame } \
+}
+
+#define IG_BTN(NAME, XOFF, Y, W, AX, LABEL, TIP, ACTION) \
+itemDef { \
+	name NAME \
+	rect XOFF Y W 24 \
+	layout center top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text LABEL \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx AX \
+	textaligny 17 \
+	textscale .19 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .68 .72 .77 1 \
+	backcolor .77 .23 .20 0 \
+	style WINDOW_STYLE_FILLED \
+	tooltip TIP \
+	noPulseOnFocus \
+	action { ACTION } \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .26 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .26 ; } \
+	mouseExit { setitemcolor NAME forecolor .68 .72 .77 1 ; setitemcolor NAME backcolor .77 .23 .20 0 ; } \
+	leaveFocus { setitemcolor NAME forecolor .68 .72 .77 1 ; setitemcolor NAME backcolor .77 .23 .20 0 ; } \
+}
+
+#define IG_BTN_DISABLED(NAME, XOFF, Y, W, AX, LABEL, TIP, ACTION, CVAR, VAL) \
+itemDef { \
+	name NAME \
+	rect XOFF Y W 24 \
+	layout center top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text LABEL \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx AX \
+	textaligny 17 \
+	textscale .19 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .68 .72 .77 1 \
+	backcolor .77 .23 .20 0 \
+	style WINDOW_STYLE_FILLED \
+	tooltip TIP \
+	cvarTest CVAR \
+	disableCvar { VAL } \
+	noPulseOnFocus \
+	action { ACTION } \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .26 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .26 ; } \
+	mouseExit { setitemcolor NAME forecolor .68 .72 .77 1 ; setitemcolor NAME backcolor .77 .23 .20 0 ; } \
+	leaveFocus { setitemcolor NAME forecolor .68 .72 .77 1 ; setitemcolor NAME backcolor .77 .23 .20 0 ; } \
+}
+
+#define IG_CONFIRM_PANEL(NAME, W, H, TITLE, MSG) \
+itemDef { \
+	name NAME \
+	rect 0 0 W H \
+	layout center middle \
+	visible MENU_TRUE \
+	decoration \
+	style WINDOW_STYLE_FILLED \
+	backcolor .055 .070 .090 .98 \
+	border WINDOW_BORDER_FULL \
+	bordercolor .30 .36 .42 .70 \
+} \
+itemDef { \
+	rect 0 -52 260 24 \
+	layout center middle \
+	visible MENU_TRUE \
+	decoration \
+	text TITLE \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx 130 \
+	textaligny 20 \
+	textscale .44 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .93 .90 .84 1 \
+} \
+itemDef { \
+	rect 0 -18 320 16 \
+	layout center middle \
+	visible MENU_TRUE \
+	decoration \
+	text MSG \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx 160 \
+	textaligny 12 \
+	textscale .22 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .52 .57 .63 1 \
+}
+
+#define IG_CBTN(NAME, XOFF, YOFF, W, AX, LABEL, ACTION) \
+itemDef { \
+	name NAME \
+	rect XOFF YOFF W 26 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text LABEL \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx AX \
+	textaligny 18 \
+	textscale .20 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .80 .84 .88 1 \
+	backcolor .10 .13 .16 1 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor .30 .36 .42 .65 \
+	noPulseOnFocus \
+	action { ACTION } \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .16 .20 .25 1 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .16 .20 .25 1 ; } \
+	mouseExit { setitemcolor NAME forecolor .80 .84 .88 1 ; setitemcolor NAME backcolor .10 .13 .16 1 ; } \
+	leaveFocus { setitemcolor NAME forecolor .80 .84 .88 1 ; setitemcolor NAME backcolor .10 .13 .16 1 ; } \
+}
+
+#define IG_CBTN_PRIMARY(NAME, XOFF, YOFF, W, AX, LABEL, ACTION) \
+itemDef { \
+	name NAME \
+	rect XOFF YOFF W 26 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text LABEL \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx AX \
+	textaligny 18 \
+	textscale .20 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .93 .90 .84 1 \
+	backcolor .57 .15 .13 1 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor .77 .23 .20 .75 \
+	noPulseOnFocus \
+	action { ACTION } \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 1 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 1 ; } \
+	mouseExit { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .57 .15 .13 1 ; } \
+	leaveFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .57 .15 .13 1 ; } \
+}
+
+// ----------------------------------------------------------------
+// Standard modal page chrome shared by in-game full panels
+// (server info, admin screens, options/setup pages).
+// ----------------------------------------------------------------
+
+#define IG_MODAL_DIM \
+itemDef { \
+	name "ig_modal_dim" \
+	rect 0 0 0 0 \
+	layout stretch stretch \
+	visible MENU_TRUE \
+	backcolor .02 .025 .035 .45 \
+	style WINDOW_STYLE_FILLED \
+	decoration \
+}
+
+#define IG_MODAL_PANEL \
+itemDef { \
+	name "ig_modal_panel" \
+	rect 0 24 600 400 \
+	layout center middle \
+	visible MENU_TRUE \
+	backcolor ETF_COLOR_PANEL .95 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor .24 .30 .36 .55 \
+	decoration \
+}
+
+#define IG_MODAL_TITLE(TEXT) \
+itemDef { \
+	name "ig_modal_title" \
+	rect -84 -150 400 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	text TEXT \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 0 \
+	textaligny 16.38 \
+	textscale .34 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor ETF_COLOR_OFFWHITE 1 \
+	decoration \
+}
+
+#define IG_MODAL_CONTENT \
+itemDef { \
+	name "ig_modal_content" \
+	rect 0 38 584 348 \
+	layout center middle \
+	visible MENU_TRUE \
+	backcolor ETF_COLOR_DARK .55 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor ETF_COLOR_BORDER .45 \
+	decoration \
+}
+
+#define IG_MODAL_CLOSE(NAME, ACTION, TIP) \
+itemDef { \
+	name NAME \
+	rect 258 -152 52 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text "CLOSE" \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx 26 \
+	textaligny 12.47 \
+	textscale .17 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor ETF_COLOR_TEXT 1 \
+	backcolor .085 .105 .13 1 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor ETF_COLOR_BORDER_BRIGHT .65 \
+	tooltip TIP \
+	noPulseOnFocus \
+	action { ACTION } \
+	onFocus { setitemcolor NAME forecolor ETF_COLOR_OFFWHITE 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseEnter { setitemcolor NAME forecolor ETF_COLOR_OFFWHITE 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseExit { setitemcolor NAME forecolor ETF_COLOR_TEXT 1 ; setitemcolor NAME backcolor .085 .105 .13 1 ; setitemcolor NAME bordercolor ETF_COLOR_BORDER_BRIGHT .65 ; } \
+	leaveFocus { setitemcolor NAME forecolor ETF_COLOR_TEXT 1 ; setitemcolor NAME backcolor .085 .105 .13 1 ; setitemcolor NAME bordercolor ETF_COLOR_BORDER_BRIGHT .65 ; } \
+}

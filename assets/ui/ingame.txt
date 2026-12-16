@@ -1,0 +1,20 @@
+// menu defs
+//
+{
+	// flat in-game pause bar, dropdowns and selection screens
+	loadMenu { "ui/fui/etf_ingame.menu" }
+	loadMenu { "ui/fui/etf_select.menu" }
+	loadMenu { "ui/fui/etf_vote.menu" }
+
+	// in-game help reference screens
+	loadMenu { "ui/fui/etf_help.menu" }
+
+	// in-game admin screens and server info
+	loadMenu { "ui/fui/etf_admin.menu" }
+
+	// in-game settings pages
+	loadMenu { "ui/fui/etf_options.menu" }
+
+	// endgame scoreboard/stats/vote/map vote screen
+	loadMenu { "ui/fui/etf_endgame.menu" }
+}

@@ -1,0 +1,1313 @@
+#include "ui/menudef.h"
+#include "ui/fui/etf_ingame.h"
+
+{
+	// ----------------------------------------------------------------
+	// ENDGAME / MATCH RESULTS
+	// ----------------------------------------------------------------
+	menuDef {
+		name "endgame"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen {
+			setCvar hud_chosenvotemap "-1" ; exec getstats ;
+			show tab_scores_items ;
+			hide tab_stats_items ;
+			hide tab_vote_items ;
+			hide tab_serverinfo_items ;
+		}
+
+		itemDef {
+			name "eg_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			backcolor 0.02 0.025 0.035 0.45
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "eg_panel"
+			rect 0 0 612 456
+			layout center middle
+			visible MENU_TRUE
+			backcolor 0.043 0.055 0.071 0.95
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.3 0.36 0.55
+			decoration
+		}
+		itemDef {
+			name "eg_title"
+			rect -140 -212 300 20
+			layout center middle
+			visible MENU_TRUE
+			text "MATCH OVER"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16.38
+			textscale 0.34
+			forecolor 0.93 0.9 0.84 1
+			decoration
+		}
+		itemDef {
+			name "eg_title_rule"
+			rect -269 -197 42 2
+			layout center middle
+			visible MENU_TRUE
+			backcolor 0.77 0.23 0.2 1
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "menubar_bttn_scores"
+			rect -220.5 -177 139 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SCORES"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 69.5
+			textaligny 15.88
+			textscale 0.19
+			forecolor 0.58 0.63 0.69 1
+			backcolor 0.045 0.058 0.075 0.75
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.18 0.24 0.3 0.55
+			tooltip "View the final scores"
+			noPulseOnFocus
+			action { show tab_scores_items ; hide tab_stats_items ; hide tab_vote_items ; hide tab_serverinfo_items }
+			onFocus { setitemcolor menubar_bttn_scores forecolor 0.93 0.9 0.84 1 ; setitemcolor menubar_bttn_scores backcolor 0.77 0.23 0.2 0.28 ; setitemcolor menubar_bttn_scores bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor menubar_bttn_scores forecolor 0.93 0.9 0.84 1 ; setitemcolor menubar_bttn_scores backcolor 0.77 0.23 0.2 0.28 ; setitemcolor menubar_bttn_scores bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor menubar_bttn_scores forecolor 0.58 0.63 0.69 1 ; setitemcolor menubar_bttn_scores backcolor 0.045 0.058 0.075 0.75 ; setitemcolor menubar_bttn_scores bordercolor 0.18 0.24 0.3 0.55 ; }
+			leaveFocus { setitemcolor menubar_bttn_scores forecolor 0.58 0.63 0.69 1 ; setitemcolor menubar_bttn_scores backcolor 0.045 0.058 0.075 0.75 ; setitemcolor menubar_bttn_scores bordercolor 0.18 0.24 0.3 0.55 ; }
+		}
+		itemDef {
+			name "menubar_bttn_stats"
+			rect -73.5 -177 139 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "STATS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 69.5
+			textaligny 15.88
+			textscale 0.19
+			forecolor 0.58 0.63 0.69 1
+			backcolor 0.045 0.058 0.075 0.75
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.18 0.24 0.3 0.55
+			tooltip "View your weapon statistics"
+			noPulseOnFocus
+			action { hide tab_scores_items ; show tab_stats_items ; hide tab_vote_items ; hide tab_serverinfo_items }
+			onFocus { setitemcolor menubar_bttn_stats forecolor 0.93 0.9 0.84 1 ; setitemcolor menubar_bttn_stats backcolor 0.77 0.23 0.2 0.28 ; setitemcolor menubar_bttn_stats bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor menubar_bttn_stats forecolor 0.93 0.9 0.84 1 ; setitemcolor menubar_bttn_stats backcolor 0.77 0.23 0.2 0.28 ; setitemcolor menubar_bttn_stats bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor menubar_bttn_stats forecolor 0.58 0.63 0.69 1 ; setitemcolor menubar_bttn_stats backcolor 0.045 0.058 0.075 0.75 ; setitemcolor menubar_bttn_stats bordercolor 0.18 0.24 0.3 0.55 ; }
+			leaveFocus { setitemcolor menubar_bttn_stats forecolor 0.58 0.63 0.69 1 ; setitemcolor menubar_bttn_stats backcolor 0.045 0.058 0.075 0.75 ; setitemcolor menubar_bttn_stats bordercolor 0.18 0.24 0.3 0.55 ; }
+		}
+		itemDef {
+			name "menubar_bttn_vote"
+			rect 73.5 -177 139 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 69.5
+			textaligny 15.88
+			textscale 0.19
+			forecolor 0.58 0.63 0.69 1
+			backcolor 0.045 0.058 0.075 0.75
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.18 0.24 0.3 0.55
+			tooltip "Vote for the next map"
+			noPulseOnFocus
+			action { hide tab_scores_items ; hide tab_stats_items ; show tab_vote_items ; hide tab_serverinfo_items }
+			onFocus { setitemcolor menubar_bttn_vote forecolor 0.93 0.9 0.84 1 ; setitemcolor menubar_bttn_vote backcolor 0.77 0.23 0.2 0.28 ; setitemcolor menubar_bttn_vote bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor menubar_bttn_vote forecolor 0.93 0.9 0.84 1 ; setitemcolor menubar_bttn_vote backcolor 0.77 0.23 0.2 0.28 ; setitemcolor menubar_bttn_vote bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor menubar_bttn_vote forecolor 0.58 0.63 0.69 1 ; setitemcolor menubar_bttn_vote backcolor 0.045 0.058 0.075 0.75 ; setitemcolor menubar_bttn_vote bordercolor 0.18 0.24 0.3 0.55 ; }
+			leaveFocus { setitemcolor menubar_bttn_vote forecolor 0.58 0.63 0.69 1 ; setitemcolor menubar_bttn_vote backcolor 0.045 0.058 0.075 0.75 ; setitemcolor menubar_bttn_vote bordercolor 0.18 0.24 0.3 0.55 ; }
+		}
+		itemDef {
+			name "menubar_bttn_server"
+			rect 220.5 -177 139 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "QUIT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 69.5
+			textaligny 15.88
+			textscale 0.19
+			forecolor 0.58 0.63 0.69 1
+			backcolor 0.045 0.058 0.075 0.75
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.18 0.24 0.3 0.55
+			tooltip "Server options and quit"
+			noPulseOnFocus
+			action { hide tab_scores_items ; hide tab_stats_items ; hide tab_vote_items ; show tab_serverinfo_items ; uiScript InGameServerStatus }
+			onFocus { setitemcolor menubar_bttn_server forecolor 0.93 0.9 0.84 1 ; setitemcolor menubar_bttn_server backcolor 0.77 0.23 0.2 0.28 ; setitemcolor menubar_bttn_server bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor menubar_bttn_server forecolor 0.93 0.9 0.84 1 ; setitemcolor menubar_bttn_server backcolor 0.77 0.23 0.2 0.28 ; setitemcolor menubar_bttn_server bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor menubar_bttn_server forecolor 0.58 0.63 0.69 1 ; setitemcolor menubar_bttn_server backcolor 0.045 0.058 0.075 0.75 ; setitemcolor menubar_bttn_server bordercolor 0.18 0.24 0.3 0.55 ; }
+			leaveFocus { setitemcolor menubar_bttn_server forecolor 0.58 0.63 0.69 1 ; setitemcolor menubar_bttn_server backcolor 0.045 0.058 0.075 0.75 ; setitemcolor menubar_bttn_server bordercolor 0.18 0.24 0.3 0.55 ; }
+		}
+		itemDef {
+			name "eg_tab_line_scores"
+			group tab_scores_items
+			rect -220.5 -161 107 2
+			layout center middle
+			visible MENU_TRUE
+			backcolor 0.77 0.23 0.2 1
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "eg_tab_line_stats"
+			group tab_stats_items
+			rect -73.5 -161 107 2
+			layout center middle
+			visible MENU_FALSE
+			backcolor 0.77 0.23 0.2 1
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "eg_tab_line_vote"
+			group tab_vote_items
+			rect 73.5 -161 107 2
+			layout center middle
+			visible MENU_FALSE
+			backcolor 0.77 0.23 0.2 1
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "eg_tab_line_server"
+			group tab_serverinfo_items
+			rect 220.5 -161 107 2
+			layout center middle
+			visible MENU_FALSE
+			backcolor 0.77 0.23 0.2 1
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "eg_content"
+			rect 0 32 584 372
+			layout center middle
+			visible MENU_TRUE
+			backcolor 0.025 0.033 0.044 0.75
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "eg_team_scores"
+			group tab_scores_items
+			rect 0 -132.12 0 0
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 0
+			textaligny 0
+			textscale 0.2
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_ENDGAME_TEAMSCORES
+		}
+		itemDef {
+			name "eg_col_name"
+			group tab_scores_items
+			rect -167 -112 200 16
+			layout center middle
+			visible MENU_TRUE
+			text "NAME"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "eg_col_score"
+			group tab_scores_items
+			rect 29 -112 76 16
+			layout center middle
+			visible MENU_TRUE
+			text "SCORE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 38
+			textaligny 11.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "eg_col_ping"
+			group tab_scores_items
+			rect 111 -112 76 16
+			layout center middle
+			visible MENU_TRUE
+			text "PING"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 38
+			textaligny 11.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "eg_col_time"
+			group tab_scores_items
+			rect 197 -112 84 16
+			layout center middle
+			visible MENU_TRUE
+			text "TIME"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 42
+			textaligny 11.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "scoreboard"
+			group tab_scores_items
+			rect 0 34 548 268
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -4.12
+			textscale 0.2
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0.77 0.23 0.2 0.22
+			feeder FEEDER_SCOREBOARD
+			elementheight 16
+			columns 4 6 240 26
+					264 76 8
+					346 76 8
+					428 84 8
+		}
+		itemDef {
+			name "eg_chat"
+			rect 0 194 552 40
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 4.25
+			textscale 0.17
+			forecolor 1 1 1 1
+			decoration
+			ownerdraw HUD_CHAT
+		}
+		itemDef {
+			name "eg_stats"
+			group tab_stats_items
+			rect 0 33 560 366
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny -1.62
+			textscale 0.19
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0.77 0.23 0.2 0.26
+			feeder FEEDER_STATS
+			elementheight 11
+			columns 6 4 180 22
+					190 54 10
+					248 54 10
+					306 54 10
+					364 54 10
+					426 114 22
+			notselectable
+		}
+		itemDef {
+			name "eg_vote_frame"
+			group tab_vote_items
+			rect -168 -85 224 114
+			layout center middle
+			visible MENU_FALSE
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "eg_vote_levelshot"
+			group tab_vote_items
+			rect -168 -85 220 110
+			layout center middle
+			visible MENU_FALSE
+			decoration
+			ownerdraw HUD_MAPVOTE_LEVELSHOT
+		}
+		itemDef {
+			name "eg_vote_blurb"
+			group tab_vote_items
+			rect -168 53 220 146
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 6
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			ownerdraw HUD_MAPVOTE_BLURB
+		}
+		itemDef {
+			name "eg_chat_title"
+			group tab_vote_items
+			rect -168 138 220 12
+			layout center middle
+			visible MENU_FALSE
+			text "CHAT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "chatEntry"
+			group tab_vote_items
+			rect -205 160 146 24
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_uichat"
+			maxchars 50
+			maxPaintChars 20
+			action { uiScript SendUIChat }
+			onFocus { setitemcolor chatEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor chatEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor chatEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor chatEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "mapVoteChat"
+			group tab_vote_items
+			rect -90 160 68 24
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "SEND"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 34
+			textaligny 14.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Chat"
+			noPulseOnFocus
+			action { uiScript SendUIChat }
+			onFocus { setitemcolor mapVoteChat forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVoteChat backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVoteChat bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVoteChat forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVoteChat backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVoteChat bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVoteChat forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVoteChat backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVoteChat bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVoteChat forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVoteChat backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVoteChat bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "mapVoteTally_0"
+			group tab_vote_items
+			rect -20 -134 4 16
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_MAPVOTE_TALLY_0
+		}
+		itemDef {
+			name "mapVoteName_0"
+			group tab_vote_items
+			rect 80 -134 192 16
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_OWNERDRAW
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0
+			style WINDOW_STYLE_FILLED
+			ownerdraw HUD_MAPVOTE_NAME_0
+			tooltip "Preview this map"
+			noPulseOnFocus
+			action { setCvar hud_chosenvotemap 0 }
+			onFocus { setitemcolor mapVoteName_0 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_0 backcolor .77 .23 .20 .18 ; }
+			mouseEnter { setitemcolor mapVoteName_0 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_0 backcolor .77 .23 .20 .18 ; }
+			mouseExit { setitemcolor mapVoteName_0 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_0 backcolor .055 .070 .090 0 ; }
+			leaveFocus { setitemcolor mapVoteName_0 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_0 backcolor .055 .070 .090 0 ; }
+		}
+		itemDef {
+			name "mapVoteBar_0"
+			group tab_vote_items
+			rect 92 -125 204 4
+			layout center middle
+			visible MENU_FALSE
+			textalignx 0
+			textaligny 0
+			decoration
+			ownerdraw HUD_MAPVOTE_BAR_0
+		}
+		itemDef {
+			name "mapVote_0"
+			group tab_vote_items
+			rect 245 -130 70 22
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 35
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote for this map"
+			noPulseOnFocus
+			action { uiScript ExecText "votemap 0" }
+			onFocus { setitemcolor mapVote_0 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_0 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_0 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVote_0 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_0 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_0 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVote_0 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_0 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_0 bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVote_0 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_0 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_0 bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "mapVoteTally_1"
+			group tab_vote_items
+			rect -20 -102 4 16
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_MAPVOTE_TALLY_1
+		}
+		itemDef {
+			name "mapVoteName_1"
+			group tab_vote_items
+			rect 80 -102 192 16
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_OWNERDRAW
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0
+			style WINDOW_STYLE_FILLED
+			ownerdraw HUD_MAPVOTE_NAME_1
+			tooltip "Preview this map"
+			noPulseOnFocus
+			action { setCvar hud_chosenvotemap 1 }
+			onFocus { setitemcolor mapVoteName_1 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_1 backcolor .77 .23 .20 .18 ; }
+			mouseEnter { setitemcolor mapVoteName_1 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_1 backcolor .77 .23 .20 .18 ; }
+			mouseExit { setitemcolor mapVoteName_1 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_1 backcolor .055 .070 .090 0 ; }
+			leaveFocus { setitemcolor mapVoteName_1 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_1 backcolor .055 .070 .090 0 ; }
+		}
+		itemDef {
+			name "mapVoteBar_1"
+			group tab_vote_items
+			rect 92 -93 204 4
+			layout center middle
+			visible MENU_FALSE
+			textalignx 0
+			textaligny 0
+			decoration
+			ownerdraw HUD_MAPVOTE_BAR_1
+		}
+		itemDef {
+			name "mapVote_1"
+			group tab_vote_items
+			rect 245 -98 70 22
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 35
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote for this map"
+			noPulseOnFocus
+			action { uiScript ExecText "votemap 1" }
+			onFocus { setitemcolor mapVote_1 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_1 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_1 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVote_1 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_1 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_1 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVote_1 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_1 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_1 bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVote_1 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_1 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_1 bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "mapVoteTally_2"
+			group tab_vote_items
+			rect -20 -70 4 16
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_MAPVOTE_TALLY_2
+		}
+		itemDef {
+			name "mapVoteName_2"
+			group tab_vote_items
+			rect 80 -70 192 16
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_OWNERDRAW
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0
+			style WINDOW_STYLE_FILLED
+			ownerdraw HUD_MAPVOTE_NAME_2
+			tooltip "Preview this map"
+			noPulseOnFocus
+			action { setCvar hud_chosenvotemap 2 }
+			onFocus { setitemcolor mapVoteName_2 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_2 backcolor .77 .23 .20 .18 ; }
+			mouseEnter { setitemcolor mapVoteName_2 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_2 backcolor .77 .23 .20 .18 ; }
+			mouseExit { setitemcolor mapVoteName_2 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_2 backcolor .055 .070 .090 0 ; }
+			leaveFocus { setitemcolor mapVoteName_2 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_2 backcolor .055 .070 .090 0 ; }
+		}
+		itemDef {
+			name "mapVoteBar_2"
+			group tab_vote_items
+			rect 92 -61 204 4
+			layout center middle
+			visible MENU_FALSE
+			textalignx 0
+			textaligny 0
+			decoration
+			ownerdraw HUD_MAPVOTE_BAR_2
+		}
+		itemDef {
+			name "mapVote_2"
+			group tab_vote_items
+			rect 245 -66 70 22
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 35
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote for this map"
+			noPulseOnFocus
+			action { uiScript ExecText "votemap 2" }
+			onFocus { setitemcolor mapVote_2 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_2 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_2 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVote_2 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_2 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_2 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVote_2 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_2 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_2 bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVote_2 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_2 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_2 bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "mapVoteTally_3"
+			group tab_vote_items
+			rect -20 -38 4 16
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_MAPVOTE_TALLY_3
+		}
+		itemDef {
+			name "mapVoteName_3"
+			group tab_vote_items
+			rect 80 -38 192 16
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_OWNERDRAW
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0
+			style WINDOW_STYLE_FILLED
+			ownerdraw HUD_MAPVOTE_NAME_3
+			tooltip "Preview this map"
+			noPulseOnFocus
+			action { setCvar hud_chosenvotemap 3 }
+			onFocus { setitemcolor mapVoteName_3 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_3 backcolor .77 .23 .20 .18 ; }
+			mouseEnter { setitemcolor mapVoteName_3 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_3 backcolor .77 .23 .20 .18 ; }
+			mouseExit { setitemcolor mapVoteName_3 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_3 backcolor .055 .070 .090 0 ; }
+			leaveFocus { setitemcolor mapVoteName_3 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_3 backcolor .055 .070 .090 0 ; }
+		}
+		itemDef {
+			name "mapVoteBar_3"
+			group tab_vote_items
+			rect 92 -29 204 4
+			layout center middle
+			visible MENU_FALSE
+			textalignx 0
+			textaligny 0
+			decoration
+			ownerdraw HUD_MAPVOTE_BAR_3
+		}
+		itemDef {
+			name "mapVote_3"
+			group tab_vote_items
+			rect 245 -34 70 22
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 35
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote for this map"
+			noPulseOnFocus
+			action { uiScript ExecText "votemap 3" }
+			onFocus { setitemcolor mapVote_3 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_3 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_3 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVote_3 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_3 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_3 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVote_3 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_3 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_3 bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVote_3 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_3 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_3 bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "mapVoteTally_4"
+			group tab_vote_items
+			rect -20 -6 4 16
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_MAPVOTE_TALLY_4
+		}
+		itemDef {
+			name "mapVoteName_4"
+			group tab_vote_items
+			rect 80 -6 192 16
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_OWNERDRAW
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0
+			style WINDOW_STYLE_FILLED
+			ownerdraw HUD_MAPVOTE_NAME_4
+			tooltip "Preview this map"
+			noPulseOnFocus
+			action { setCvar hud_chosenvotemap 4 }
+			onFocus { setitemcolor mapVoteName_4 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_4 backcolor .77 .23 .20 .18 ; }
+			mouseEnter { setitemcolor mapVoteName_4 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_4 backcolor .77 .23 .20 .18 ; }
+			mouseExit { setitemcolor mapVoteName_4 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_4 backcolor .055 .070 .090 0 ; }
+			leaveFocus { setitemcolor mapVoteName_4 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_4 backcolor .055 .070 .090 0 ; }
+		}
+		itemDef {
+			name "mapVoteBar_4"
+			group tab_vote_items
+			rect 92 3 204 4
+			layout center middle
+			visible MENU_FALSE
+			textalignx 0
+			textaligny 0
+			decoration
+			ownerdraw HUD_MAPVOTE_BAR_4
+		}
+		itemDef {
+			name "mapVote_4"
+			group tab_vote_items
+			rect 245 -2 70 22
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 35
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote for this map"
+			noPulseOnFocus
+			action { uiScript ExecText "votemap 4" }
+			onFocus { setitemcolor mapVote_4 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_4 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_4 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVote_4 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_4 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_4 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVote_4 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_4 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_4 bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVote_4 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_4 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_4 bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "mapVoteTally_5"
+			group tab_vote_items
+			rect -20 26 4 16
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_MAPVOTE_TALLY_5
+		}
+		itemDef {
+			name "mapVoteName_5"
+			group tab_vote_items
+			rect 80 26 192 16
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_OWNERDRAW
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0
+			style WINDOW_STYLE_FILLED
+			ownerdraw HUD_MAPVOTE_NAME_5
+			tooltip "Preview this map"
+			noPulseOnFocus
+			action { setCvar hud_chosenvotemap 5 }
+			onFocus { setitemcolor mapVoteName_5 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_5 backcolor .77 .23 .20 .18 ; }
+			mouseEnter { setitemcolor mapVoteName_5 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_5 backcolor .77 .23 .20 .18 ; }
+			mouseExit { setitemcolor mapVoteName_5 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_5 backcolor .055 .070 .090 0 ; }
+			leaveFocus { setitemcolor mapVoteName_5 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_5 backcolor .055 .070 .090 0 ; }
+		}
+		itemDef {
+			name "mapVoteBar_5"
+			group tab_vote_items
+			rect 92 35 204 4
+			layout center middle
+			visible MENU_FALSE
+			textalignx 0
+			textaligny 0
+			decoration
+			ownerdraw HUD_MAPVOTE_BAR_5
+		}
+		itemDef {
+			name "mapVote_5"
+			group tab_vote_items
+			rect 245 30 70 22
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 35
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote for this map"
+			noPulseOnFocus
+			action { uiScript ExecText "votemap 5" }
+			onFocus { setitemcolor mapVote_5 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_5 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_5 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVote_5 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_5 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_5 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVote_5 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_5 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_5 bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVote_5 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_5 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_5 bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "mapVoteTally_6"
+			group tab_vote_items
+			rect -20 58 4 16
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_MAPVOTE_TALLY_6
+		}
+		itemDef {
+			name "mapVoteName_6"
+			group tab_vote_items
+			rect 80 58 192 16
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_OWNERDRAW
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0
+			style WINDOW_STYLE_FILLED
+			ownerdraw HUD_MAPVOTE_NAME_6
+			tooltip "Preview this map"
+			noPulseOnFocus
+			action { setCvar hud_chosenvotemap 6 }
+			onFocus { setitemcolor mapVoteName_6 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_6 backcolor .77 .23 .20 .18 ; }
+			mouseEnter { setitemcolor mapVoteName_6 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_6 backcolor .77 .23 .20 .18 ; }
+			mouseExit { setitemcolor mapVoteName_6 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_6 backcolor .055 .070 .090 0 ; }
+			leaveFocus { setitemcolor mapVoteName_6 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_6 backcolor .055 .070 .090 0 ; }
+		}
+		itemDef {
+			name "mapVoteBar_6"
+			group tab_vote_items
+			rect 92 67 204 4
+			layout center middle
+			visible MENU_FALSE
+			textalignx 0
+			textaligny 0
+			decoration
+			ownerdraw HUD_MAPVOTE_BAR_6
+		}
+		itemDef {
+			name "mapVote_6"
+			group tab_vote_items
+			rect 245 62 70 22
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 35
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote for this map"
+			noPulseOnFocus
+			action { uiScript ExecText "votemap 6" }
+			onFocus { setitemcolor mapVote_6 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_6 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_6 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVote_6 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_6 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_6 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVote_6 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_6 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_6 bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVote_6 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_6 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_6 bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "mapVoteTally_7"
+			group tab_vote_items
+			rect -20 90 4 16
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_MAPVOTE_TALLY_7
+		}
+		itemDef {
+			name "mapVoteName_7"
+			group tab_vote_items
+			rect 80 90 192 16
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_OWNERDRAW
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0
+			style WINDOW_STYLE_FILLED
+			ownerdraw HUD_MAPVOTE_NAME_7
+			tooltip "Preview this map"
+			noPulseOnFocus
+			action { setCvar hud_chosenvotemap 7 }
+			onFocus { setitemcolor mapVoteName_7 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_7 backcolor .77 .23 .20 .18 ; }
+			mouseEnter { setitemcolor mapVoteName_7 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_7 backcolor .77 .23 .20 .18 ; }
+			mouseExit { setitemcolor mapVoteName_7 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_7 backcolor .055 .070 .090 0 ; }
+			leaveFocus { setitemcolor mapVoteName_7 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_7 backcolor .055 .070 .090 0 ; }
+		}
+		itemDef {
+			name "mapVoteBar_7"
+			group tab_vote_items
+			rect 92 99 204 4
+			layout center middle
+			visible MENU_FALSE
+			textalignx 0
+			textaligny 0
+			decoration
+			ownerdraw HUD_MAPVOTE_BAR_7
+		}
+		itemDef {
+			name "mapVote_7"
+			group tab_vote_items
+			rect 245 94 70 22
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 35
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote for this map"
+			noPulseOnFocus
+			action { uiScript ExecText "votemap 7" }
+			onFocus { setitemcolor mapVote_7 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_7 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_7 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVote_7 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_7 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_7 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVote_7 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_7 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_7 bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVote_7 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_7 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_7 bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "mapVoteTally_8"
+			group tab_vote_items
+			rect -20 122 4 16
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_MAPVOTE_TALLY_8
+		}
+		itemDef {
+			name "mapVoteName_8"
+			group tab_vote_items
+			rect 80 122 192 16
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_OWNERDRAW
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0
+			style WINDOW_STYLE_FILLED
+			ownerdraw HUD_MAPVOTE_NAME_8
+			tooltip "Preview this map"
+			noPulseOnFocus
+			action { setCvar hud_chosenvotemap 8 }
+			onFocus { setitemcolor mapVoteName_8 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_8 backcolor .77 .23 .20 .18 ; }
+			mouseEnter { setitemcolor mapVoteName_8 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_8 backcolor .77 .23 .20 .18 ; }
+			mouseExit { setitemcolor mapVoteName_8 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_8 backcolor .055 .070 .090 0 ; }
+			leaveFocus { setitemcolor mapVoteName_8 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_8 backcolor .055 .070 .090 0 ; }
+		}
+		itemDef {
+			name "mapVoteBar_8"
+			group tab_vote_items
+			rect 92 131 204 4
+			layout center middle
+			visible MENU_FALSE
+			textalignx 0
+			textaligny 0
+			decoration
+			ownerdraw HUD_MAPVOTE_BAR_8
+		}
+		itemDef {
+			name "mapVote_8"
+			group tab_vote_items
+			rect 245 126 70 22
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 35
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote for this map"
+			noPulseOnFocus
+			action { uiScript ExecText "votemap 8" }
+			onFocus { setitemcolor mapVote_8 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_8 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_8 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVote_8 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_8 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_8 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVote_8 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_8 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_8 bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVote_8 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_8 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_8 bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "mapVoteTally_9"
+			group tab_vote_items
+			rect -20 154 4 16
+			layout center middle
+			visible MENU_FALSE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_MAPVOTE_TALLY_9
+		}
+		itemDef {
+			name "mapVoteName_9"
+			group tab_vote_items
+			rect 80 154 192 16
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_OWNERDRAW
+			textalign ITEM_ALIGN_LEFT
+			textalignx 3
+			textaligny 5.84
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0
+			style WINDOW_STYLE_FILLED
+			ownerdraw HUD_MAPVOTE_NAME_9
+			tooltip "Preview this map"
+			noPulseOnFocus
+			action { setCvar hud_chosenvotemap 9 }
+			onFocus { setitemcolor mapVoteName_9 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_9 backcolor .77 .23 .20 .18 ; }
+			mouseEnter { setitemcolor mapVoteName_9 forecolor .93 .90 .84 1 ; setitemcolor mapVoteName_9 backcolor .77 .23 .20 .18 ; }
+			mouseExit { setitemcolor mapVoteName_9 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_9 backcolor .055 .070 .090 0 ; }
+			leaveFocus { setitemcolor mapVoteName_9 forecolor .82 .86 .90 1 ; setitemcolor mapVoteName_9 backcolor .055 .070 .090 0 ; }
+		}
+		itemDef {
+			name "mapVoteBar_9"
+			group tab_vote_items
+			rect 92 163 204 4
+			layout center middle
+			visible MENU_FALSE
+			textalignx 0
+			textaligny 0
+			decoration
+			ownerdraw HUD_MAPVOTE_BAR_9
+		}
+		itemDef {
+			name "mapVote_9"
+			group tab_vote_items
+			rect 245 158 70 22
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 35
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote for this map"
+			noPulseOnFocus
+			action { uiScript ExecText "votemap 9" }
+			onFocus { setitemcolor mapVote_9 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_9 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_9 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor mapVote_9 forecolor 0.93 0.9 0.84 1 ; setitemcolor mapVote_9 backcolor 0.77 0.23 0.2 0.28 ; setitemcolor mapVote_9 bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor mapVote_9 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_9 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_9 bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor mapVote_9 forecolor 0.82 0.86 0.9 1 ; setitemcolor mapVote_9 backcolor 0.055 0.07 0.09 0.85 ; setitemcolor mapVote_9 bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "eg_server_hdr"
+			group tab_serverinfo_items
+			rect -77 -142 406 12
+			layout center middle
+			visible MENU_FALSE
+			text "SERVER INFO"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "eg_options_hdr"
+			group tab_serverinfo_items
+			rect 209 -142 142 12
+			layout center middle
+			visible MENU_FALSE
+			text "OPTIONS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "eg_serverinfo"
+			group tab_serverinfo_items
+			rect -77 11 406 286
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -4.12
+			textscale 0.19
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0.77 0.23 0.2 0.26
+			feeder FEEDER_SERVERSTATUS
+			elementheight 16
+			columns 4 4 78 16
+					88 46 10
+					138 46 10
+					188 190 40
+			notselectable
+		}
+		itemDef {
+			name "server_Reconnect"
+			group tab_serverinfo_items
+			rect 209 -119 142 26
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "RECONNECT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 71
+			textaligny 15.67
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarTest "sv_running"
+			disableCvar { "1" }
+			tooltip "Reconnect to the server"
+			noPulseOnFocus
+			action { uiScript ExecText "Reconnect" }
+			onFocus { setitemcolor server_Reconnect forecolor 0.93 0.9 0.84 1 ; setitemcolor server_Reconnect backcolor 0.77 0.23 0.2 0.28 ; setitemcolor server_Reconnect bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor server_Reconnect forecolor 0.93 0.9 0.84 1 ; setitemcolor server_Reconnect backcolor 0.77 0.23 0.2 0.28 ; setitemcolor server_Reconnect bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor server_Reconnect forecolor 0.82 0.86 0.9 1 ; setitemcolor server_Reconnect backcolor 0.055 0.07 0.09 0.85 ; setitemcolor server_Reconnect bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor server_Reconnect forecolor 0.82 0.86 0.9 1 ; setitemcolor server_Reconnect backcolor 0.055 0.07 0.09 0.85 ; setitemcolor server_Reconnect bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "server_Disconnect"
+			group tab_serverinfo_items
+			rect 209 -85 142 26
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "DISCONNECT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 71
+			textaligny 15.67
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Disconnect from the server"
+			noPulseOnFocus
+			action { uiScript ExecText "Disconnect" }
+			onFocus { setitemcolor server_Disconnect forecolor 0.93 0.9 0.84 1 ; setitemcolor server_Disconnect backcolor 0.77 0.23 0.2 0.28 ; setitemcolor server_Disconnect bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor server_Disconnect forecolor 0.93 0.9 0.84 1 ; setitemcolor server_Disconnect backcolor 0.77 0.23 0.2 0.28 ; setitemcolor server_Disconnect bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor server_Disconnect forecolor 0.82 0.86 0.9 1 ; setitemcolor server_Disconnect backcolor 0.055 0.07 0.09 0.85 ; setitemcolor server_Disconnect bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor server_Disconnect forecolor 0.82 0.86 0.9 1 ; setitemcolor server_Disconnect backcolor 0.055 0.07 0.09 0.85 ; setitemcolor server_Disconnect bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "server_Quit"
+			group tab_serverinfo_items
+			rect 209 -51 142 26
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_BUTTON
+			text "QUIT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 71
+			textaligny 15.67
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Quit Enemy Territory Fortress"
+			noPulseOnFocus
+			action { uiScript ExecText "Quit" }
+			onFocus { setitemcolor server_Quit forecolor 0.93 0.9 0.84 1 ; setitemcolor server_Quit backcolor 0.77 0.23 0.2 0.28 ; setitemcolor server_Quit bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor server_Quit forecolor 0.93 0.9 0.84 1 ; setitemcolor server_Quit backcolor 0.77 0.23 0.2 0.28 ; setitemcolor server_Quit bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor server_Quit forecolor 0.82 0.86 0.9 1 ; setitemcolor server_Quit backcolor 0.055 0.07 0.09 0.85 ; setitemcolor server_Quit bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor server_Quit forecolor 0.82 0.86 0.9 1 ; setitemcolor server_Quit backcolor 0.055 0.07 0.09 0.85 ; setitemcolor server_Quit bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+	}
+}

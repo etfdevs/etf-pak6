@@ -392,7 +392,7 @@
 			text "CLEAR"
 			textalign ITEM_ALIGN_CENTER
 			textalignx 22
-			textaligny 12
+			textaligny 9.75
 			textscale .16
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .80 .84 .88 1
@@ -3214,7 +3214,7 @@
 			text "CLOSE"
 			textalign ITEM_ALIGN_CENTER
 			textalignx 30
-			textaligny 16
+			textaligny 14.25
 			textscale .22
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .80 .84 .88 1

@@ -1,0 +1,2122 @@
+#include "ui/menudef.h"
+#include "ui/fui/etf_ingame.h"
+
+{
+	// ----------------------------------------------------------------
+	// ADMIN: MATCH
+	// ----------------------------------------------------------------
+	menuDef {
+		name "men_match"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus adminMatchWarmup }
+		onClose { setmenufocus ingame }
+		onESC { close men_match }
+
+		itemDef {
+			name "match_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.02 0.025 0.035 0.45
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "match_panel"
+			rect 0 -6 560 340
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.043 0.055 0.071 0.95
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.3 0.36 0.55
+			decoration
+		}
+		itemDef {
+			name "match_title"
+			rect -64 -150 400 20
+			layout center middle
+			visible MENU_TRUE
+			text "ADMIN: MATCH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16.38
+			textscale 0.34
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+		}
+		itemDef {
+			name "match_close"
+			rect 238 -152 52 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLOSE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 26
+			textaligny 12.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.8 0.84 0.88 1
+			backcolor 0.085 0.105 0.13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			tooltip "Close"
+			noPulseOnFocus
+			action { close men_match ; setmenufocus ingame }
+			onFocus { setitemcolor match_close forecolor .93 .90 .84 1 ; setitemcolor match_close backcolor .77 .23 .20 .28 ; setitemcolor match_close bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor match_close forecolor .93 .90 .84 1 ; setitemcolor match_close backcolor .77 .23 .20 .28 ; setitemcolor match_close bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor match_close forecolor 0.8 0.84 0.88 1 ; setitemcolor match_close backcolor 0.085 0.105 0.13 1 ; setitemcolor match_close bordercolor 0.28 0.34 0.4 0.65 ; }
+			leaveFocus { setitemcolor match_close forecolor 0.8 0.84 0.88 1 ; setitemcolor match_close backcolor 0.085 0.105 0.13 1 ; setitemcolor match_close bordercolor 0.28 0.34 0.4 0.65 ; }
+		}
+		itemDef {
+			name "match_setup_hdr"
+			rect -114 -118 300 12
+			layout center middle
+			visible MENU_TRUE
+			text "MATCH SETUP"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "match_warmup_lbl"
+			rect -209 -94 110 24
+			layout center middle
+			visible MENU_TRUE
+			text "WARMUP"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "adminMatchWarmup"
+			rect -54 -94 180 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_adminmatchwarmup"
+			maxchars 10
+			onFocus { setitemcolor adminMatchWarmup bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminMatchWarmup bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminMatchWarmup bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminMatchWarmup bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "match_warmup_unit"
+			rect 94 -94 96 24
+			layout center middle
+			visible MENU_TRUE
+			text "(SECONDS)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.26
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "admin_matchsetwarmup"
+			rect 214 -94 100 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SET"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 50
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Set the new warmup value"
+			noPulseOnFocus
+			action { uiScript AdminSetWarmup }
+			onFocus { setitemcolor admin_matchsetwarmup forecolor .93 .90 .84 1 ; setitemcolor admin_matchsetwarmup backcolor .77 .23 .20 .28 ; setitemcolor admin_matchsetwarmup bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_matchsetwarmup forecolor .93 .90 .84 1 ; setitemcolor admin_matchsetwarmup backcolor .77 .23 .20 .28 ; setitemcolor admin_matchsetwarmup bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_matchsetwarmup forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_matchsetwarmup backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_matchsetwarmup bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_matchsetwarmup forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_matchsetwarmup backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_matchsetwarmup bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "match_timelimit_lbl"
+			rect -209 -62 110 24
+			layout center middle
+			visible MENU_TRUE
+			text "TIME LIMIT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "adminMatchTimelimit"
+			rect -54 -62 180 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_admintimelimit"
+			maxchars 10
+			onFocus { setitemcolor adminMatchTimelimit bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminMatchTimelimit bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminMatchTimelimit bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminMatchTimelimit bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "match_timelimit_unit"
+			rect 94 -62 96 24
+			layout center middle
+			visible MENU_TRUE
+			text "(MINUTES)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.26
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "admin_matchsettimelimit"
+			rect 214 -62 100 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SET"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 50
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Set the new timelimit value"
+			noPulseOnFocus
+			action { uiScript AdminSetTimelimit }
+			onFocus { setitemcolor admin_matchsettimelimit forecolor .93 .90 .84 1 ; setitemcolor admin_matchsettimelimit backcolor .77 .23 .20 .28 ; setitemcolor admin_matchsettimelimit bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_matchsettimelimit forecolor .93 .90 .84 1 ; setitemcolor admin_matchsettimelimit backcolor .77 .23 .20 .28 ; setitemcolor admin_matchsettimelimit bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_matchsettimelimit forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_matchsettimelimit backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_matchsettimelimit bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_matchsettimelimit forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_matchsettimelimit backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_matchsettimelimit bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "match_mode"
+			rect -257.5 -31.5 13 13
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "MATCH MODE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			cvar "hud_admin_matchmode"
+			tooltip "Stay in matchmode"
+		}
+		itemDef {
+			name "match_noreadyup"
+			rect -107.5 -31.5 13 13
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "NO READY-UP"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 11
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			cvar "hud_admin_match_noreadyup"
+			tooltip "Start matches without ready up"
+		}
+		itemDef {
+			name "admin_startmatch"
+			rect -180 2 168 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "START MATCH"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 84
+			textaligny 16.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Start a match with these settings"
+			noPulseOnFocus
+			action { uiScript AdminStartMatch }
+			onFocus { setitemcolor admin_startmatch forecolor .93 .90 .84 1 ; setitemcolor admin_startmatch backcolor .77 .23 .20 .28 ; setitemcolor admin_startmatch bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_startmatch forecolor .93 .90 .84 1 ; setitemcolor admin_startmatch backcolor .77 .23 .20 .28 ; setitemcolor admin_startmatch bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_startmatch forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_startmatch backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_startmatch bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_startmatch forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_startmatch backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_startmatch bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_stopmatch"
+			rect 0 2 168 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "END MATCH"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 84
+			textaligny 16.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "End the current match"
+			noPulseOnFocus
+			action { uiScript AdminEndMatch }
+			onFocus { setitemcolor admin_stopmatch forecolor .93 .90 .84 1 ; setitemcolor admin_stopmatch backcolor .77 .23 .20 .28 ; setitemcolor admin_stopmatch bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_stopmatch forecolor .93 .90 .84 1 ; setitemcolor admin_stopmatch backcolor .77 .23 .20 .28 ; setitemcolor admin_stopmatch bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_stopmatch forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_stopmatch backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_stopmatch bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_stopmatch forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_stopmatch backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_stopmatch bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_forceready"
+			rect 180 2 168 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "FORCE READY"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 84
+			textaligny 16.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Force all players to be ready"
+			noPulseOnFocus
+			action { uiScript AdminForceReady }
+			onFocus { setitemcolor admin_forceready forecolor .93 .90 .84 1 ; setitemcolor admin_forceready backcolor .77 .23 .20 .28 ; setitemcolor admin_forceready bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_forceready forecolor .93 .90 .84 1 ; setitemcolor admin_forceready backcolor .77 .23 .20 .28 ; setitemcolor admin_forceready bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_forceready forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_forceready backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_forceready bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_forceready forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_forceready backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_forceready bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "match_rcon_hdr"
+			rect -114 40 300 12
+			layout center middle
+			visible MENU_TRUE
+			text "REMOTE CONSOLE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "match_rcon_lbl"
+			rect -219 66 90 24
+			layout center middle
+			visible MENU_TRUE
+			text "RCON"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "rconEntry"
+			rect -79 66 170 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_rconpassword"
+			maxchars 15
+			onFocus { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor rconEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor rconEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "match_rcon_led"
+			rect 24 66 16 16
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LED
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			decoration
+			cvar "hud_rcon_auth"
+		}
+		itemDef {
+			name "match_admin_lbl"
+			rect -219 96 90 24
+			layout center middle
+			visible MENU_TRUE
+			text "ADMIN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "adminEntry"
+			rect -79 96 170 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_adminpassword"
+			maxchars 15
+			onFocus { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "match_admin_led"
+			rect 24 96 16 16
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LED
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			decoration
+			cvar "hud_admin_auth"
+		}
+		itemDef {
+			name "admin_Auth"
+			rect 164 130 200 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SEND PASSWORDS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 100
+			textaligny 16.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Send these passwords to the server"
+			noPulseOnFocus
+			action { uiScript AuthorizeClient }
+			onFocus { setitemcolor admin_Auth forecolor .93 .90 .84 1 ; setitemcolor admin_Auth backcolor .77 .23 .20 .28 ; setitemcolor admin_Auth bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_Auth forecolor .93 .90 .84 1 ; setitemcolor admin_Auth backcolor .77 .23 .20 .28 ; setitemcolor admin_Auth bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_Auth forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Auth backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Auth bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_Auth forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Auth backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Auth bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+	}
+
+	// ----------------------------------------------------------------
+	// ADMIN: BOTS
+	// ----------------------------------------------------------------
+	menuDef {
+		name "men_bots"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus botmin }
+		onClose { setmenufocus ingame }
+		onESC { close men_bots }
+
+		itemDef {
+			name "bots_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.02 0.025 0.035 0.45
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "bots_panel"
+			rect 0 4 560 360
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.043 0.055 0.071 0.95
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.3 0.36 0.55
+			decoration
+		}
+		itemDef {
+			name "bots_title"
+			rect -64 -150 400 20
+			layout center middle
+			visible MENU_TRUE
+			text "ADMIN: BOTS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16.38
+			textscale 0.34
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+		}
+		itemDef {
+			name "bots_close"
+			rect 238 -152 52 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLOSE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 26
+			textaligny 12.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.8 0.84 0.88 1
+			backcolor 0.085 0.105 0.13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			tooltip "Close"
+			noPulseOnFocus
+			action { close men_bots ; setmenufocus ingame }
+			onFocus { setitemcolor bots_close forecolor .93 .90 .84 1 ; setitemcolor bots_close backcolor .77 .23 .20 .28 ; setitemcolor bots_close bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor bots_close forecolor .93 .90 .84 1 ; setitemcolor bots_close backcolor .77 .23 .20 .28 ; setitemcolor bots_close bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor bots_close forecolor 0.8 0.84 0.88 1 ; setitemcolor bots_close backcolor 0.085 0.105 0.13 1 ; setitemcolor bots_close bordercolor 0.28 0.34 0.4 0.65 ; }
+			leaveFocus { setitemcolor bots_close forecolor 0.8 0.84 0.88 1 ; setitemcolor bots_close backcolor 0.085 0.105 0.13 1 ; setitemcolor bots_close bordercolor 0.28 0.34 0.4 0.65 ; }
+		}
+		itemDef {
+			name "bots_minmax_hdr"
+			rect -114 -118 300 12
+			layout center middle
+			visible MENU_TRUE
+			text "NUMBER OF BOTS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "bots_min_lbl"
+			rect -234 -94 60 24
+			layout center middle
+			visible MENU_TRUE
+			text "MIN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "botmin"
+			rect -144 -94 100 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_botmin"
+			maxchars 3
+			onFocus { setitemcolor botmin bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor botmin bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor botmin bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor botmin bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bots_max_lbl"
+			rect -50 -94 60 24
+			layout center middle
+			visible MENU_TRUE
+			text "MAX"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "botmax"
+			rect 40 -94 100 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_botmax"
+			maxchars 3
+			onFocus { setitemcolor botmax bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor botmax bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor botmax bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor botmax bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bot_set"
+			rect 214 -94 100 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SET"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 50
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Set the number for minimum and maximum number of bots on the server"
+			noPulseOnFocus
+			action { uiScript BotMinMax }
+			onFocus { setitemcolor bot_set forecolor .93 .90 .84 1 ; setitemcolor bot_set backcolor .77 .23 .20 .28 ; setitemcolor bot_set bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor bot_set forecolor .93 .90 .84 1 ; setitemcolor bot_set backcolor .77 .23 .20 .28 ; setitemcolor bot_set bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor bot_set forecolor 0.82 0.86 0.9 1 ; setitemcolor bot_set backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bot_set bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor bot_set forecolor 0.82 0.86 0.9 1 ; setitemcolor bot_set backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bot_set bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "bots_add_hdr"
+			rect -114 -66 300 12
+			layout center middle
+			visible MENU_TRUE
+			text "ADD A BOT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "bots_addname_lbl"
+			rect -230 -42 68 24
+			layout center middle
+			visible MENU_TRUE
+			text "NAME"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "addbotname"
+			rect 37 -42 454 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_addbotname"
+			maxchars 25
+			maxPaintChars 24
+			onFocus { setitemcolor addbotname bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor addbotname bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor addbotname bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor addbotname bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bots_team"
+			rect -184 -10 160 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "TEAM"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.7
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar "hud_botteam"
+			cvarFloatList { "TEAM 1" 0 "TEAM 2" 1 "TEAM 3" 2 "TEAM 4" 3 }
+			tooltip "The team for this bot"
+			noPulseOnFocus
+			onFocus { setitemcolor bots_team forecolor .93 .90 .84 1 ; setitemcolor bots_team backcolor .77 .23 .20 .28 ; setitemcolor bots_team bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor bots_team forecolor .93 .90 .84 1 ; setitemcolor bots_team backcolor .77 .23 .20 .28 ; setitemcolor bots_team bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor bots_team forecolor 0.82 0.86 0.9 1 ; setitemcolor bots_team backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bots_team bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor bots_team forecolor 0.82 0.86 0.9 1 ; setitemcolor bots_team backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bots_team bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "bots_class"
+			rect 86 -10 356 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "CLASS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.7
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar "hud_botclass"
+			cvarFloatList { "RECON" 0 "SNIPER" 1 "SOLDIER" 2 "GRENADIER" 3 "PARAMEDIC" 4 "MINIGUNNER" 5 "FLAMETROOPER" 6 "AGENT" 7 "ENGINEER" 8 "CIVILIAN" 9 }
+			tooltip "The class for this bot"
+			noPulseOnFocus
+			onFocus { setitemcolor bots_class forecolor .93 .90 .84 1 ; setitemcolor bots_class backcolor .77 .23 .20 .28 ; setitemcolor bots_class bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor bots_class forecolor .93 .90 .84 1 ; setitemcolor bots_class backcolor .77 .23 .20 .28 ; setitemcolor bots_class bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor bots_class forecolor 0.82 0.86 0.9 1 ; setitemcolor bots_class backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bots_class bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor bots_class forecolor 0.82 0.86 0.9 1 ; setitemcolor bots_class backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bots_class bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "bot_add"
+			rect 184 18 160 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "ADD BOT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 80
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Add this bot to the server"
+			noPulseOnFocus
+			action { uiScript BotAdd }
+			onFocus { setitemcolor bot_add forecolor .93 .90 .84 1 ; setitemcolor bot_add backcolor .77 .23 .20 .28 ; setitemcolor bot_add bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor bot_add forecolor .93 .90 .84 1 ; setitemcolor bot_add backcolor .77 .23 .20 .28 ; setitemcolor bot_add bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor bot_add forecolor 0.82 0.86 0.9 1 ; setitemcolor bot_add backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bot_add bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor bot_add forecolor 0.82 0.86 0.9 1 ; setitemcolor bot_add backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bot_add bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "bots_kick_hdr"
+			rect -114 48 300 12
+			layout center middle
+			visible MENU_TRUE
+			text "KICK A BOT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "bots_kickname_lbl"
+			rect -230 72 68 24
+			layout center middle
+			visible MENU_TRUE
+			text "NAME"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "botname"
+			rect -21 72 338 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_botname"
+			maxchars 25
+			maxPaintChars 24
+			onFocus { setitemcolor botname bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor botname bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor botname bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor botname bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bot_kick"
+			rect 214 72 100 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "KICK"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 50
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Remove this bot from the server"
+			noPulseOnFocus
+			action { uiScript BotKick }
+			onFocus { setitemcolor bot_kick forecolor .93 .90 .84 1 ; setitemcolor bot_kick backcolor .77 .23 .20 .28 ; setitemcolor bot_kick bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor bot_kick forecolor .93 .90 .84 1 ; setitemcolor bot_kick backcolor .77 .23 .20 .28 ; setitemcolor bot_kick bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor bot_kick forecolor 0.82 0.86 0.9 1 ; setitemcolor bot_kick backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bot_kick bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor bot_kick forecolor 0.82 0.86 0.9 1 ; setitemcolor bot_kick backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bot_kick bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "bots_rcon_hdr"
+			rect -114 102 300 12
+			layout center middle
+			visible MENU_TRUE
+			text "REMOTE CONSOLE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "bots_rcon_lbl"
+			rect -238 126 52 24
+			layout center middle
+			visible MENU_TRUE
+			text "RCON"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "rconEntry"
+			rect -118 126 172 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_rconpassword"
+			maxchars 15
+			onFocus { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor rconEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor rconEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bots_rcon_led"
+			rect -16 126 16 16
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LED
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			decoration
+			cvar "hud_rcon_auth"
+		}
+		itemDef {
+			name "bots_admin_lbl"
+			rect 33 126 58 24
+			layout center middle
+			visible MENU_TRUE
+			text "ADMIN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "adminEntry"
+			rect 154 126 172 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_adminpassword"
+			maxchars 15
+			onFocus { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bots_admin_led"
+			rect 256 126 16 16
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LED
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			decoration
+			cvar "hud_admin_auth"
+		}
+		itemDef {
+			name "admin_Auth"
+			rect 164 162 200 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SEND PASSWORDS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 100
+			textaligny 16.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Send these passwords to the server"
+			noPulseOnFocus
+			action { uiScript AuthorizeClient }
+			onFocus { setitemcolor admin_Auth forecolor .93 .90 .84 1 ; setitemcolor admin_Auth backcolor .77 .23 .20 .28 ; setitemcolor admin_Auth bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_Auth forecolor .93 .90 .84 1 ; setitemcolor admin_Auth backcolor .77 .23 .20 .28 ; setitemcolor admin_Auth bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_Auth forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Auth backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Auth bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_Auth forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Auth backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Auth bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+	}
+
+	// ----------------------------------------------------------------
+	// SERVER ADMIN
+	// ----------------------------------------------------------------
+	menuDef {
+		name "men_clients"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { uiScript buildPlayerList ; uiScript loadArenas men_clients ; show admin_players ; hide admin_bans ; hide admin_ips ; hide admin_maps ; setfocus admin_players_list }
+		onClose { setmenufocus ingame }
+		onESC { close men_clients }
+
+		itemDef {
+			name "admin_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.02 0.025 0.035 0.45
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "admin_panel"
+			rect 0 24 600 400
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.043 0.055 0.071 0.95
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.3 0.36 0.55
+			decoration
+		}
+		itemDef {
+			name "admin_title"
+			rect -84 -152 400 20
+			layout center middle
+			visible MENU_TRUE
+			text "SERVER ADMIN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16.38
+			textscale 0.34
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+		}
+		itemDef {
+			name "admin_close"
+			rect 258 -154 52 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLOSE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 26
+			textaligny 12.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.8 0.84 0.88 1
+			backcolor 0.085 0.105 0.13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			tooltip "Close"
+			noPulseOnFocus
+			action { close men_clients ; setmenufocus ingame }
+			onFocus { setitemcolor admin_close forecolor .93 .90 .84 1 ; setitemcolor admin_close backcolor .77 .23 .20 .28 ; setitemcolor admin_close bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_close forecolor .93 .90 .84 1 ; setitemcolor admin_close backcolor .77 .23 .20 .28 ; setitemcolor admin_close bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_close forecolor 0.8 0.84 0.88 1 ; setitemcolor admin_close backcolor 0.085 0.105 0.13 1 ; setitemcolor admin_close bordercolor 0.28 0.34 0.4 0.65 ; }
+			leaveFocus { setitemcolor admin_close forecolor 0.8 0.84 0.88 1 ; setitemcolor admin_close backcolor 0.085 0.105 0.13 1 ; setitemcolor admin_close bordercolor 0.28 0.34 0.4 0.65 ; }
+		}
+		itemDef {
+			name "admin_ShowClients"
+			rect -232 -124 104 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "PLAYERS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 52
+			textaligny 14.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Show the currently connected clients"
+			noPulseOnFocus
+			action { hide admin_bans ; show admin_players ; hide admin_ips ; hide admin_maps }
+			onFocus { setitemcolor admin_ShowClients forecolor .93 .90 .84 1 ; setitemcolor admin_ShowClients backcolor .77 .23 .20 .28 ; setitemcolor admin_ShowClients bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_ShowClients forecolor .93 .90 .84 1 ; setitemcolor admin_ShowClients backcolor .77 .23 .20 .28 ; setitemcolor admin_ShowClients bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_ShowClients forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_ShowClients backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_ShowClients bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_ShowClients forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_ShowClients backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_ShowClients bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_ShowBANS"
+			rect -116 -124 104 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "BANS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 52
+			textaligny 14.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Show the current server bans"
+			noPulseOnFocus
+			action { show admin_bans ; hide admin_players ; hide admin_ips ; hide admin_maps }
+			onFocus { setitemcolor admin_ShowBANS forecolor .93 .90 .84 1 ; setitemcolor admin_ShowBANS backcolor .77 .23 .20 .28 ; setitemcolor admin_ShowBANS bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_ShowBANS forecolor .93 .90 .84 1 ; setitemcolor admin_ShowBANS backcolor .77 .23 .20 .28 ; setitemcolor admin_ShowBANS bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_ShowBANS forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_ShowBANS backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_ShowBANS bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_ShowBANS forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_ShowBANS backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_ShowBANS bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_ShowIPs"
+			rect 0 -124 104 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "IPS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 52
+			textaligny 14.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Show IP address list"
+			noPulseOnFocus
+			action { hide admin_bans ; hide admin_players ; show admin_ips ; hide admin_maps }
+			onFocus { setitemcolor admin_ShowIPs forecolor .93 .90 .84 1 ; setitemcolor admin_ShowIPs backcolor .77 .23 .20 .28 ; setitemcolor admin_ShowIPs bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_ShowIPs forecolor .93 .90 .84 1 ; setitemcolor admin_ShowIPs backcolor .77 .23 .20 .28 ; setitemcolor admin_ShowIPs bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_ShowIPs forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_ShowIPs backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_ShowIPs bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_ShowIPs forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_ShowIPs backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_ShowIPs bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_ShowMaps"
+			rect 116 -124 104 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "MAPS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 52
+			textaligny 14.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Show the map list"
+			noPulseOnFocus
+			action { hide admin_bans ; hide admin_players ; hide admin_ips ; show admin_maps }
+			onFocus { setitemcolor admin_ShowMaps forecolor .93 .90 .84 1 ; setitemcolor admin_ShowMaps backcolor .77 .23 .20 .28 ; setitemcolor admin_ShowMaps bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_ShowMaps forecolor .93 .90 .84 1 ; setitemcolor admin_ShowMaps backcolor .77 .23 .20 .28 ; setitemcolor admin_ShowMaps bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_ShowMaps forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_ShowMaps backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_ShowMaps bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_ShowMaps forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_ShowMaps backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_ShowMaps bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_Refresh"
+			rect 232 -124 104 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "REFRESH"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 52
+			textaligny 14.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Refresh the above lists"
+			noPulseOnFocus
+			action { uiScript buildPlayerList }
+			onFocus { setitemcolor admin_Refresh forecolor .93 .90 .84 1 ; setitemcolor admin_Refresh backcolor .77 .23 .20 .28 ; setitemcolor admin_Refresh bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_Refresh forecolor .93 .90 .84 1 ; setitemcolor admin_Refresh backcolor .77 .23 .20 .28 ; setitemcolor admin_Refresh bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_Refresh forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Refresh backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Refresh bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_Refresh forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Refresh backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Refresh bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_players_list_hdr"
+			group admin_players
+			rect -184 -98 200 12
+			layout center middle
+			visible MENU_TRUE
+			text "PLAYERS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "admin_bans_list_hdr"
+			group admin_bans
+			rect -184 -98 200 12
+			layout center middle
+			visible MENU_FALSE
+			text "BANS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "admin_ips_list_hdr"
+			group admin_ips
+			rect -184 -98 200 12
+			layout center middle
+			visible MENU_FALSE
+			text "IP ADDRESSES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "admin_maps_list_hdr"
+			group admin_maps
+			rect -184 -98 200 12
+			layout center middle
+			visible MENU_FALSE
+			text "MAPS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "admin_players_list"
+			group admin_players
+			rect -184 61 200 302
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0.77 0.23 0.2 0.26
+			feeder FEEDER_ADMIN_PLAYERS
+			elementheight 16
+			columns 1 0 100 40
+			flexcolumns
+			elementtype LISTBOX_TEXT
+		}
+		itemDef {
+			name "admin_maps_list"
+			group admin_maps
+			rect -184 61 200 302
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0.77 0.23 0.2 0.26
+			feeder FEEDER_ALLMAPS
+			elementheight 16
+			columns 1 0 100 40
+			flexcolumns
+			elementtype LISTBOX_TEXT
+		}
+		itemDef {
+			name "admin_ips_list"
+			group admin_ips
+			rect -184 61 200 302
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0.77 0.23 0.2 0.26
+			feeder FEEDER_ADMIN_IPS
+			elementheight 16
+			columns 1 0 100 40
+			flexcolumns
+			elementtype LISTBOX_TEXT
+		}
+		itemDef {
+			name "admin_bans_list"
+			group admin_bans
+			rect -184 61 200 302
+			layout center middle
+			visible MENU_FALSE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0.77 0.23 0.2 0.26
+			feeder FEEDER_ADMIN_BANS
+			elementheight 16
+			columns 1 0 100 40
+			flexcolumns
+			elementtype LISTBOX_TEXT
+		}
+		itemDef {
+			name "admin_clients_hdr"
+			rect 78 -98 300 12
+			layout center middle
+			visible MENU_TRUE
+			text "CLIENTS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "admin_bantime_lbl"
+			rect -32 -74 80 24
+			layout center middle
+			visible MENU_TRUE
+			text "BAN TIME"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "adminBanTimeEntry"
+			rect 62 -74 100 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_adminbantime"
+			maxchars 3
+			onFocus { setitemcolor adminBanTimeEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminBanTimeEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminBanTimeEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminBanTimeEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "admin_bantime_unit"
+			rect 144 -74 52 24
+			layout center middle
+			visible MENU_TRUE
+			text "(SEC)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.06
+			textscale 0.15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "admin_Ban"
+			rect 233 -74 102 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "BAN"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 51
+			textaligny 14.26
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Ban the selected player"
+			noPulseOnFocus
+			action { uiScript AdminBAN }
+			onFocus { setitemcolor admin_Ban forecolor .93 .90 .84 1 ; setitemcolor admin_Ban backcolor .77 .23 .20 .28 ; setitemcolor admin_Ban bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_Ban forecolor .93 .90 .84 1 ; setitemcolor admin_Ban backcolor .77 .23 .20 .28 ; setitemcolor admin_Ban bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_Ban forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Ban backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Ban bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_Ban forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Ban backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Ban bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_reason_lbl"
+			rect -32 -44 80 24
+			layout center middle
+			visible MENU_TRUE
+			text "REASON"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "adminBanMsgEntry"
+			rect 74 -44 124 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_adminbanmsg"
+			maxchars 50
+			maxPaintChars 20
+			onFocus { setitemcolor adminBanMsgEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminBanMsgEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminBanMsgEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminBanMsgEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "admin_Remove"
+			rect 178 -44 68 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "UNBAN"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 34
+			textaligny 14.06
+			textscale 0.15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Remove the selected ban"
+			noPulseOnFocus
+			action { uiScript AdminRemove }
+			onFocus { setitemcolor admin_Remove forecolor .93 .90 .84 1 ; setitemcolor admin_Remove backcolor .77 .23 .20 .28 ; setitemcolor admin_Remove bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_Remove forecolor .93 .90 .84 1 ; setitemcolor admin_Remove backcolor .77 .23 .20 .28 ; setitemcolor admin_Remove bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_Remove forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Remove backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Remove bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_Remove forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Remove backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Remove bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_Kick"
+			rect 251 -44 66 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "KICK"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 33
+			textaligny 14.06
+			textscale 0.15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Kick the selected player"
+			noPulseOnFocus
+			action { uiScript AdminKick }
+			onFocus { setitemcolor admin_Kick forecolor .93 .90 .84 1 ; setitemcolor admin_Kick backcolor .77 .23 .20 .28 ; setitemcolor admin_Kick bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_Kick forecolor .93 .90 .84 1 ; setitemcolor admin_Kick backcolor .77 .23 .20 .28 ; setitemcolor admin_Kick bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_Kick forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Kick backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Kick bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_Kick forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Kick backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Kick bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_maps_hdr"
+			rect 78 -18 300 12
+			layout center middle
+			visible MENU_TRUE
+			text "MAPS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "admin_mapname_lbl"
+			rect -30 6 84 24
+			layout center middle
+			visible MENU_TRUE
+			text "MAP NAME"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "adminMapEntry"
+			rect 148 6 272 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_adminmap"
+			maxchars 15
+			onFocus { setitemcolor adminMapEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminMapEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminMapEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminMapEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "admin_mapindex_lbl"
+			rect -30 36 84 24
+			layout center middle
+			visible MENU_TRUE
+			text "GAME INDEX"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "adminGameIndexEntry"
+			rect 44 36 64 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_admingameindex"
+			maxchars 3
+			onFocus { setitemcolor adminGameIndexEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminGameIndexEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminGameIndexEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminGameIndexEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "gameindexmapname"
+			rect 183 36 202 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			ownerdraw UI_GAMEINDEX_MAPNAME
+			tooltip "Click to cycle the game index for this map"
+			noPulseOnFocus
+			action { play "ui/sound/menu4.wav" ; uiScript changeGameIndex }
+			onFocus { setitemcolor gameindexmapname forecolor .93 .90 .84 1 ; setitemcolor gameindexmapname backcolor .77 .23 .20 .28 ; setitemcolor gameindexmapname bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor gameindexmapname forecolor .93 .90 .84 1 ; setitemcolor gameindexmapname backcolor .77 .23 .20 .28 ; setitemcolor gameindexmapname bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor gameindexmapname forecolor 0.93 0.9 0.84 1 ; setitemcolor gameindexmapname backcolor 0.055 0.07 0.09 0.85 ; setitemcolor gameindexmapname bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor gameindexmapname forecolor 0.93 0.9 0.84 1 ; setitemcolor gameindexmapname backcolor 0.055 0.07 0.09 0.85 ; setitemcolor gameindexmapname bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_timelimit_lbl"
+			rect -30 66 84 24
+			layout center middle
+			visible MENU_TRUE
+			text "TIME LIMIT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.06
+			textscale 0.15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "adminTimelimitEntry"
+			rect 44 66 56 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.67
+			textscale 0.18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_admintimelimit"
+			maxchars 5
+			onFocus { setitemcolor adminTimelimitEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminTimelimitEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminTimelimitEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminTimelimitEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "admin_TimelimitSet"
+			rect 105 66 54 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SET"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 27
+			textaligny 14.26
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Change timelimit"
+			noPulseOnFocus
+			action { uiScript AdminSetTimelimit }
+			onFocus { setitemcolor admin_TimelimitSet forecolor .93 .90 .84 1 ; setitemcolor admin_TimelimitSet backcolor .77 .23 .20 .28 ; setitemcolor admin_TimelimitSet bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_TimelimitSet forecolor .93 .90 .84 1 ; setitemcolor admin_TimelimitSet backcolor .77 .23 .20 .28 ; setitemcolor admin_TimelimitSet bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_TimelimitSet forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_TimelimitSet backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_TimelimitSet bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_TimelimitSet forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_TimelimitSet backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_TimelimitSet bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "vote_ceasefireOn"
+			rect 172 66 68 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CEASE ON"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 34
+			textaligny 14.06
+			textscale 0.15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Turn Ceasefire on"
+			noPulseOnFocus
+			action { uiScript AdminCeaseFire On }
+			onFocus { setitemcolor vote_ceasefireOn forecolor .93 .90 .84 1 ; setitemcolor vote_ceasefireOn backcolor .77 .23 .20 .28 ; setitemcolor vote_ceasefireOn bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_ceasefireOn forecolor .93 .90 .84 1 ; setitemcolor vote_ceasefireOn backcolor .77 .23 .20 .28 ; setitemcolor vote_ceasefireOn bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_ceasefireOn forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_ceasefireOn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_ceasefireOn bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_ceasefireOn forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_ceasefireOn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_ceasefireOn bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "vote_ceasefireOff"
+			rect 248 66 72 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CEASE OFF"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 36
+			textaligny 14.06
+			textscale 0.15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Turn Ceasefire off"
+			noPulseOnFocus
+			action { uiScript AdminCeaseFire Off }
+			onFocus { setitemcolor vote_ceasefireOff forecolor .93 .90 .84 1 ; setitemcolor vote_ceasefireOff backcolor .77 .23 .20 .28 ; setitemcolor vote_ceasefireOff bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_ceasefireOff forecolor .93 .90 .84 1 ; setitemcolor vote_ceasefireOff backcolor .77 .23 .20 .28 ; setitemcolor vote_ceasefireOff bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_ceasefireOff forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_ceasefireOff backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_ceasefireOff bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_ceasefireOff forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_ceasefireOff backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_ceasefireOff bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_RunMap"
+			rect 15 96 174 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CHANGE MAP"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 87
+			textaligny 14.26
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Change to this map"
+			noPulseOnFocus
+			action { uiScript AdminMapChange }
+			onFocus { setitemcolor admin_RunMap forecolor .93 .90 .84 1 ; setitemcolor admin_RunMap backcolor .77 .23 .20 .28 ; setitemcolor admin_RunMap bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_RunMap forecolor .93 .90 .84 1 ; setitemcolor admin_RunMap backcolor .77 .23 .20 .28 ; setitemcolor admin_RunMap bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_RunMap forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_RunMap backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_RunMap bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_RunMap forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_RunMap backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_RunMap bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_MapVote"
+			rect 198 96 172 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "MAP VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 86
+			textaligny 14.26
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "End this game immediately and start a map vote"
+			noPulseOnFocus
+			action { uiScript AdminMapVote }
+			onFocus { setitemcolor admin_MapVote forecolor .93 .90 .84 1 ; setitemcolor admin_MapVote backcolor .77 .23 .20 .28 ; setitemcolor admin_MapVote bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_MapVote forecolor .93 .90 .84 1 ; setitemcolor admin_MapVote backcolor .77 .23 .20 .28 ; setitemcolor admin_MapVote bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_MapVote forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_MapVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_MapVote bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_MapVote forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_MapVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_MapVote bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_rcon_hdr"
+			rect 78 120 300 12
+			layout center middle
+			visible MENU_TRUE
+			text "REMOTE CONSOLE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "admin_rcon_lbl"
+			rect -51 144 42 24
+			layout center middle
+			visible MENU_TRUE
+			text "RCON"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.26
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "rconEntry"
+			rect 22 144 96 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_rconpassword"
+			maxchars 15
+			onFocus { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor rconEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor rconEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "admin_rcon_led"
+			rect 82 144 16 16
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LED
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			decoration
+			cvar "hud_rcon_auth"
+		}
+		itemDef {
+			name "admin_admin_lbl"
+			rect 123 144 50 24
+			layout center middle
+			visible MENU_TRUE
+			text "ADMIN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.26
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "adminEntry"
+			rect 200 144 96 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_adminpassword"
+			maxchars 15
+			onFocus { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "admin_admin_led"
+			rect 260 144 16 16
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LED
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			decoration
+			cvar "hud_admin_auth"
+		}
+		itemDef {
+			name "admin_cmd_lbl"
+			rect -33 172 78 24
+			layout center middle
+			visible MENU_TRUE
+			text "COMMAND"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 15.26
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+		}
+		itemDef {
+			name "rconCommandEntry"
+			rect 148 172 272 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14.47
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			cvar "hud_rconcommand"
+			maxchars 50
+			maxPaintChars 18
+			onFocus { setitemcolor rconCommandEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor rconCommandEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor rconCommandEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor rconCommandEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "admin_Auth"
+			rect 15 200 174 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SEND PASSWORDS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 87
+			textaligny 14.06
+			textscale 0.15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Send these passwords to the server"
+			noPulseOnFocus
+			action { uiScript AuthorizeClient }
+			onFocus { setitemcolor admin_Auth forecolor .93 .90 .84 1 ; setitemcolor admin_Auth backcolor .77 .23 .20 .28 ; setitemcolor admin_Auth bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_Auth forecolor .93 .90 .84 1 ; setitemcolor admin_Auth backcolor .77 .23 .20 .28 ; setitemcolor admin_Auth bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_Auth forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Auth backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Auth bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_Auth forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_Auth backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_Auth bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "admin_RconExec"
+			rect 198 200 172 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "EXECUTE COMMAND"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 86
+			textaligny 14.06
+			textscale 0.15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Execute this rcon command"
+			noPulseOnFocus
+			action { uiScript ExecRconCommand ; clearCvar hud_rconcommand ; uiScript buildPlayerList }
+			onFocus { setitemcolor admin_RconExec forecolor .93 .90 .84 1 ; setitemcolor admin_RconExec backcolor .77 .23 .20 .28 ; setitemcolor admin_RconExec bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_RconExec forecolor .93 .90 .84 1 ; setitemcolor admin_RconExec backcolor .77 .23 .20 .28 ; setitemcolor admin_RconExec bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_RconExec forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_RconExec backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_RconExec bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_RconExec forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_RconExec backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_RconExec bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+	}
+
+	// ----------------------------------------------------------------
+	// IN-GAME SERVER INFO (Admin -> Info)
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_serverinfo"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { conditionalScript isconnected 2 ( "uiScript ServerStatus" ) ( "uiScript InGameServerStatus" ) }
+		onEsc { close menu_serverinfo }
+		onClose { setmenufocus ingame }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("SERVER INFO")
+		IG_MODAL_CLOSE(serverinfoBack, close menu_serverinfo, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "serverinfo_back"
+			rect 0 38 568 332
+			layout center middle
+			visible MENU_TRUE
+			backcolor .025 .033 .044 .55
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .45
+			decoration
+		}
+		itemDef {
+			name "serverinfo"
+			rect 0 38 556 320
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			style WINDOW_STYLE_FILLED
+			elementwidth 120
+			elementheight 16
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_SERVERSTATUS
+			notselectable
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -4.12
+			textscale .19
+			forecolor .82 .86 .90 1
+			backcolor .025 .033 .044 .35
+			outlinecolor .77 .23 .20 .26
+			columns 4 4 110 22
+					122 64 10
+					190 64 10
+					258 268 48
+		}
+	}
+
+}

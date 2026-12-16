@@ -1,3 +1,5 @@
+#include "ui/fui/etf_shared.h"
+
 // Shared ETF shell macros: flat retro/minimal layout with anchored elements.
 // Palette:
 //   background  .043 .055 .071

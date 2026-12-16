@@ -11,21 +11,15 @@
 
 	// menus
 	loadMenu { "ui/fui/newfindgame.menu" }			// server browser
-	loadMenu { "ui/fui/newserverinfo.menu" }		// server info
 	loadMenu { "ui/fui/connect.menu" }			// connecting to server, starting up
 	loadMenu { "ui/fui/newcreategame.menu" }		// creating a new game
 	loadMenu { "ui/fui/newfindplayer.menu" }		// find a friend
-	loadMenu { "ui/fui/newoptions.menu" }			// game options
- 	loadMenu { "ui/fui/viewoptions.menu" }			// view options
-        loadMenu { "ui/fui/newselecthud.menu" }
 	loadMenu { "ui/fui/resetdefaults.menu" }
-	loadMenu { "ui/fui/newcontrols.menu" }
 //	loadMenu { "ui/fui/loadconfig.menu" }
 //	loadMenu { "ui/fui/classconfig.menu" }
 //	loadMenu { "ui/fui/classconfig_select.menu" }
 //	loadMenu { "ui/fui/classconfig_discards.menu" }
 //	loadMenu { "ui/fui/classconfig_load.menu" }
-	loadMenu { "ui/fui/newsystem.menu" }
 	loadMenu { "ui/fui/favourites.menu" }
 	loadMenu { "ui/fui/newmovies.menu" }
 	loadMenu { "ui/fui/newdemos.menu" }

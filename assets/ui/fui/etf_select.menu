@@ -1,0 +1,2179 @@
+#include "ui/menudef.h"
+#include "ui/fui/etf_ingame.h"
+
+{
+	// ----------------------------------------------------------------
+	// TEAM SELECTION
+	// ----------------------------------------------------------------
+	menuDef {
+		name "tab_chooseteam"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus team_auto }
+		onClose { setmenufocus ingame }
+		onESC { close tab_chooseteam }
+		onKey 65 { uiscript ExecText "team auto"; close tab_chooseteam ; close ingame }
+		onKey 97 { uiscript ExecText "team auto"; close tab_chooseteam ; close ingame }
+		onKey 49 { uiscript ExecText "team red"; close tab_chooseteam ; close ingame }
+		onKey 50 { uiscript ExecText "team blue"; close tab_chooseteam ; close ingame }
+		onKey 51 { uiscript ExecText "team yellow"; close tab_chooseteam ; close ingame }
+		onKey 52 { uiscript ExecText "team green"; close tab_chooseteam ; close ingame }
+		onKey 53 { uiscript ExecText "team auto"; close tab_chooseteam ; close ingame }
+		onKey 54 { uiscript ExecText "startspectate" ; close tab_chooseteam ; close ingame }
+		onKey 102 { uiscript ExecText "startspectate" ; close tab_chooseteam ; close ingame }
+		onKey 70 { uiscript ExecText "startspectate" ; close tab_chooseteam ; close ingame }
+
+		itemDef {
+			name "team_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.02 0.025 0.035 0.32
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "team_panel"
+			rect 0 0 552 304
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.043 0.055 0.071 0.95
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.3 0.36 0.55
+			decoration
+		}
+		itemDef {
+			name "team_title"
+			rect -60 -124 400 20
+			layout center middle
+			visible MENU_TRUE
+			text "SELECT A TEAM"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16
+			textscale .34
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+		}
+		itemDef {
+			name "team_close"
+			rect 236 -126 52 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLOSE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 26
+			textaligny 12.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.8 0.84 0.88 1
+			backcolor 0.085 0.105 0.13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			tooltip "Close team selection"
+			noPulseOnFocus
+			action { close tab_chooseteam ; setmenufocus ingame }
+			onFocus { setitemcolor team_close forecolor .93 .90 .84 1 ; setitemcolor team_close backcolor .77 .23 .20 .28 ; setitemcolor team_close bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor team_close forecolor .93 .90 .84 1 ; setitemcolor team_close backcolor .77 .23 .20 .28 ; setitemcolor team_close bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor team_close forecolor .80 .84 .88 1 ; setitemcolor team_close backcolor .085 .105 .13 1 ; setitemcolor team_close bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor team_close forecolor .80 .84 .88 1 ; setitemcolor team_close backcolor .085 .105 .13 1 ; setitemcolor team_close bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "team_hdr_left"
+			rect -133 -93 254 14
+			layout center middle
+			visible MENU_TRUE
+			text "JOIN A TEAM"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "team_hdr_right"
+			rect 133 -93 254 14
+			layout center middle
+			visible MENU_TRUE
+			text "SPECTATE (1ST OR 3RD PERSON)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "team_hint"
+			rect 0 126 500 12
+			layout center middle
+			visible MENU_TRUE
+			text "A  AUTO JOIN      1-4  SELECT TEAM      F  SPECTATE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 250
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.38 0.43 0.49 1
+			decoration
+		}
+		itemDef {
+			name "team_auto"
+			rect -133 -70 254 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "A. AUTO JOIN"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 127
+			textaligny 18
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Automatically join a team"
+			noPulseOnFocus
+			action { uiScript ExecText "team auto" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_auto forecolor .93 .90 .84 1 ; setitemcolor team_auto backcolor .77 .23 .20 .28 ; setitemcolor team_auto bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor team_auto forecolor .93 .90 .84 1 ; setitemcolor team_auto backcolor .77 .23 .20 .28 ; setitemcolor team_auto bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor team_auto forecolor .82 .86 .90 1 ; setitemcolor team_auto backcolor .055 .070 .090 .85 ; setitemcolor team_auto bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_auto forecolor .82 .86 .90 1 ; setitemcolor team_auto backcolor .055 .070 .090 .85 ; setitemcolor team_auto bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_free"
+			rect 133 -70 254 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "F. FREEFLIGHT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 127
+			textaligny 18
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Spectate whilst moving around freely"
+			noPulseOnFocus
+			action { uiScript ExecText "startspectate" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_free forecolor .93 .90 .84 1 ; setitemcolor team_free backcolor .77 .23 .20 .28 ; setitemcolor team_free bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor team_free forecolor .93 .90 .84 1 ; setitemcolor team_free backcolor .77 .23 .20 .28 ; setitemcolor team_free bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor team_free forecolor .82 .86 .90 1 ; setitemcolor team_free backcolor .055 .070 .090 .85 ; setitemcolor team_free bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_free forecolor .82 .86 .90 1 ; setitemcolor team_free backcolor .055 .070 .090 .85 ; setitemcolor team_free bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_bg_1"
+			group team_row_1
+			rect -133 -36 254 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_label_1"
+			group team_row_1
+			rect -133 -36 254 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 9
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 1
+			ownerdraw HUD_TEAM_CHOOSE_TEXT
+		}
+		itemDef {
+			name "team_count_1"
+			group team_row_1
+			rect -33 -36 54 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 20
+			textaligny 9
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 1
+			ownerdraw CG_RED_TEAMCOUNT
+		}
+		itemDef {
+			name "team_join_1"
+			rect -133 -36 254 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Join the red team"
+			noPulseOnFocus
+			action { uiScript ExecText "team red" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_row_1 forecolor .93 .90 .84 1 ; setitemcolor team_row_1 backcolor .77 .23 .20 .30 ; setitemcolor team_row_1 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_row_1 forecolor .93 .90 .84 1 ; setitemcolor team_row_1 backcolor .77 .23 .20 .30 ; setitemcolor team_row_1 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_row_1 forecolor .82 .86 .90 1 ; setitemcolor team_row_1 backcolor .055 .070 .090 .85 ; setitemcolor team_row_1 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_row_1 forecolor .82 .86 .90 1 ; setitemcolor team_row_1 backcolor .055 .070 .090 .85 ; setitemcolor team_row_1 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_follow_bg_1"
+			group team_follow_1
+			rect 68 -36 124 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_follow_txt_1"
+			group team_follow_1
+			rect 68 -36 124 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 31
+			textaligny 9
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 1
+			ownerdraw HUD_FOLLOW_TEXT
+		}
+		itemDef {
+			name "team_follow_btn_1"
+			rect 68 -36 124 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Spectate the red team from a players point of view"
+			noPulseOnFocus
+			action { uiScript ExecText "follow red" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_follow_1 forecolor .93 .90 .84 1 ; setitemcolor team_follow_1 backcolor .77 .23 .20 .30 ; setitemcolor team_follow_1 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_follow_1 forecolor .93 .90 .84 1 ; setitemcolor team_follow_1 backcolor .77 .23 .20 .30 ; setitemcolor team_follow_1 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_follow_1 forecolor .82 .86 .90 1 ; setitemcolor team_follow_1 backcolor .055 .070 .090 .85 ; setitemcolor team_follow_1 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_follow_1 forecolor .82 .86 .90 1 ; setitemcolor team_follow_1 backcolor .055 .070 .090 .85 ; setitemcolor team_follow_1 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_chase_bg_1"
+			group team_chase_1
+			rect 198 -36 124 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_chase_txt_1"
+			group team_chase_1
+			rect 198 -36 124 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 31
+			textaligny 9
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 1
+			ownerdraw HUD_CHASE_TEXT
+		}
+		itemDef {
+			name "team_chase_btn_1"
+			rect 198 -36 124 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Spectate the red team from an external view"
+			noPulseOnFocus
+			action { uiScript ExecText "chase red" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_chase_1 forecolor .93 .90 .84 1 ; setitemcolor team_chase_1 backcolor .77 .23 .20 .30 ; setitemcolor team_chase_1 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_chase_1 forecolor .93 .90 .84 1 ; setitemcolor team_chase_1 backcolor .77 .23 .20 .30 ; setitemcolor team_chase_1 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_chase_1 forecolor .82 .86 .90 1 ; setitemcolor team_chase_1 backcolor .055 .070 .090 .85 ; setitemcolor team_chase_1 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_chase_1 forecolor .82 .86 .90 1 ; setitemcolor team_chase_1 backcolor .055 .070 .090 .85 ; setitemcolor team_chase_1 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_bg_2"
+			group team_row_2
+			rect -133 -2 254 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_label_2"
+			group team_row_2
+			rect -133 -2 254 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 9
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 2
+			ownerdraw HUD_TEAM_CHOOSE_TEXT
+		}
+		itemDef {
+			name "team_count_2"
+			group team_row_2
+			rect -33 -2 54 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 20
+			textaligny 9
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 2
+			ownerdraw CG_BLUE_TEAMCOUNT
+		}
+		itemDef {
+			name "team_join_2"
+			rect -133 -2 254 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Join the blue team"
+			noPulseOnFocus
+			action { uiScript ExecText "team blue" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_row_2 forecolor .93 .90 .84 1 ; setitemcolor team_row_2 backcolor .77 .23 .20 .30 ; setitemcolor team_row_2 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_row_2 forecolor .93 .90 .84 1 ; setitemcolor team_row_2 backcolor .77 .23 .20 .30 ; setitemcolor team_row_2 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_row_2 forecolor .82 .86 .90 1 ; setitemcolor team_row_2 backcolor .055 .070 .090 .85 ; setitemcolor team_row_2 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_row_2 forecolor .82 .86 .90 1 ; setitemcolor team_row_2 backcolor .055 .070 .090 .85 ; setitemcolor team_row_2 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_follow_bg_2"
+			group team_follow_2
+			rect 68 -2 124 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_follow_txt_2"
+			group team_follow_2
+			rect 68 -2 124 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 31
+			textaligny 9
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 2
+			ownerdraw HUD_FOLLOW_TEXT
+		}
+		itemDef {
+			name "team_follow_btn_2"
+			rect 68 -2 124 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Spectate the blue team from a players point of view"
+			noPulseOnFocus
+			action { uiScript ExecText "follow blue" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_follow_2 forecolor .93 .90 .84 1 ; setitemcolor team_follow_2 backcolor .77 .23 .20 .30 ; setitemcolor team_follow_2 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_follow_2 forecolor .93 .90 .84 1 ; setitemcolor team_follow_2 backcolor .77 .23 .20 .30 ; setitemcolor team_follow_2 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_follow_2 forecolor .82 .86 .90 1 ; setitemcolor team_follow_2 backcolor .055 .070 .090 .85 ; setitemcolor team_follow_2 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_follow_2 forecolor .82 .86 .90 1 ; setitemcolor team_follow_2 backcolor .055 .070 .090 .85 ; setitemcolor team_follow_2 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_chase_bg_2"
+			group team_chase_2
+			rect 198 -2 124 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_chase_txt_2"
+			group team_chase_2
+			rect 198 -2 124 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 31
+			textaligny 9
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 2
+			ownerdraw HUD_CHASE_TEXT
+		}
+		itemDef {
+			name "team_chase_btn_2"
+			rect 198 -2 124 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Spectate the blue team from an external view"
+			noPulseOnFocus
+			action { uiScript ExecText "chase blue" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_chase_2 forecolor .93 .90 .84 1 ; setitemcolor team_chase_2 backcolor .77 .23 .20 .30 ; setitemcolor team_chase_2 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_chase_2 forecolor .93 .90 .84 1 ; setitemcolor team_chase_2 backcolor .77 .23 .20 .30 ; setitemcolor team_chase_2 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_chase_2 forecolor .82 .86 .90 1 ; setitemcolor team_chase_2 backcolor .055 .070 .090 .85 ; setitemcolor team_chase_2 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_chase_2 forecolor .82 .86 .90 1 ; setitemcolor team_chase_2 backcolor .055 .070 .090 .85 ; setitemcolor team_chase_2 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_bg_3"
+			group team_row_3
+			rect -133 32 254 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_label_3"
+			group team_row_3
+			rect -133 32 254 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 9
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 3
+			ownerdraw HUD_TEAM_CHOOSE_TEXT
+		}
+		itemDef {
+			name "team_count_3"
+			group team_row_3
+			rect -33 32 54 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 20
+			textaligny 9
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 3
+			ownerdraw CG_YELLOW_TEAMCOUNT
+		}
+		itemDef {
+			name "team_join_3"
+			rect -133 32 254 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Join the yellow team"
+			noPulseOnFocus
+			action { uiScript ExecText "team yellow" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_row_3 forecolor .93 .90 .84 1 ; setitemcolor team_row_3 backcolor .77 .23 .20 .30 ; setitemcolor team_row_3 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_row_3 forecolor .93 .90 .84 1 ; setitemcolor team_row_3 backcolor .77 .23 .20 .30 ; setitemcolor team_row_3 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_row_3 forecolor .82 .86 .90 1 ; setitemcolor team_row_3 backcolor .055 .070 .090 .85 ; setitemcolor team_row_3 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_row_3 forecolor .82 .86 .90 1 ; setitemcolor team_row_3 backcolor .055 .070 .090 .85 ; setitemcolor team_row_3 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_follow_bg_3"
+			group team_follow_3
+			rect 68 32 124 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_follow_txt_3"
+			group team_follow_3
+			rect 68 32 124 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 31
+			textaligny 9
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 3
+			ownerdraw HUD_FOLLOW_TEXT
+		}
+		itemDef {
+			name "team_follow_btn_3"
+			rect 68 32 124 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Spectate the yellow team from a players point of view"
+			noPulseOnFocus
+			action { uiScript ExecText "follow yellow" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_follow_3 forecolor .93 .90 .84 1 ; setitemcolor team_follow_3 backcolor .77 .23 .20 .30 ; setitemcolor team_follow_3 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_follow_3 forecolor .93 .90 .84 1 ; setitemcolor team_follow_3 backcolor .77 .23 .20 .30 ; setitemcolor team_follow_3 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_follow_3 forecolor .82 .86 .90 1 ; setitemcolor team_follow_3 backcolor .055 .070 .090 .85 ; setitemcolor team_follow_3 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_follow_3 forecolor .82 .86 .90 1 ; setitemcolor team_follow_3 backcolor .055 .070 .090 .85 ; setitemcolor team_follow_3 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_chase_bg_3"
+			group team_chase_3
+			rect 198 32 124 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_chase_txt_3"
+			group team_chase_3
+			rect 198 32 124 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 31
+			textaligny 9
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 3
+			ownerdraw HUD_CHASE_TEXT
+		}
+		itemDef {
+			name "team_chase_btn_3"
+			rect 198 32 124 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Spectate the yellow team from an external view"
+			noPulseOnFocus
+			action { uiScript ExecText "chase yellow" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_chase_3 forecolor .93 .90 .84 1 ; setitemcolor team_chase_3 backcolor .77 .23 .20 .30 ; setitemcolor team_chase_3 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_chase_3 forecolor .93 .90 .84 1 ; setitemcolor team_chase_3 backcolor .77 .23 .20 .30 ; setitemcolor team_chase_3 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_chase_3 forecolor .82 .86 .90 1 ; setitemcolor team_chase_3 backcolor .055 .070 .090 .85 ; setitemcolor team_chase_3 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_chase_3 forecolor .82 .86 .90 1 ; setitemcolor team_chase_3 backcolor .055 .070 .090 .85 ; setitemcolor team_chase_3 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_bg_4"
+			group team_row_4
+			rect -133 66 254 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_label_4"
+			group team_row_4
+			rect -133 66 254 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 9
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 4
+			ownerdraw HUD_TEAM_CHOOSE_TEXT
+		}
+		itemDef {
+			name "team_count_4"
+			group team_row_4
+			rect -33 66 54 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 20
+			textaligny 9
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 4
+			ownerdraw CG_GREEN_TEAMCOUNT
+		}
+		itemDef {
+			name "team_join_4"
+			rect -133 66 254 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Join the green team"
+			noPulseOnFocus
+			action { uiScript ExecText "team green" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_row_4 forecolor .93 .90 .84 1 ; setitemcolor team_row_4 backcolor .77 .23 .20 .30 ; setitemcolor team_row_4 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_row_4 forecolor .93 .90 .84 1 ; setitemcolor team_row_4 backcolor .77 .23 .20 .30 ; setitemcolor team_row_4 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_row_4 forecolor .82 .86 .90 1 ; setitemcolor team_row_4 backcolor .055 .070 .090 .85 ; setitemcolor team_row_4 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_row_4 forecolor .82 .86 .90 1 ; setitemcolor team_row_4 backcolor .055 .070 .090 .85 ; setitemcolor team_row_4 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_follow_bg_4"
+			group team_follow_4
+			rect 68 66 124 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_follow_txt_4"
+			group team_follow_4
+			rect 68 66 124 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 31
+			textaligny 9
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 4
+			ownerdraw HUD_FOLLOW_TEXT
+		}
+		itemDef {
+			name "team_follow_btn_4"
+			rect 68 66 124 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Spectate the green team from a players point of view"
+			noPulseOnFocus
+			action { uiScript ExecText "follow green" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_follow_4 forecolor .93 .90 .84 1 ; setitemcolor team_follow_4 backcolor .77 .23 .20 .30 ; setitemcolor team_follow_4 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_follow_4 forecolor .93 .90 .84 1 ; setitemcolor team_follow_4 backcolor .77 .23 .20 .30 ; setitemcolor team_follow_4 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_follow_4 forecolor .82 .86 .90 1 ; setitemcolor team_follow_4 backcolor .055 .070 .090 .85 ; setitemcolor team_follow_4 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_follow_4 forecolor .82 .86 .90 1 ; setitemcolor team_follow_4 backcolor .055 .070 .090 .85 ; setitemcolor team_follow_4 bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "team_chase_bg_4"
+			group team_chase_4
+			rect 198 66 124 28
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "team_chase_txt_4"
+			group team_chase_4
+			rect 198 66 124 28
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 31
+			textaligny 9
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			special 4
+			ownerdraw HUD_CHASE_TEXT
+		}
+		itemDef {
+			name "team_chase_btn_4"
+			rect 198 66 124 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Spectate the green team from an external view"
+			noPulseOnFocus
+			action { uiScript ExecText "chase green" ; close tab_chooseteam ; close ingame }
+			onFocus { setitemcolor team_chase_4 forecolor .93 .90 .84 1 ; setitemcolor team_chase_4 backcolor .77 .23 .20 .30 ; setitemcolor team_chase_4 bordercolor .77 .23 .20 .70 ; }
+			mouseEnter { setitemcolor team_chase_4 forecolor .93 .90 .84 1 ; setitemcolor team_chase_4 backcolor .77 .23 .20 .30 ; setitemcolor team_chase_4 bordercolor .77 .23 .20 .70 ; }
+			mouseExit { setitemcolor team_chase_4 forecolor .82 .86 .90 1 ; setitemcolor team_chase_4 backcolor .055 .070 .090 .85 ; setitemcolor team_chase_4 bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor team_chase_4 forecolor .82 .86 .90 1 ; setitemcolor team_chase_4 backcolor .055 .070 .090 .85 ; setitemcolor team_chase_4 bordercolor .20 .26 .32 .55 ; }
+		}
+	}
+
+	// ----------------------------------------------------------------
+	// CLASS SELECTION
+	// ----------------------------------------------------------------
+	menuDef {
+		name "tab_chooseclass"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus cs_accept }
+		onClose { setmenufocus ingame }
+		onESC { close tab_chooseclass }
+		onKey 49 { setCvar hud_chosenClass "0"; }
+		onKey 50 { setCvar hud_chosenClass "1"; }
+		onKey 51 { setCvar hud_chosenClass "2"; }
+		onKey 52 { setCvar hud_chosenClass "3"; }
+		onKey 53 { setCvar hud_chosenClass "4"; }
+		onKey 54 { setCvar hud_chosenClass "5"; }
+		onKey 55 { setCvar hud_chosenClass "6"; }
+		onKey 56 { setCvar hud_chosenClass "7"; }
+		onKey 57 { setCvar hud_chosenClass "8"; }
+		onKey 48 { setCvar hud_chosenClass "9"; }
+		onKey 32 { uiScript acceptClass; }
+
+		itemDef {
+			name "class_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.02 0.025 0.035 0.32
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "class_panel"
+			rect 0 0 580 342
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.043 0.055 0.071 0.95
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.3 0.36 0.55
+			decoration
+		}
+		itemDef {
+			name "class_title"
+			rect -64 -144 420 20
+			layout center middle
+			visible MENU_TRUE
+			text "CHOOSE A CLASS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16
+			textscale .34
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+		}
+		itemDef {
+			name "class_close"
+			rect 250 -146 52 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLOSE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 26
+			textaligny 12.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.8 0.84 0.88 1
+			backcolor 0.085 0.105 0.13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			tooltip "Close class selection"
+			noPulseOnFocus
+			action { close tab_chooseclass ; setmenufocus ingame }
+			onFocus { setitemcolor class_close forecolor .93 .90 .84 1 ; setitemcolor class_close backcolor .77 .23 .20 .28 ; setitemcolor class_close bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_close forecolor .93 .90 .84 1 ; setitemcolor class_close backcolor .77 .23 .20 .28 ; setitemcolor class_close bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_close forecolor .80 .84 .88 1 ; setitemcolor class_close backcolor .085 .105 .13 1 ; setitemcolor class_close bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor class_close forecolor .80 .84 .88 1 ; setitemcolor class_close backcolor .085 .105 .13 1 ; setitemcolor class_close bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "class_preview_frame"
+			rect 149 -28 250 188
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			decoration
+		}
+		itemDef {
+			name "class_preview"
+			rect 149 -28 242 180
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			decoration
+			ownerdraw UI_CLASS_MODEL
+		}
+		itemDef {
+			name "cs_accept"
+			rect 149 96 250 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "ACCEPT CLASS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 125
+			textaligny 18
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Play with this class"
+			noPulseOnFocus
+			action { uiScript acceptClass }
+			onFocus { setitemcolor cs_accept forecolor .93 .90 .84 1 ; setitemcolor cs_accept backcolor .77 .23 .20 .28 ; setitemcolor cs_accept bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor cs_accept forecolor .93 .90 .84 1 ; setitemcolor cs_accept backcolor .77 .23 .20 .28 ; setitemcolor cs_accept bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor cs_accept forecolor .82 .86 .90 1 ; setitemcolor cs_accept backcolor .055 .070 .090 .85 ; setitemcolor cs_accept bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor cs_accept forecolor .82 .86 .90 1 ; setitemcolor cs_accept backcolor .055 .070 .090 .85 ; setitemcolor cs_accept bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			name "class_hint"
+			rect 0 150 540 12
+			layout center middle
+			visible MENU_TRUE
+			text "1-9 / 0  SELECT CLASS      SPACE  ACCEPT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 270
+			textaligny 10
+			textscale .16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.38 0.43 0.49 1
+			decoration
+		}
+		itemDef {
+			name "class_bg_0"
+			group class_row_0
+			rect -134 -110 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.78
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "class_active_bg_0"
+			rect -134 -110 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.77 0.23 0.2 0.16
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.77 0.23 0.2 0.55
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "0" }
+		}
+		itemDef {
+			name "class_sel_0"
+			rect -271 -110 4 22
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.93 0.9 0.84 1
+			style WINDOW_STYLE_FILLED
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "0" }
+		}
+		itemDef {
+			name "class_label_0"
+			group class_row_0
+			rect -134 -110 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			special 0
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+		}
+		itemDef {
+			name "class_count_0"
+			group class_row_0
+			rect -21 -110 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.62 0.66 0.72 1
+			decoration
+			special 0
+			ownerdraw HUD_CLASS_INFO
+		}
+		itemDef {
+			name "class_active_label_0"
+			rect -134 -110 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 0
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+			cvarTest "hud_chosenClass"
+			showCvar { "0" }
+		}
+		itemDef {
+			name "class_active_count_0"
+			rect -21 -110 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 0
+			ownerdraw HUD_CLASS_INFO
+			cvarTest "hud_chosenClass"
+			showCvar { "0" }
+		}
+		itemDef {
+			name "class_btn_0"
+			rect -134 -110 280 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Play as Recon"
+			noPulseOnFocus
+			action { setCvar hud_chosenClass 0 }
+			onFocus { setitemcolor class_row_0 forecolor .93 .90 .84 1 ; setitemcolor class_row_0 backcolor .77 .23 .20 .28 ; setitemcolor class_row_0 bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_row_0 forecolor .93 .90 .84 1 ; setitemcolor class_row_0 backcolor .77 .23 .20 .28 ; setitemcolor class_row_0 bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_row_0 forecolor .72 .76 .80 1 ; setitemcolor class_row_0 backcolor .055 .070 .090 .78 ; setitemcolor class_row_0 bordercolor .20 .26 .32 .45 ; }
+			leaveFocus { setitemcolor class_row_0 forecolor .72 .76 .80 1 ; setitemcolor class_row_0 backcolor .055 .070 .090 .78 ; setitemcolor class_row_0 bordercolor .20 .26 .32 .45 ; }
+		}
+		itemDef {
+			name "class_bg_1"
+			group class_row_1
+			rect -134 -84 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.78
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "class_active_bg_1"
+			rect -134 -84 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.77 0.23 0.2 0.16
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.77 0.23 0.2 0.55
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "class_sel_1"
+			rect -271 -84 4 22
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.93 0.9 0.84 1
+			style WINDOW_STYLE_FILLED
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "class_label_1"
+			group class_row_1
+			rect -134 -84 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			special 1
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+		}
+		itemDef {
+			name "class_count_1"
+			group class_row_1
+			rect -21 -84 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.62 0.66 0.72 1
+			decoration
+			special 1
+			ownerdraw HUD_CLASS_INFO
+		}
+		itemDef {
+			name "class_active_label_1"
+			rect -134 -84 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 1
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+			cvarTest "hud_chosenClass"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "class_active_count_1"
+			rect -21 -84 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 1
+			ownerdraw HUD_CLASS_INFO
+			cvarTest "hud_chosenClass"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "class_btn_1"
+			rect -134 -84 280 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Play as Sniper"
+			noPulseOnFocus
+			action { setCvar hud_chosenClass 1 }
+			onFocus { setitemcolor class_row_1 forecolor .93 .90 .84 1 ; setitemcolor class_row_1 backcolor .77 .23 .20 .28 ; setitemcolor class_row_1 bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_row_1 forecolor .93 .90 .84 1 ; setitemcolor class_row_1 backcolor .77 .23 .20 .28 ; setitemcolor class_row_1 bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_row_1 forecolor .72 .76 .80 1 ; setitemcolor class_row_1 backcolor .055 .070 .090 .78 ; setitemcolor class_row_1 bordercolor .20 .26 .32 .45 ; }
+			leaveFocus { setitemcolor class_row_1 forecolor .72 .76 .80 1 ; setitemcolor class_row_1 backcolor .055 .070 .090 .78 ; setitemcolor class_row_1 bordercolor .20 .26 .32 .45 ; }
+		}
+		itemDef {
+			name "class_bg_2"
+			group class_row_2
+			rect -134 -58 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.78
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "class_active_bg_2"
+			rect -134 -58 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.77 0.23 0.2 0.16
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.77 0.23 0.2 0.55
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "2" }
+		}
+		itemDef {
+			name "class_sel_2"
+			rect -271 -58 4 22
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.93 0.9 0.84 1
+			style WINDOW_STYLE_FILLED
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "2" }
+		}
+		itemDef {
+			name "class_label_2"
+			group class_row_2
+			rect -134 -58 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			special 2
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+		}
+		itemDef {
+			name "class_count_2"
+			group class_row_2
+			rect -21 -58 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.62 0.66 0.72 1
+			decoration
+			special 2
+			ownerdraw HUD_CLASS_INFO
+		}
+		itemDef {
+			name "class_active_label_2"
+			rect -134 -58 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 2
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+			cvarTest "hud_chosenClass"
+			showCvar { "2" }
+		}
+		itemDef {
+			name "class_active_count_2"
+			rect -21 -58 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 2
+			ownerdraw HUD_CLASS_INFO
+			cvarTest "hud_chosenClass"
+			showCvar { "2" }
+		}
+		itemDef {
+			name "class_btn_2"
+			rect -134 -58 280 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Play as Soldier"
+			noPulseOnFocus
+			action { setCvar hud_chosenClass 2 }
+			onFocus { setitemcolor class_row_2 forecolor .93 .90 .84 1 ; setitemcolor class_row_2 backcolor .77 .23 .20 .28 ; setitemcolor class_row_2 bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_row_2 forecolor .93 .90 .84 1 ; setitemcolor class_row_2 backcolor .77 .23 .20 .28 ; setitemcolor class_row_2 bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_row_2 forecolor .72 .76 .80 1 ; setitemcolor class_row_2 backcolor .055 .070 .090 .78 ; setitemcolor class_row_2 bordercolor .20 .26 .32 .45 ; }
+			leaveFocus { setitemcolor class_row_2 forecolor .72 .76 .80 1 ; setitemcolor class_row_2 backcolor .055 .070 .090 .78 ; setitemcolor class_row_2 bordercolor .20 .26 .32 .45 ; }
+		}
+		itemDef {
+			name "class_bg_3"
+			group class_row_3
+			rect -134 -32 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.78
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "class_active_bg_3"
+			rect -134 -32 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.77 0.23 0.2 0.16
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.77 0.23 0.2 0.55
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "3" }
+		}
+		itemDef {
+			name "class_sel_3"
+			rect -271 -32 4 22
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.93 0.9 0.84 1
+			style WINDOW_STYLE_FILLED
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "3" }
+		}
+		itemDef {
+			name "class_label_3"
+			group class_row_3
+			rect -134 -32 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			special 3
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+		}
+		itemDef {
+			name "class_count_3"
+			group class_row_3
+			rect -21 -32 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.62 0.66 0.72 1
+			decoration
+			special 3
+			ownerdraw HUD_CLASS_INFO
+		}
+		itemDef {
+			name "class_active_label_3"
+			rect -134 -32 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 3
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+			cvarTest "hud_chosenClass"
+			showCvar { "3" }
+		}
+		itemDef {
+			name "class_active_count_3"
+			rect -21 -32 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 3
+			ownerdraw HUD_CLASS_INFO
+			cvarTest "hud_chosenClass"
+			showCvar { "3" }
+		}
+		itemDef {
+			name "class_btn_3"
+			rect -134 -32 280 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Play as Grenadier"
+			noPulseOnFocus
+			action { setCvar hud_chosenClass 3 }
+			onFocus { setitemcolor class_row_3 forecolor .93 .90 .84 1 ; setitemcolor class_row_3 backcolor .77 .23 .20 .28 ; setitemcolor class_row_3 bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_row_3 forecolor .93 .90 .84 1 ; setitemcolor class_row_3 backcolor .77 .23 .20 .28 ; setitemcolor class_row_3 bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_row_3 forecolor .72 .76 .80 1 ; setitemcolor class_row_3 backcolor .055 .070 .090 .78 ; setitemcolor class_row_3 bordercolor .20 .26 .32 .45 ; }
+			leaveFocus { setitemcolor class_row_3 forecolor .72 .76 .80 1 ; setitemcolor class_row_3 backcolor .055 .070 .090 .78 ; setitemcolor class_row_3 bordercolor .20 .26 .32 .45 ; }
+		}
+		itemDef {
+			name "class_bg_4"
+			group class_row_4
+			rect -134 -6 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.78
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "class_active_bg_4"
+			rect -134 -6 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.77 0.23 0.2 0.16
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.77 0.23 0.2 0.55
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "4" }
+		}
+		itemDef {
+			name "class_sel_4"
+			rect -271 -6 4 22
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.93 0.9 0.84 1
+			style WINDOW_STYLE_FILLED
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "4" }
+		}
+		itemDef {
+			name "class_label_4"
+			group class_row_4
+			rect -134 -6 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			special 4
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+		}
+		itemDef {
+			name "class_count_4"
+			group class_row_4
+			rect -21 -6 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.62 0.66 0.72 1
+			decoration
+			special 4
+			ownerdraw HUD_CLASS_INFO
+		}
+		itemDef {
+			name "class_active_label_4"
+			rect -134 -6 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 4
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+			cvarTest "hud_chosenClass"
+			showCvar { "4" }
+		}
+		itemDef {
+			name "class_active_count_4"
+			rect -21 -6 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 4
+			ownerdraw HUD_CLASS_INFO
+			cvarTest "hud_chosenClass"
+			showCvar { "4" }
+		}
+		itemDef {
+			name "class_btn_4"
+			rect -134 -6 280 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Play as Paramedic"
+			noPulseOnFocus
+			action { setCvar hud_chosenClass 4 }
+			onFocus { setitemcolor class_row_4 forecolor .93 .90 .84 1 ; setitemcolor class_row_4 backcolor .77 .23 .20 .28 ; setitemcolor class_row_4 bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_row_4 forecolor .93 .90 .84 1 ; setitemcolor class_row_4 backcolor .77 .23 .20 .28 ; setitemcolor class_row_4 bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_row_4 forecolor .72 .76 .80 1 ; setitemcolor class_row_4 backcolor .055 .070 .090 .78 ; setitemcolor class_row_4 bordercolor .20 .26 .32 .45 ; }
+			leaveFocus { setitemcolor class_row_4 forecolor .72 .76 .80 1 ; setitemcolor class_row_4 backcolor .055 .070 .090 .78 ; setitemcolor class_row_4 bordercolor .20 .26 .32 .45 ; }
+		}
+		itemDef {
+			name "class_bg_5"
+			group class_row_5
+			rect -134 20 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.78
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "class_active_bg_5"
+			rect -134 20 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.77 0.23 0.2 0.16
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.77 0.23 0.2 0.55
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "5" }
+		}
+		itemDef {
+			name "class_sel_5"
+			rect -271 20 4 22
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.93 0.9 0.84 1
+			style WINDOW_STYLE_FILLED
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "5" }
+		}
+		itemDef {
+			name "class_label_5"
+			group class_row_5
+			rect -134 20 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			special 5
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+		}
+		itemDef {
+			name "class_count_5"
+			group class_row_5
+			rect -21 20 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.62 0.66 0.72 1
+			decoration
+			special 5
+			ownerdraw HUD_CLASS_INFO
+		}
+		itemDef {
+			name "class_active_label_5"
+			rect -134 20 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 5
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+			cvarTest "hud_chosenClass"
+			showCvar { "5" }
+		}
+		itemDef {
+			name "class_active_count_5"
+			rect -21 20 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 5
+			ownerdraw HUD_CLASS_INFO
+			cvarTest "hud_chosenClass"
+			showCvar { "5" }
+		}
+		itemDef {
+			name "class_btn_5"
+			rect -134 20 280 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Play as Minigunner"
+			noPulseOnFocus
+			action { setCvar hud_chosenClass 5 }
+			onFocus { setitemcolor class_row_5 forecolor .93 .90 .84 1 ; setitemcolor class_row_5 backcolor .77 .23 .20 .28 ; setitemcolor class_row_5 bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_row_5 forecolor .93 .90 .84 1 ; setitemcolor class_row_5 backcolor .77 .23 .20 .28 ; setitemcolor class_row_5 bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_row_5 forecolor .72 .76 .80 1 ; setitemcolor class_row_5 backcolor .055 .070 .090 .78 ; setitemcolor class_row_5 bordercolor .20 .26 .32 .45 ; }
+			leaveFocus { setitemcolor class_row_5 forecolor .72 .76 .80 1 ; setitemcolor class_row_5 backcolor .055 .070 .090 .78 ; setitemcolor class_row_5 bordercolor .20 .26 .32 .45 ; }
+		}
+		itemDef {
+			name "class_bg_6"
+			group class_row_6
+			rect -134 46 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.78
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "class_active_bg_6"
+			rect -134 46 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.77 0.23 0.2 0.16
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.77 0.23 0.2 0.55
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "6" }
+		}
+		itemDef {
+			name "class_sel_6"
+			rect -271 46 4 22
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.93 0.9 0.84 1
+			style WINDOW_STYLE_FILLED
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "6" }
+		}
+		itemDef {
+			name "class_label_6"
+			group class_row_6
+			rect -134 46 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			special 6
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+		}
+		itemDef {
+			name "class_count_6"
+			group class_row_6
+			rect -21 46 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.62 0.66 0.72 1
+			decoration
+			special 6
+			ownerdraw HUD_CLASS_INFO
+		}
+		itemDef {
+			name "class_active_label_6"
+			rect -134 46 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 6
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+			cvarTest "hud_chosenClass"
+			showCvar { "6" }
+		}
+		itemDef {
+			name "class_active_count_6"
+			rect -21 46 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 6
+			ownerdraw HUD_CLASS_INFO
+			cvarTest "hud_chosenClass"
+			showCvar { "6" }
+		}
+		itemDef {
+			name "class_btn_6"
+			rect -134 46 280 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Play as Flametrooper"
+			noPulseOnFocus
+			action { setCvar hud_chosenClass 6 }
+			onFocus { setitemcolor class_row_6 forecolor .93 .90 .84 1 ; setitemcolor class_row_6 backcolor .77 .23 .20 .28 ; setitemcolor class_row_6 bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_row_6 forecolor .93 .90 .84 1 ; setitemcolor class_row_6 backcolor .77 .23 .20 .28 ; setitemcolor class_row_6 bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_row_6 forecolor .72 .76 .80 1 ; setitemcolor class_row_6 backcolor .055 .070 .090 .78 ; setitemcolor class_row_6 bordercolor .20 .26 .32 .45 ; }
+			leaveFocus { setitemcolor class_row_6 forecolor .72 .76 .80 1 ; setitemcolor class_row_6 backcolor .055 .070 .090 .78 ; setitemcolor class_row_6 bordercolor .20 .26 .32 .45 ; }
+		}
+		itemDef {
+			name "class_bg_7"
+			group class_row_7
+			rect -134 72 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.78
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "class_active_bg_7"
+			rect -134 72 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.77 0.23 0.2 0.16
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.77 0.23 0.2 0.55
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "7" }
+		}
+		itemDef {
+			name "class_sel_7"
+			rect -271 72 4 22
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.93 0.9 0.84 1
+			style WINDOW_STYLE_FILLED
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "7" }
+		}
+		itemDef {
+			name "class_label_7"
+			group class_row_7
+			rect -134 72 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			special 7
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+		}
+		itemDef {
+			name "class_count_7"
+			group class_row_7
+			rect -21 72 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.62 0.66 0.72 1
+			decoration
+			special 7
+			ownerdraw HUD_CLASS_INFO
+		}
+		itemDef {
+			name "class_active_label_7"
+			rect -134 72 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 7
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+			cvarTest "hud_chosenClass"
+			showCvar { "7" }
+		}
+		itemDef {
+			name "class_active_count_7"
+			rect -21 72 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 7
+			ownerdraw HUD_CLASS_INFO
+			cvarTest "hud_chosenClass"
+			showCvar { "7" }
+		}
+		itemDef {
+			name "class_btn_7"
+			rect -134 72 280 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Play as Agent"
+			noPulseOnFocus
+			action { setCvar hud_chosenClass 7 }
+			onFocus { setitemcolor class_row_7 forecolor .93 .90 .84 1 ; setitemcolor class_row_7 backcolor .77 .23 .20 .28 ; setitemcolor class_row_7 bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_row_7 forecolor .93 .90 .84 1 ; setitemcolor class_row_7 backcolor .77 .23 .20 .28 ; setitemcolor class_row_7 bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_row_7 forecolor .72 .76 .80 1 ; setitemcolor class_row_7 backcolor .055 .070 .090 .78 ; setitemcolor class_row_7 bordercolor .20 .26 .32 .45 ; }
+			leaveFocus { setitemcolor class_row_7 forecolor .72 .76 .80 1 ; setitemcolor class_row_7 backcolor .055 .070 .090 .78 ; setitemcolor class_row_7 bordercolor .20 .26 .32 .45 ; }
+		}
+		itemDef {
+			name "class_bg_8"
+			group class_row_8
+			rect -134 98 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.78
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "class_active_bg_8"
+			rect -134 98 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.77 0.23 0.2 0.16
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.77 0.23 0.2 0.55
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "8" }
+		}
+		itemDef {
+			name "class_sel_8"
+			rect -271 98 4 22
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.93 0.9 0.84 1
+			style WINDOW_STYLE_FILLED
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "8" }
+		}
+		itemDef {
+			name "class_label_8"
+			group class_row_8
+			rect -134 98 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			special 8
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+		}
+		itemDef {
+			name "class_count_8"
+			group class_row_8
+			rect -21 98 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.62 0.66 0.72 1
+			decoration
+			special 8
+			ownerdraw HUD_CLASS_INFO
+		}
+		itemDef {
+			name "class_active_label_8"
+			rect -134 98 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 8
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+			cvarTest "hud_chosenClass"
+			showCvar { "8" }
+		}
+		itemDef {
+			name "class_active_count_8"
+			rect -21 98 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 8
+			ownerdraw HUD_CLASS_INFO
+			cvarTest "hud_chosenClass"
+			showCvar { "8" }
+		}
+		itemDef {
+			name "class_btn_8"
+			rect -134 98 280 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Play as Engineer"
+			noPulseOnFocus
+			action { setCvar hud_chosenClass 8 }
+			onFocus { setitemcolor class_row_8 forecolor .93 .90 .84 1 ; setitemcolor class_row_8 backcolor .77 .23 .20 .28 ; setitemcolor class_row_8 bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_row_8 forecolor .93 .90 .84 1 ; setitemcolor class_row_8 backcolor .77 .23 .20 .28 ; setitemcolor class_row_8 bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_row_8 forecolor .72 .76 .80 1 ; setitemcolor class_row_8 backcolor .055 .070 .090 .78 ; setitemcolor class_row_8 bordercolor .20 .26 .32 .45 ; }
+			leaveFocus { setitemcolor class_row_8 forecolor .72 .76 .80 1 ; setitemcolor class_row_8 backcolor .055 .070 .090 .78 ; setitemcolor class_row_8 bordercolor .20 .26 .32 .45 ; }
+		}
+		itemDef {
+			name "class_bg_9"
+			group class_row_9
+			rect -134 124 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.055 0.07 0.09 0.78
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "class_active_bg_9"
+			rect -134 124 280 24
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.77 0.23 0.2 0.16
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.77 0.23 0.2 0.55
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "9" }
+		}
+		itemDef {
+			name "class_sel_9"
+			rect -271 124 4 22
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.93 0.9 0.84 1
+			style WINDOW_STYLE_FILLED
+			decoration
+			cvarTest "hud_chosenClass"
+			showCvar { "9" }
+		}
+		itemDef {
+			name "class_label_9"
+			group class_row_9
+			rect -134 124 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			special 9
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+		}
+		itemDef {
+			name "class_count_9"
+			group class_row_9
+			rect -21 124 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.62 0.66 0.72 1
+			decoration
+			special 9
+			ownerdraw HUD_CLASS_INFO
+		}
+		itemDef {
+			name "class_active_label_9"
+			rect -134 124 280 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 9
+			ownerdraw HUD_CLASS_CHOOSE_BTNTEXT
+			cvarTest "hud_chosenClass"
+			showCvar { "9" }
+		}
+		itemDef {
+			name "class_active_count_9"
+			rect -21 124 54 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 21
+			textaligny 8
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			special 9
+			ownerdraw HUD_CLASS_INFO
+			cvarTest "hud_chosenClass"
+			showCvar { "9" }
+		}
+		itemDef {
+			name "class_btn_9"
+			rect -134 124 280 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			style WINDOW_STYLE_EMPTY
+			tooltip "Play as Civilian"
+			noPulseOnFocus
+			action { setCvar hud_chosenClass 9 }
+			onFocus { setitemcolor class_row_9 forecolor .93 .90 .84 1 ; setitemcolor class_row_9 backcolor .77 .23 .20 .28 ; setitemcolor class_row_9 bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor class_row_9 forecolor .93 .90 .84 1 ; setitemcolor class_row_9 backcolor .77 .23 .20 .28 ; setitemcolor class_row_9 bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor class_row_9 forecolor .72 .76 .80 1 ; setitemcolor class_row_9 backcolor .055 .070 .090 .78 ; setitemcolor class_row_9 bordercolor .20 .26 .32 .45 ; }
+			leaveFocus { setitemcolor class_row_9 forecolor .72 .76 .80 1 ; setitemcolor class_row_9 backcolor .055 .070 .090 .78 ; setitemcolor class_row_9 bordercolor .20 .26 .32 .45 ; }
+		}
+	}
+}

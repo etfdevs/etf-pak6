@@ -1,0 +1,1021 @@
+#include "ui/menudef.h"
+#include "ui/fui/etf_ingame.h"
+
+{
+
+	// ----------------------------------------------------------------
+	// CURRENT VOTE
+	// ----------------------------------------------------------------
+	menuDef {
+		name "menu_dovote"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus VoteYes }
+		onClose { setmenufocus ingame }
+		onESC { close menu_dovote }
+
+		itemDef {
+			name "dovote_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.02 0.025 0.035 0.45
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "dovote_panel"
+			rect 0 0 440 212
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.043 0.055 0.071 0.95
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.3 0.36 0.55
+			decoration
+		}
+		itemDef {
+			name "dovote_title"
+			rect -54 -84 300 20
+			layout center middle
+			visible MENU_TRUE
+			text "CURRENT VOTE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16
+			textscale .34
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+		}
+		itemDef {
+			name "dovote_close"
+			rect 180 -86 52 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLOSE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 26
+			textaligny 12.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.8 0.84 0.88 1
+			backcolor 0.085 0.105 0.13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			tooltip "Close vote window"
+			noPulseOnFocus
+			action { close menu_dovote ; setmenufocus ingame }
+			onFocus { setitemcolor dovote_close forecolor .93 .90 .84 1 ; setitemcolor dovote_close backcolor .77 .23 .20 .28 ; setitemcolor dovote_close bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor dovote_close forecolor .93 .90 .84 1 ; setitemcolor dovote_close backcolor .77 .23 .20 .28 ; setitemcolor dovote_close bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor dovote_close forecolor 0.8 0.84 0.88 1 ; setitemcolor dovote_close backcolor 0.085 0.105 0.13 1 ; setitemcolor dovote_close bordercolor 0.28 0.34 0.4 0.65 ; }
+			leaveFocus { setitemcolor dovote_close forecolor 0.8 0.84 0.88 1 ; setitemcolor dovote_close backcolor 0.085 0.105 0.13 1 ; setitemcolor dovote_close bordercolor 0.28 0.34 0.4 0.65 ; }
+		}
+		itemDef {
+			name "dovote_string_box"
+			rect 0 -45 408 38
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.025 0.033 0.044 0.75
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "dovote_string"
+			rect 2 -43 388 22
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 8
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_VOTE_STRING
+		}
+		itemDef {
+			name "dovote_yes_box"
+			rect -105 9 198 50
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.025 0.033 0.044 0.75
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "dovote_yes_lbl"
+			rect -152 -3 80 14
+			layout center middle
+			visible MENU_TRUE
+			text "YES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 10
+			textscale .15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "dovote_yes_val"
+			rect -105 9 198 50
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 49
+			textaligny 15
+			textscale .34
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_VOTE_TALLY_YES
+		}
+		itemDef {
+			name "dovote_no_box"
+			rect 105 9 198 50
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.025 0.033 0.044 0.75
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "dovote_no_lbl"
+			rect 58 -3 80 14
+			layout center middle
+			visible MENU_TRUE
+			text "NO"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 10
+			textscale .15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "dovote_no_val"
+			rect 105 9 198 50
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 49
+			textaligny 15
+			textscale .34
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+			ownerdraw HUD_VOTE_TALLY_NO
+		}
+		itemDef {
+			name "VoteYes"
+			rect -105 66 198 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "VOTE YES"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 99
+			textaligny 18
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote Yes"
+			noPulseOnFocus
+			action { uiScript ExecText "vote yes" }
+			onFocus { setitemcolor VoteYes forecolor .93 .90 .84 1 ; setitemcolor VoteYes backcolor .77 .23 .20 .28 ; setitemcolor VoteYes bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor VoteYes forecolor .93 .90 .84 1 ; setitemcolor VoteYes backcolor .77 .23 .20 .28 ; setitemcolor VoteYes bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor VoteYes forecolor 0.82 0.86 0.9 1 ; setitemcolor VoteYes backcolor 0.055 0.07 0.09 0.85 ; setitemcolor VoteYes bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor VoteYes forecolor 0.82 0.86 0.9 1 ; setitemcolor VoteYes backcolor 0.055 0.07 0.09 0.85 ; setitemcolor VoteYes bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "VoteNo"
+			rect 105 66 198 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "VOTE NO"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 99
+			textaligny 18
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote No"
+			noPulseOnFocus
+			action { uiScript ExecText "vote no" }
+			onFocus { setitemcolor VoteNo forecolor .93 .90 .84 1 ; setitemcolor VoteNo backcolor .77 .23 .20 .28 ; setitemcolor VoteNo bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor VoteNo forecolor .93 .90 .84 1 ; setitemcolor VoteNo backcolor .77 .23 .20 .28 ; setitemcolor VoteNo bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor VoteNo forecolor 0.82 0.86 0.9 1 ; setitemcolor VoteNo backcolor 0.055 0.07 0.09 0.85 ; setitemcolor VoteNo bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor VoteNo forecolor 0.82 0.86 0.9 1 ; setitemcolor VoteNo backcolor 0.055 0.07 0.09 0.85 ; setitemcolor VoteNo bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+	}
+
+	// ----------------------------------------------------------------
+	// READY STATUS
+	// ----------------------------------------------------------------
+	menuDef {
+		name "men_ready"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus DoReady }
+		onClose { setmenufocus ingame }
+		onESC { close men_ready }
+
+		itemDef {
+			name "ready_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.02 0.025 0.035 0.45
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "ready_panel"
+			rect 0 0 420 190
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.043 0.055 0.071 0.95
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.3 0.36 0.55
+			decoration
+		}
+		itemDef {
+			name "ready_title"
+			rect -44 -72 300 20
+			layout center middle
+			visible MENU_TRUE
+			text "SET READY STATUS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16
+			textscale .32
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+		}
+		itemDef {
+			name "ready_close"
+			rect 170 -74 52 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLOSE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 26
+			textaligny 12.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.8 0.84 0.88 1
+			backcolor 0.085 0.105 0.13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			tooltip "Close ready status"
+			noPulseOnFocus
+			action { close men_ready ; setmenufocus ingame }
+			onFocus { setitemcolor ready_close forecolor .93 .90 .84 1 ; setitemcolor ready_close backcolor .77 .23 .20 .28 ; setitemcolor ready_close bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor ready_close forecolor .93 .90 .84 1 ; setitemcolor ready_close backcolor .77 .23 .20 .28 ; setitemcolor ready_close bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor ready_close forecolor 0.8 0.84 0.88 1 ; setitemcolor ready_close backcolor 0.085 0.105 0.13 1 ; setitemcolor ready_close bordercolor 0.28 0.34 0.4 0.65 ; }
+			leaveFocus { setitemcolor ready_close forecolor 0.8 0.84 0.88 1 ; setitemcolor ready_close backcolor 0.085 0.105 0.13 1 ; setitemcolor ready_close bordercolor 0.28 0.34 0.4 0.65 ; }
+		}
+		itemDef {
+			name "ready_status_box"
+			rect 0 -24 388 52
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.025 0.033 0.044 0.75
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.45
+			decoration
+		}
+		itemDef {
+			name "ready_status"
+			rect 0 -24 388 52
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_CENTER
+			textalignx 97
+			textaligny 13
+			textscale .21
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			ownerdraw HUD_MATCH_STRING
+		}
+		itemDef {
+			name "DoReady"
+			rect -96 42 180 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "READY"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 90
+			textaligny 18
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Set my status to Ready"
+			noPulseOnFocus
+			action { uiScript ExecText "ready" ; close men_ready }
+			onFocus { setitemcolor DoReady forecolor .93 .90 .84 1 ; setitemcolor DoReady backcolor .77 .23 .20 .28 ; setitemcolor DoReady bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor DoReady forecolor .93 .90 .84 1 ; setitemcolor DoReady backcolor .77 .23 .20 .28 ; setitemcolor DoReady bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor DoReady forecolor 0.82 0.86 0.9 1 ; setitemcolor DoReady backcolor 0.055 0.07 0.09 0.85 ; setitemcolor DoReady bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor DoReady forecolor 0.82 0.86 0.9 1 ; setitemcolor DoReady backcolor 0.055 0.07 0.09 0.85 ; setitemcolor DoReady bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "DoUnready"
+			rect 96 42 180 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "NOT READY"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 90
+			textaligny 18
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Set my status to Not Ready"
+			noPulseOnFocus
+			action { uiScript ExecText "unready" ; close men_ready }
+			onFocus { setitemcolor DoUnready forecolor .93 .90 .84 1 ; setitemcolor DoUnready backcolor .77 .23 .20 .28 ; setitemcolor DoUnready bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor DoUnready forecolor .93 .90 .84 1 ; setitemcolor DoUnready backcolor .77 .23 .20 .28 ; setitemcolor DoUnready bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor DoUnready forecolor 0.82 0.86 0.9 1 ; setitemcolor DoUnready backcolor 0.055 0.07 0.09 0.85 ; setitemcolor DoUnready bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor DoUnready forecolor 0.82 0.86 0.9 1 ; setitemcolor DoUnready backcolor 0.055 0.07 0.09 0.85 ; setitemcolor DoUnready bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+	}
+
+	// ----------------------------------------------------------------
+	// START A VOTE
+	// ----------------------------------------------------------------
+	menuDef {
+		name "men_svote"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { uiScript loadArenas men_svote ; uiScript buildPlayerList ; uiScript setupGameIndexMulti }
+		onClose { setmenufocus ingame }
+		onESC { close men_svote }
+
+		itemDef {
+			name "svote_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.02 0.025 0.035 0.45
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+		itemDef {
+			name "svote_panel"
+			rect 0 24 600 400
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.043 0.055 0.071 0.95
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.3 0.36 0.55
+			decoration
+		}
+		itemDef {
+			name "svote_title"
+			rect -74 -150 420 20
+			layout center middle
+			visible MENU_TRUE
+			text "START A VOTE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 16
+			textscale .34
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			decoration
+		}
+		itemDef {
+			name "svote_close"
+			rect 260 -152 52 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLOSE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 26
+			textaligny 12.5
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.8 0.84 0.88 1
+			backcolor 0.085 0.105 0.13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			tooltip "Close vote menu"
+			noPulseOnFocus
+			action { close men_svote ; setmenufocus ingame }
+			onFocus { setitemcolor svote_close forecolor .93 .90 .84 1 ; setitemcolor svote_close backcolor .77 .23 .20 .28 ; setitemcolor svote_close bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor svote_close forecolor .93 .90 .84 1 ; setitemcolor svote_close backcolor .77 .23 .20 .28 ; setitemcolor svote_close bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor svote_close forecolor 0.8 0.84 0.88 1 ; setitemcolor svote_close backcolor 0.085 0.105 0.13 1 ; setitemcolor svote_close bordercolor 0.28 0.34 0.4 0.65 ; }
+			leaveFocus { setitemcolor svote_close forecolor 0.8 0.84 0.88 1 ; setitemcolor svote_close backcolor 0.085 0.105 0.13 1 ; setitemcolor svote_close bordercolor 0.28 0.34 0.4 0.65 ; }
+		}
+		itemDef {
+			name "svote_map_hdr"
+			rect -189 -126 190 12
+			layout center middle
+			visible MENU_TRUE
+			text "SELECT MAP"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "maplist"
+			rect -189 -32 190 164
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0.77 0.23 0.2 0.28
+			feeder FEEDER_ALLMAPS
+			elementheight 16
+			columns 1 0 100 40
+			flexcolumns
+			elementtype LISTBOX_TEXT
+		}
+		itemDef {
+			name "svote_player_hdr"
+			rect -189 68 190 12
+			layout center middle
+			visible MENU_TRUE
+			text "SELECT PLAYER"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "playerlist"
+			rect -189 138 190 116
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -3
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0.77 0.23 0.2 0.28
+			feeder FEEDER_ADMIN_PLAYERS
+			elementheight 16
+			columns 1 0 100 40
+			flexcolumns
+			elementtype LISTBOX_TEXT
+		}
+		itemDef {
+			name "svote_map_sec"
+			rect 103 -126 362 12
+			layout center middle
+			visible MENU_TRUE
+			text "MAP"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "gameindexmapname"
+			rect 103 -102 362 24
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 8
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			ownerdraw UI_GAMEINDEX_MAPNAME
+			tooltip "Click to cycle the game index for this map"
+			noPulseOnFocus
+			action { play "ui/sound/menu4.wav" ; uiScript changeGameIndex }
+			onFocus { setitemcolor gameindexmapname forecolor .93 .90 .84 1 ; setitemcolor gameindexmapname backcolor .77 .23 .20 .28 ; setitemcolor gameindexmapname bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor gameindexmapname forecolor .93 .90 .84 1 ; setitemcolor gameindexmapname backcolor .77 .23 .20 .28 ; setitemcolor gameindexmapname bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor gameindexmapname forecolor 0.93 0.9 0.84 1 ; setitemcolor gameindexmapname backcolor 0.055 0.07 0.09 0.85 ; setitemcolor gameindexmapname bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor gameindexmapname forecolor 0.93 0.9 0.84 1 ; setitemcolor gameindexmapname backcolor 0.055 0.07 0.09 0.85 ; setitemcolor gameindexmapname bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "svote_idx_lbl"
+			rect -23 -70 110 24
+			layout center middle
+			visible MENU_TRUE
+			text "GAME INDEX"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 17
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "adminGameIndexEntry"
+			rect 78 -70 72 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 17
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			maxchars 8
+			maxPaintChars 8
+			onFocus { setitemcolor adminGameIndexEntry bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor adminGameIndexEntry bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor adminGameIndexEntry bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor adminGameIndexEntry bordercolor .28 .34 .40 .65 ; }
+			cvar "hud_admingameindex"
+		}
+		itemDef {
+			name "vote_voteMap"
+			rect 205 -70 158 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CHANGE MAP"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 79
+			textaligny 16
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote to start the selected map"
+			noPulseOnFocus
+			action { uiScript VoteMap }
+			onFocus { setitemcolor vote_voteMap forecolor .93 .90 .84 1 ; setitemcolor vote_voteMap backcolor .77 .23 .20 .28 ; setitemcolor vote_voteMap bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_voteMap forecolor .93 .90 .84 1 ; setitemcolor vote_voteMap backcolor .77 .23 .20 .28 ; setitemcolor vote_voteMap bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_voteMap forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_voteMap backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_voteMap bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_voteMap forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_voteMap backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_voteMap bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "svote_limits_sec"
+			rect 103 -42 362 12
+			layout center middle
+			visible MENU_TRUE
+			text "LIMITS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "svote_time_lbl"
+			rect -23 -18 110 24
+			layout center middle
+			visible MENU_TRUE
+			text "TIME LIMIT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 17
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "voteTimelimit"
+			rect 78 -18 72 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 17
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			maxchars 8
+			maxPaintChars 8
+			onFocus { setitemcolor voteTimelimit bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor voteTimelimit bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor voteTimelimit bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor voteTimelimit bordercolor .28 .34 .40 .65 ; }
+			cvar "hud_votetimelimit"
+		}
+		itemDef {
+			name "vote_timelimitVote"
+			rect 205 -18 158 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SET TIME LIMIT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 79
+			textaligny 16
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote to change the timelimit"
+			noPulseOnFocus
+			action { uiScript VoteTimelimit }
+			onFocus { setitemcolor vote_timelimitVote forecolor .93 .90 .84 1 ; setitemcolor vote_timelimitVote backcolor .77 .23 .20 .28 ; setitemcolor vote_timelimitVote bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_timelimitVote forecolor .93 .90 .84 1 ; setitemcolor vote_timelimitVote backcolor .77 .23 .20 .28 ; setitemcolor vote_timelimitVote bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_timelimitVote forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_timelimitVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_timelimitVote bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_timelimitVote forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_timelimitVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_timelimitVote bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "svote_cap_lbl"
+			rect -23 14 110 24
+			layout center middle
+			visible MENU_TRUE
+			text "CAPTURE LIMIT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 17
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "voteCapturelimit"
+			rect 78 14 72 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 17
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.9 0.84 1
+			backcolor 0.03 0.04 0.054 0.9
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.28 0.34 0.4 0.65
+			maxchars 8
+			maxPaintChars 8
+			onFocus { setitemcolor voteCapturelimit bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor voteCapturelimit bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor voteCapturelimit bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor voteCapturelimit bordercolor .28 .34 .40 .65 ; }
+			cvar "hud_voteCapturelimit"
+		}
+		itemDef {
+			name "vote_caputurelimitVote"
+			rect 205 14 158 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SET CAPTURE LIMIT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 79
+			textaligny 16
+			textscale .16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote to change the capturelimit"
+			noPulseOnFocus
+			action { uiScript VoteCapturelimit }
+			onFocus { setitemcolor vote_caputurelimitVote forecolor .93 .90 .84 1 ; setitemcolor vote_caputurelimitVote backcolor .77 .23 .20 .28 ; setitemcolor vote_caputurelimitVote bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_caputurelimitVote forecolor .93 .90 .84 1 ; setitemcolor vote_caputurelimitVote backcolor .77 .23 .20 .28 ; setitemcolor vote_caputurelimitVote bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_caputurelimitVote forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_caputurelimitVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_caputurelimitVote bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_caputurelimitVote forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_caputurelimitVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_caputurelimitVote bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "svote_other_sec"
+			rect 103 42 362 12
+			layout center middle
+			visible MENU_TRUE
+			text "OTHER VOTES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "vote_voteNextmap"
+			rect 9.5 67 175 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "NEXT MAP"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 87.5
+			textaligny 18
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote to start the next map in server map list"
+			noPulseOnFocus
+			action { uiScript ExecText "callvote nextmap" }
+			onFocus { setitemcolor vote_voteNextmap forecolor .93 .90 .84 1 ; setitemcolor vote_voteNextmap backcolor .77 .23 .20 .28 ; setitemcolor vote_voteNextmap bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_voteNextmap forecolor .93 .90 .84 1 ; setitemcolor vote_voteNextmap backcolor .77 .23 .20 .28 ; setitemcolor vote_voteNextmap bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_voteNextmap forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_voteNextmap backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_voteNextmap bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_voteNextmap forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_voteNextmap backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_voteNextmap bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "vote_voteRestartmap"
+			rect 196.5 67 175 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "RESTART MAP"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 87.5
+			textaligny 18
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Vote to restart this map"
+			noPulseOnFocus
+			action { uiScript ExecText "callvote map_restart" }
+			onFocus { setitemcolor vote_voteRestartmap forecolor .93 .90 .84 1 ; setitemcolor vote_voteRestartmap backcolor .77 .23 .20 .28 ; setitemcolor vote_voteRestartmap bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_voteRestartmap forecolor .93 .90 .84 1 ; setitemcolor vote_voteRestartmap backcolor .77 .23 .20 .28 ; setitemcolor vote_voteRestartmap bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_voteRestartmap forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_voteRestartmap backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_voteRestartmap bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_voteRestartmap forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_voteRestartmap backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_voteRestartmap bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "vote_ceasefireOn"
+			rect 9.5 99 175 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CEASEFIRE ON"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 87.5
+			textaligny 18
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Turn Ceasefire on"
+			noPulseOnFocus
+			action { uiScript ExecText "callvote ceasefire on" }
+			onFocus { setitemcolor vote_ceasefireOn forecolor .93 .90 .84 1 ; setitemcolor vote_ceasefireOn backcolor .77 .23 .20 .28 ; setitemcolor vote_ceasefireOn bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_ceasefireOn forecolor .93 .90 .84 1 ; setitemcolor vote_ceasefireOn backcolor .77 .23 .20 .28 ; setitemcolor vote_ceasefireOn bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_ceasefireOn forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_ceasefireOn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_ceasefireOn bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_ceasefireOn forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_ceasefireOn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_ceasefireOn bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "vote_ceasefireOff"
+			rect 196.5 99 175 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CEASEFIRE OFF"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 87.5
+			textaligny 18
+			textscale .19
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Turn Ceasefire off"
+			noPulseOnFocus
+			action { uiScript ExecText "callvote ceasefire off" }
+			onFocus { setitemcolor vote_ceasefireOff forecolor .93 .90 .84 1 ; setitemcolor vote_ceasefireOff backcolor .77 .23 .20 .28 ; setitemcolor vote_ceasefireOff bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_ceasefireOff forecolor .93 .90 .84 1 ; setitemcolor vote_ceasefireOff backcolor .77 .23 .20 .28 ; setitemcolor vote_ceasefireOff bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_ceasefireOff forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_ceasefireOff backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_ceasefireOff bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_ceasefireOff forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_ceasefireOff backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_ceasefireOff bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "svote_player_sec"
+			rect 103 128 362 12
+			layout center middle
+			visible MENU_TRUE
+			text "PLAYER VOTES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "vote_muteVote"
+			rect -22 151 112 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "MUTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 56
+			textaligny 18
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Start a vote to mute this player"
+			noPulseOnFocus
+			action { uiScript voteMute }
+			onFocus { setitemcolor vote_muteVote forecolor .93 .90 .84 1 ; setitemcolor vote_muteVote backcolor .77 .23 .20 .28 ; setitemcolor vote_muteVote bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_muteVote forecolor .93 .90 .84 1 ; setitemcolor vote_muteVote backcolor .77 .23 .20 .28 ; setitemcolor vote_muteVote bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_muteVote forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_muteVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_muteVote bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_muteVote forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_muteVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_muteVote bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "vote_unmuteVote"
+			rect 102 151 112 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "UNMUTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 56
+			textaligny 18
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Start a vote to unmute this player"
+			noPulseOnFocus
+			action { uiScript voteUnMute }
+			onFocus { setitemcolor vote_unmuteVote forecolor .93 .90 .84 1 ; setitemcolor vote_unmuteVote backcolor .77 .23 .20 .28 ; setitemcolor vote_unmuteVote bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_unmuteVote forecolor .93 .90 .84 1 ; setitemcolor vote_unmuteVote backcolor .77 .23 .20 .28 ; setitemcolor vote_unmuteVote bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_unmuteVote forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_unmuteVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_unmuteVote bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_unmuteVote forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_unmuteVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_unmuteVote bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "vote_kickVote"
+			rect 226 151 112 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "KICK"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 56
+			textaligny 18
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Start a vote to kick this player"
+			noPulseOnFocus
+			action { uiScript voteKick }
+			onFocus { setitemcolor vote_kickVote forecolor .93 .90 .84 1 ; setitemcolor vote_kickVote backcolor .77 .23 .20 .28 ; setitemcolor vote_kickVote bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor vote_kickVote forecolor .93 .90 .84 1 ; setitemcolor vote_kickVote backcolor .77 .23 .20 .28 ; setitemcolor vote_kickVote bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor vote_kickVote forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_kickVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_kickVote bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor vote_kickVote forecolor 0.82 0.86 0.9 1 ; setitemcolor vote_kickVote backcolor 0.055 0.07 0.09 0.85 ; setitemcolor vote_kickVote bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "svote_hint"
+			rect 103 190 362 12
+			layout center middle
+			visible MENU_TRUE
+			text "SELECT A PLAYER ON THE LEFT, THEN CHOOSE A VOTE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 181
+			textaligny 10
+			textscale .14
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.38 0.43 0.49 1
+			decoration
+		}
+	}
+}
