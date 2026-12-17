@@ -153,7 +153,7 @@
 
 		itemDef {
 			name "ig_play_panel"
-			rect -180 56 152 104
+			rect -198 56 116 104
 			layout center top
 			visible MENU_TRUE
 			decoration
@@ -163,13 +163,13 @@
 			bordercolor .24 .30 .36 .45
 		}
 
-		IG_BTN(ig_play_team, -180, 60, 144, 72, "SELECT TEAM", "Choose a team or spectate", openfromtab tab_chooseteam)
+		IG_BTN(ig_play_team, -198, 60, 108, 54, "SELECT TEAM", "Choose a team or spectate", openfromtab tab_chooseteam)
 
-		IG_BTN(ig_play_class, -180, 84, 144, 72, "SELECT CLASS", "Choose your class", openfromtab tab_chooseclass)
+		IG_BTN(ig_play_class, -198, 84, 108, 54, "SELECT CLASS", "Choose your class", openfromtab tab_chooseclass)
 
-		IG_BTN(ig_play_ready, -180, 108, 144, 72, "SET READY", "Change your ready status", openfromtab men_ready)
+		IG_BTN(ig_play_ready, -198, 108, 108, 54, "SET READY", "Change your ready status", openfromtab men_ready)
 
-		IG_BTN(ig_play_resume, -180, 132, 144, 72, "RETURN TO GAME", "Close the in-game menu", close menu_ingame_play ; close ingame)
+		IG_BTN(ig_play_resume, -198, 132, 108, 54, "RETURN TO GAME", "Close the in-game menu", close menu_ingame_play ; close ingame)
 
 		IG_TAB_SCRIM_HIT(ig_play_scrim, menu_ingame_play)
 	}
@@ -196,7 +196,7 @@
 
 		itemDef {
 			name "ig_setup_panel"
-			rect -94 56 152 128
+			rect -124 56 92 128
 			layout center top
 			visible MENU_TRUE
 			decoration
@@ -206,15 +206,15 @@
 			bordercolor .24 .30 .36 .45
 		}
 
-		IG_BTN(ig_setup_options, -94, 60, 144, 72, "OPTIONS", "Gameplay and player options", openfromtab menu_options)
+		IG_BTN(ig_setup_options, -124, 60, 84, 42, "OPTIONS", "Gameplay and player options", openfromtab menu_options)
 
-		IG_BTN(ig_setup_view, -94, 84, 144, 72, "VIEW", "Crosshair / view / HUD options", openfromtab menu_viewoptions)
+		IG_BTN(ig_setup_view, -124, 84, 84, 42, "VIEW", "Crosshair / view / HUD options", openfromtab menu_viewoptions)
 
-		IG_BTN(ig_setup_controls, -94, 108, 144, 72, "CONTROLS", "Key bindings / mouse and sensitivity", openfromtab menu_controls)
+		IG_BTN(ig_setup_controls, -124, 108, 84, 42, "CONTROLS", "Key bindings / mouse and sensitivity", openfromtab menu_controls)
 
-		IG_BTN(ig_setup_system, -94, 132, 144, 72, "SYSTEM", "Display / sound / network / memory", openfromtab menu_system)
+		IG_BTN(ig_setup_system, -124, 132, 84, 42, "SYSTEM", "Display / sound / network / memory", openfromtab menu_system)
 
-		IG_BTN(ig_setup_selhud, -94, 156, 144, 72, "SELECT HUD", "Choose a HUD layout and style", openfromtab menu_selecthud)
+		IG_BTN(ig_setup_selhud, -124, 156, 84, 42, "SELECT HUD", "Choose a HUD layout and style", openfromtab menu_selecthud)
 
 		IG_TAB_SCRIM_HIT(ig_setup_scrim, menu_ingame_setup)
 	}
@@ -241,7 +241,7 @@
 
 		itemDef {
 			name "ig_vote_panel"
-			rect -8 56 152 56
+			rect -38 56 92 56
 			layout center top
 			visible MENU_TRUE
 			decoration
@@ -251,9 +251,9 @@
 			bordercolor .24 .30 .36 .45
 		}
 
-		IG_BTN(ig_vote_cast, -8, 60, 144, 72, "VOTE!", "Open the current vote", openfromtab menu_dovote)
+		IG_BTN(ig_vote_cast, -38, 60, 84, 42, "VOTE!", "Open the current vote", openfromtab menu_dovote)
 
-		IG_BTN(ig_vote_start, -8, 84, 144, 72, "START VOTE", "Start a map / timelimit / player vote", openfromtab men_svote)
+		IG_BTN(ig_vote_start, -38, 84, 84, 42, "START VOTE", "Start a map / timelimit / player vote", openfromtab men_svote)
 
 		IG_TAB_SCRIM_HIT(ig_vote_scrim, menu_ingame_vote)
 	}
@@ -280,7 +280,7 @@
 
 		itemDef {
 			name "ig_help_panel"
-			rect 78 56 152 104
+			rect 62 56 120 104
 			layout center top
 			visible MENU_TRUE
 			decoration
@@ -290,13 +290,13 @@
 			bordercolor .24 .30 .36 .45
 		}
 
-		IG_BTN(ig_help_started, 78, 60, 144, 72, "GETTING STARTED", "Play / classes / HUD and game basics", openfromtab menu_help_started)
+		IG_BTN(ig_help_started, 62, 60, 112, 56, "GETTING STARTED", "Play / classes / HUD and game basics", openfromtab menu_help_started)
 
-		IG_BTN(ig_help_classes, 78, 84, 144, 72, "KNOW YOUR ROLE", "Class roles / stats and abilities", openfromtab menu_help_classes)
+		IG_BTN(ig_help_classes, 62, 84, 112, 56, "KNOW YOUR ROLE", "Class roles / stats and abilities", openfromtab menu_help_classes)
 
-		IG_BTN(ig_help_weapons, 78, 108, 144, 72, "YOUR WEAPONS", "Weapons / grenades and deployables", openfromtab menu_help_weapons)
+		IG_BTN(ig_help_weapons, 62, 108, 112, 56, "YOUR WEAPONS", "Weapons / grenades and deployables", openfromtab menu_help_weapons)
 
-		IG_BTN(ig_help_maps, 78, 132, 144, 72, "ABOUT THE MAPS", "Map previews and game mode briefings", openfromtab menu_help_maps)
+		IG_BTN(ig_help_maps, 62, 132, 112, 56, "ABOUT THE MAPS", "Map previews and game mode briefings", openfromtab menu_help_maps)
 
 		IG_TAB_SCRIM_HIT(ig_help_scrim, menu_ingame_help)
 	}
@@ -323,7 +323,7 @@
 
 		itemDef {
 			name "ig_admin_panel"
-			rect 164 56 152 104
+			rect 128 56 80 104
 			layout center top
 			visible MENU_TRUE
 			decoration
@@ -333,13 +333,13 @@
 			bordercolor .24 .30 .36 .45
 		}
 
-		IG_BTN(ig_admin_clients, 164, 60, 144, 72, "ADMIN", "Administer connected players", openfromtab men_clients)
+		IG_BTN(ig_admin_clients, 128, 60, 72, 36, "ADMIN", "Administer connected players", openfromtab men_clients)
 
-		IG_BTN_DISABLED(ig_admin_bots, 164, 84, 144, 72, "BOTS", "Manage bots", openfromtab men_bots, "omnibot_enable", "0")
+		IG_BTN_DISABLED(ig_admin_bots, 128, 84, 72, 36, "BOTS", "Manage bots", openfromtab men_bots, "omnibot_enable", "0")
 
-		IG_BTN(ig_admin_match, 164, 108, 144, 72, "MATCH", "Match and game settings", openfromtab men_match)
+		IG_BTN(ig_admin_match, 128, 108, 72, 36, "MATCH", "Match and game settings", openfromtab men_match)
 
-		IG_BTN(ig_admin_info, 164, 132, 144, 72, "INFO", "Show server information", openfromtab menu_serverinfo)
+		IG_BTN(ig_admin_info, 128, 132, 72, 36, "INFO", "Show server information", openfromtab menu_serverinfo)
 
 		IG_TAB_SCRIM_HIT(ig_admin_scrim, menu_ingame_admin)
 	}
@@ -366,7 +366,7 @@
 
 		itemDef {
 			name "ig_quit_panel"
-			rect 180 56 152 80
+			rect 210 56 92 80
 			layout center top
 			visible MENU_TRUE
 			decoration
@@ -376,11 +376,11 @@
 			bordercolor .24 .30 .36 .45
 		}
 
-		IG_BTN_DISABLED(ig_quit_reconnect, 180, 60, 144, 72, "RECONNECT", "Reconnect to this server", openfromtab etf_ingame_reconnect, "sv_running", "1")
+		IG_BTN_DISABLED(ig_quit_reconnect, 210, 60, 84, 42, "RECONNECT", "Reconnect to this server", openfromtab etf_ingame_reconnect, "sv_running", "1")
 
-		IG_BTN(ig_quit_disconnect, 180, 84, 144, 72, "DISCONNECT", "Leave this game", openfromtab etf_ingame_disconnect)
+		IG_BTN(ig_quit_disconnect, 210, 84, 84, 42, "DISCONNECT", "Leave this game", openfromtab etf_ingame_disconnect)
 
-		IG_BTN(ig_quit_quit, 180, 108, 144, 72, "QUIT ETF", "Exit the game", openfromtab etf_ingame_quit_confirm)
+		IG_BTN(ig_quit_quit, 210, 108, 84, 42, "QUIT ETF", "Exit the game", openfromtab etf_ingame_quit_confirm)
 
 		IG_TAB_SCRIM_HIT(ig_quit_scrim, menu_ingame_quit)
 	}
