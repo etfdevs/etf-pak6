@@ -3256,4 +3256,291 @@
 			bordercolor .20 .26 .32 .55
 		}
 	}
+
+	menuDef {
+		name "error_popmenu"
+		visible MENU_FALSE
+		fullscreen MENU_TRUE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		popup
+		drawAlwaysOnTop
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setfocus error_close }
+		onESC { close error_popmenu }
+		onClose { uiScript clearError ; conditionalScript isconnected 2 ( "setmenufocus main" ) ( "setmenufocus ingame" ) }
+
+		itemDef {
+			name "error_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .02 .025 .035 .82
+		}
+
+		itemDef {
+			name "error_panel"
+			rect 0 0 500 300
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .055 .07 .09 .98
+			border WINDOW_BORDER_FULL
+			bordercolor .30 .36 .42 .70
+		}
+
+		itemDef {
+			name "error_title"
+			rect -46 -114 360 24
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "ERROR"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 18
+			textscale .44
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+		}
+
+		itemDef {
+			name "error_rule"
+			rect -208 -93 36 2
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .77 .23 .20 1
+		}
+
+		itemDef {
+			name "error_message"
+			rect 0 2 452 160
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_TEXT
+			autowrapped
+			cvar "com_errorMessage"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 12
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			decoration
+		}
+
+		itemDef {
+			name "error_close"
+			rect 166 110 120 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CLOSE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 60
+			textaligny 19
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .57 .15 .13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .77 .23 .20 .75
+			tooltip "Close this message"
+			noPulseOnFocus
+			action { close error_popmenu }
+			onFocus { setitemcolor error_close backcolor .77 .23 .20 1 ; setitemcolor error_close forecolor .93 .90 .84 1 ; }
+			mouseEnter { setitemcolor error_close backcolor .77 .23 .20 1 ; setitemcolor error_close forecolor .93 .90 .84 1 ; }
+			mouseExit { setitemcolor error_close backcolor .57 .15 .13 1 ; setitemcolor error_close forecolor .93 .90 .84 1 ; }
+			leaveFocus { setitemcolor error_close backcolor .57 .15 .13 1 ; setitemcolor error_close forecolor .93 .90 .84 1 ; }
+		}
+	}
+
+	menuDef {
+		name "popupPassword"
+		visible MENU_FALSE
+		fullscreen MENU_TRUE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		popup
+		drawAlwaysOnTop
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { setEditFocus "pword" }
+		onESC { close popupPassword }
+		onClose { uiScript clearError ; conditionalScript isconnected 2 ( "setmenufocus main" ) ( "setmenufocus ingame" ) }
+
+		itemDef {
+			name "password_dim"
+			rect 0 0 0 0
+			layout stretch stretch
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .02 .025 .035 .82
+		}
+
+		itemDef {
+			name "password_panel"
+			rect 0 0 480 280
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .055 .07 .09 .98
+			border WINDOW_BORDER_FULL
+			bordercolor .30 .36 .42 .70
+		}
+
+		itemDef {
+			name "password_title"
+			rect -36 -104 360 24
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "SERVER PASSWORD"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 18
+			textscale .44
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+		}
+
+		itemDef {
+			name "password_rule"
+			rect -198 -83 36 2
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			style WINDOW_STYLE_FILLED
+			backcolor .77 .23 .20 1
+		}
+
+		itemDef {
+			name "password_message"
+			rect 0 -49 432 34
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_TEXT
+			autowrapped
+			cvar "com_errorMessage"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 12
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .72 .76 .80 1
+			decoration
+		}
+
+		itemDef {
+			name "password_label"
+			rect -166 -16 100 12
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "PASSWORD"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
+
+		itemDef {
+			name "pword"
+			rect 0 12 432 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_EDITFIELD
+			maxchars 32
+			maxPaintChars 24
+			cvar "password"
+			text ""
+			textalign ITEM_ALIGN_LEFT
+			textalignx 8
+			textaligny 19
+			textscale .22
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .030 .040 .054 .90
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Enter the server password"
+			action { uiScript clearError ; close popupPassword ; uiScript reconnect }
+			onFocus { setitemcolor pword bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor pword bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor pword bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor pword bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			name "password_cancel"
+			rect -80 102 130 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CANCEL"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 65
+			textaligny 19
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+			backcolor .10 .13 .16 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .30 .36 .42 .65
+			tooltip "Abort connecting to the server"
+			noPulseOnFocus
+			action { close popupPassword }
+			onFocus { setitemcolor password_cancel forecolor .93 .90 .84 1 ; setitemcolor password_cancel backcolor .16 .20 .25 1 ; }
+			mouseEnter { setitemcolor password_cancel forecolor .93 .90 .84 1 ; setitemcolor password_cancel backcolor .16 .20 .25 1 ; }
+			mouseExit { setitemcolor password_cancel forecolor .80 .84 .88 1 ; setitemcolor password_cancel backcolor .10 .13 .16 1 ; }
+			leaveFocus { setitemcolor password_cancel forecolor .80 .84 .88 1 ; setitemcolor password_cancel backcolor .10 .13 .16 1 ; }
+		}
+
+		itemDef {
+			name "password_connect"
+			rect 70 102 150 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "CONNECT"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 75
+			textaligny 19
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .57 .15 .13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .77 .23 .20 .75
+			tooltip "Reconnect to the server using this password"
+			noPulseOnFocus
+			action { uiScript clearError ; close popupPassword ; uiScript reconnect }
+			onFocus { setitemcolor password_connect backcolor .77 .23 .20 1 ; setitemcolor password_connect forecolor .93 .90 .84 1 ; }
+			mouseEnter { setitemcolor password_connect backcolor .77 .23 .20 1 ; setitemcolor password_connect forecolor .93 .90 .84 1 ; }
+			mouseExit { setitemcolor password_connect backcolor .57 .15 .13 1 ; setitemcolor password_connect forecolor .93 .90 .84 1 ; }
+			leaveFocus { setitemcolor password_connect backcolor .57 .15 .13 1 ; setitemcolor password_connect forecolor .93 .90 .84 1 ; }
+		}
+	}
 }
