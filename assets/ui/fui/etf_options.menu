@@ -224,6 +224,28 @@
 			leaveFocus { setitemcolor opt_classsound forecolor .82 .86 .90 1 ; setitemcolor opt_classsound backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
+			name "opt_classmodels"
+			rect -216 68 128 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "3D CLASS MODELS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "ui_class_models"
+			tooltip "Show animated 3D class models instead of static class images"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_classmodels forecolor .93 .90 .84 1 ; setitemcolor opt_classmodels backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_classmodels forecolor .93 .90 .84 1 ; setitemcolor opt_classmodels backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_classmodels forecolor .82 .86 .90 1 ; setitemcolor opt_classmodels backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_classmodels forecolor .82 .86 .90 1 ; setitemcolor opt_classmodels backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
 			name "opt_autodownload"
 			rect -80 -42 128 20
 			layout center middle

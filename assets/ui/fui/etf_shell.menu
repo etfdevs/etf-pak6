@@ -1435,6 +1435,7 @@
 		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_predict, 190, "cg_predictWeapons", "WEAPON PREDICTION", "Enables prediction of hitscan weapons")
 		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_download, 214, "cl_allowDownload", "AUTO DOWNLOAD", "Automatically download missing files from the server")
 		ETF_SETTING_MULTI(page_setup_game, setup_game_reload, 240, "cg_autoReload", "AUTO RELOAD", { "NEVER" 0 "WHEN IDLE" 1 "EMPTY CLIP" 2 "CLIP EMPTY" 3 }, "Determines when your weapon reloads")
+		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_classmodels, 264, "ui_class_models", "3D CLASS MODELS", "Show animated 3D class models instead of static class images")
 		itemDef {
 			group page_setup_game
 			cvarTest "ui_shell_page"

@@ -819,20 +819,22 @@
 		smallFont "fonts/veramobd" 20
 		bigFont "fonts/veramobd" 32
 
-		onOpen { setfocus cs_accept }
-		onClose { setmenufocus ingame }
+		onOpen { setCvar ui_class_details "0" ; setfocus cs_accept }
+		onClose { setCvar ui_class_details "0" ; setmenufocus ingame }
 		onESC { close tab_chooseclass }
-		onKey 49 { setCvar hud_chosenClass "0"; }
-		onKey 50 { setCvar hud_chosenClass "1"; }
-		onKey 51 { setCvar hud_chosenClass "2"; }
-		onKey 52 { setCvar hud_chosenClass "3"; }
-		onKey 53 { setCvar hud_chosenClass "4"; }
-		onKey 54 { setCvar hud_chosenClass "5"; }
-		onKey 55 { setCvar hud_chosenClass "6"; }
-		onKey 56 { setCvar hud_chosenClass "7"; }
-		onKey 57 { setCvar hud_chosenClass "8"; }
-		onKey 48 { setCvar hud_chosenClass "9"; }
+		onKey 49 { setCvar hud_chosenClass "0"; resetFeederScroll cs_details_info; }
+		onKey 50 { setCvar hud_chosenClass "1"; resetFeederScroll cs_details_info; }
+		onKey 51 { setCvar hud_chosenClass "2"; resetFeederScroll cs_details_info; }
+		onKey 52 { setCvar hud_chosenClass "3"; resetFeederScroll cs_details_info; }
+		onKey 53 { setCvar hud_chosenClass "4"; resetFeederScroll cs_details_info; }
+		onKey 54 { setCvar hud_chosenClass "5"; resetFeederScroll cs_details_info; }
+		onKey 55 { setCvar hud_chosenClass "6"; resetFeederScroll cs_details_info; }
+		onKey 56 { setCvar hud_chosenClass "7"; resetFeederScroll cs_details_info; }
+		onKey 57 { setCvar hud_chosenClass "8"; resetFeederScroll cs_details_info; }
+		onKey 48 { setCvar hud_chosenClass "9"; resetFeederScroll cs_details_info; }
 		onKey 32 { uiScript acceptClass; }
+		onKey 68 { conditionalScript ui_class_details 3 ( "setCvar ui_class_details 0 ; setfocus cs_accept" ) ( "setCvar ui_class_details 1 ; setfocus cs_details_hide" ) 1 }
+		onKey 100 { conditionalScript ui_class_details 3 ( "setCvar ui_class_details 0 ; setfocus cs_accept" ) ( "setCvar ui_class_details 1 ; setfocus cs_details_hide" ) 1 }
 
 		itemDef {
 			name "class_dim"
@@ -855,6 +857,22 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.24 0.3 0.36 0.55
 			decoration
+			cvarTest "ui_class_details"
+			hideCvar { "1" }
+		}
+		itemDef {
+			name "class_panel_expanded"
+			rect 0 20 600 400
+			layout center middle
+			visible MENU_TRUE
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			backcolor 0.043 0.055 0.071 0.95
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.3 0.36 0.55
+			decoration
+			cvarTest "ui_class_details"
+			showCvar { "1" }
 		}
 		itemDef {
 			name "class_title"
@@ -906,6 +924,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			decoration
+			cvarTest "ui_class_details"
+			hideCvar { "1" }
 		}
 		itemDef {
 			name "class_preview"
@@ -915,16 +935,18 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			decoration
 			ownerdraw UI_CLASS_MODEL
+			cvarTest "ui_class_details"
+			hideCvar { "1" }
 		}
 		itemDef {
 			name "cs_accept"
-			rect 149 96 250 28
+			rect 106 96 164 28
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
 			text "ACCEPT CLASS"
 			textalign ITEM_ALIGN_CENTER
-			textalignx 125
+			textalignx 82
 			textaligny 18
 			textscale .22
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -940,13 +962,42 @@
 			mouseEnter { setitemcolor cs_accept forecolor .93 .90 .84 1 ; setitemcolor cs_accept backcolor .77 .23 .20 .28 ; setitemcolor cs_accept bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor cs_accept forecolor .82 .86 .90 1 ; setitemcolor cs_accept backcolor .055 .070 .090 .85 ; setitemcolor cs_accept bordercolor .20 .26 .32 .55 ; }
 			leaveFocus { setitemcolor cs_accept forecolor .82 .86 .90 1 ; setitemcolor cs_accept backcolor .055 .070 .090 .85 ; setitemcolor cs_accept bordercolor .20 .26 .32 .55 ; }
+			cvarTest "ui_class_details"
+			hideCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_open"
+			rect 234 96 80 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "DETAILS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 40
+			textaligny 18
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Show class loadout, stats and abilities"
+			noPulseOnFocus
+			action { setCvar ui_class_details 1 ; setfocus cs_details_hide }
+			onFocus { setitemcolor cs_details_open forecolor .93 .90 .84 1 ; setitemcolor cs_details_open backcolor .77 .23 .20 .28 ; setitemcolor cs_details_open bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor cs_details_open forecolor .93 .90 .84 1 ; setitemcolor cs_details_open backcolor .77 .23 .20 .28 ; setitemcolor cs_details_open bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor cs_details_open forecolor .82 .86 .90 1 ; setitemcolor cs_details_open backcolor .055 .070 .090 .85 ; setitemcolor cs_details_open bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor cs_details_open forecolor .82 .86 .90 1 ; setitemcolor cs_details_open backcolor .055 .070 .090 .85 ; setitemcolor cs_details_open bordercolor .20 .26 .32 .55 ; }
+			cvarTest "ui_class_details"
+			showCvar { "0" }
 		}
 		itemDef {
 			name "class_hint"
 			rect 0 150 540 12
 			layout center middle
 			visible MENU_TRUE
-			text "1-9 / 0  SELECT CLASS      SPACE  ACCEPT"
+			text "1-9 / 0  SELECT CLASS      SPACE  ACCEPT      D  DETAILS"
 			textalign ITEM_ALIGN_CENTER
 			textalignx 270
 			textaligny 10
@@ -954,6 +1005,621 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor 0.38 0.43 0.49 1
 			decoration
+			cvarTest "ui_class_details"
+			hideCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_title"
+			rect 149 -144 250 20
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw UI_CLASS_TITLE
+			textscale .30
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			decoration
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_hdr_loadout"
+			rect 149 -104.5 250 11
+			layout center middle
+			visible MENU_TRUE
+			text "LOADOUT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9
+			textscale .16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_inventory"
+			rect 149 -66 250 64
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw UI_CLASS_INVENTORY
+			textscale .16
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			decoration
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_hdr_stats"
+			rect 149 -22.5 250 11
+			layout center middle
+			visible MENU_TRUE
+			text "BASE STATS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9
+			textscale .16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_lbl_health"
+			rect 49 -8.5 50 11
+			layout center middle
+			visible MENU_TRUE
+			text "HEALTH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9
+			textscale .15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_health_0"
+			rect 87 -8.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 0
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_health_1"
+			rect 103 -8.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 1
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_health_2"
+			rect 119 -8.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 2
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_health_3"
+			rect 135 -8.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 3
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_health_4"
+			rect 151 -8.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 4
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_health_5"
+			rect 167 -8.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 5
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_health_6"
+			rect 183 -8.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 6
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_health_7"
+			rect 199 -8.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 7
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_health_8"
+			rect 215 -8.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 8
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_health_9"
+			rect 231 -8.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_HEALTH
+			special 9
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_lbl_armour"
+			rect 49 11.5 50 11
+			layout center middle
+			visible MENU_TRUE
+			text "ARMOUR"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9
+			textscale .15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_armour_0"
+			rect 87 11.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 0
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_armour_1"
+			rect 103 11.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 1
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_armour_2"
+			rect 119 11.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 2
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_armour_3"
+			rect 135 11.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 3
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_armour_4"
+			rect 151 11.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 4
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_armour_5"
+			rect 167 11.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 5
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_armour_6"
+			rect 183 11.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 6
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_armour_7"
+			rect 199 11.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 7
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_armour_8"
+			rect 215 11.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 8
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_armour_9"
+			rect 231 11.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_ARMOUR
+			special 9
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_lbl_speed"
+			rect 49 31.5 50 11
+			layout center middle
+			visible MENU_TRUE
+			text "SPEED"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9
+			textscale .15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_speed_0"
+			rect 87 31.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 0
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_speed_1"
+			rect 103 31.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 1
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_speed_2"
+			rect 119 31.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 2
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_speed_3"
+			rect 135 31.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 3
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_speed_4"
+			rect 151 31.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 4
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_speed_5"
+			rect 167 31.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 5
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_speed_6"
+			rect 183 31.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 6
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_speed_7"
+			rect 199 31.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 7
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_speed_8"
+			rect 215 31.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 8
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_stat_speed_9"
+			rect 231 31.5 14 9
+			layout center middle
+			visible MENU_TRUE
+			ownerdraw HUD_CLASS_STAT_SPEED
+			special 9
+			decoration
+			forecolor .82 .86 .90 1
+			backcolor .13 .17 .21 .85
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_hdr_role"
+			rect 149 51.5 250 11
+			layout center middle
+			visible MENU_TRUE
+			text "ROLE & ABILITIES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9
+			textscale .16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			decoration
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_info"
+			rect 149 130 250 144
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 11
+			textscale .17
+			textaligny -2.5
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_CLASSINFO
+			flexcolumns
+			columns 1 0 230 100
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .82 .86 .90 1
+			backcolor .055 .070 .090 .55
+			outlinecolor .77 .23 .20 .26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			notselectable
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_exp_accept"
+			rect -193 160 162 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "ACCEPT CLASS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 81
+			textaligny 18
+			textscale 0.2
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Play with this class"
+			noPulseOnFocus
+			action { uiScript acceptClass }
+			onFocus { setitemcolor cs_exp_accept forecolor .93 .90 .84 1 ; setitemcolor cs_exp_accept backcolor .77 .23 .20 .28 ; setitemcolor cs_exp_accept bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor cs_exp_accept forecolor .93 .90 .84 1 ; setitemcolor cs_exp_accept backcolor .77 .23 .20 .28 ; setitemcolor cs_exp_accept bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor cs_exp_accept forecolor .82 .86 .90 1 ; setitemcolor cs_exp_accept backcolor .055 .070 .090 .85 ; setitemcolor cs_exp_accept bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor cs_exp_accept forecolor .82 .86 .90 1 ; setitemcolor cs_exp_accept backcolor .055 .070 .090 .85 ; setitemcolor cs_exp_accept bordercolor .20 .26 .32 .55 ; }
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_details_hide"
+			rect -50 160 112 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "HIDE DETAILS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 56
+			textaligny 18
+			textscale 0.17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Hide class details"
+			noPulseOnFocus
+			action { setCvar ui_class_details 0 ; setfocus cs_accept }
+			onFocus { setitemcolor cs_details_hide forecolor .93 .90 .84 1 ; setitemcolor cs_details_hide backcolor .77 .23 .20 .28 ; setitemcolor cs_details_hide bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor cs_details_hide forecolor .93 .90 .84 1 ; setitemcolor cs_details_hide backcolor .77 .23 .20 .28 ; setitemcolor cs_details_hide bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor cs_details_hide forecolor .82 .86 .90 1 ; setitemcolor cs_details_hide backcolor .055 .070 .090 .85 ; setitemcolor cs_details_hide bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor cs_details_hide forecolor .82 .86 .90 1 ; setitemcolor cs_details_hide backcolor .055 .070 .090 .85 ; setitemcolor cs_details_hide bordercolor .20 .26 .32 .55 ; }
+			cvarTest "ui_class_details"
+			showCvar { "1" }
+		}
+		itemDef {
+			name "cs_exp_hint"
+			rect -134 190 280 12
+			layout center middle
+			visible MENU_TRUE
+			text "1-9 / 0  CLASS      SPACE  ACCEPT      D  HIDE"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 140
+			textaligny 10
+			textscale .15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+			decoration
+			cvarTest "ui_class_details"
+			showCvar { "1" }
 		}
 		itemDef {
 			name "class_bg_0"
@@ -1071,7 +1737,7 @@
 			style WINDOW_STYLE_EMPTY
 			tooltip "Play as Recon"
 			noPulseOnFocus
-			action { setCvar hud_chosenClass 0 }
+			action { setCvar hud_chosenClass 0 ; resetFeederScroll cs_details_info }
 			onFocus { setitemcolor class_row_0 forecolor .93 .90 .84 1 ; setitemcolor class_row_0 backcolor .77 .23 .20 .28 ; setitemcolor class_row_0 bordercolor .77 .23 .20 .75 ; }
 			mouseEnter { setitemcolor class_row_0 forecolor .93 .90 .84 1 ; setitemcolor class_row_0 backcolor .77 .23 .20 .28 ; setitemcolor class_row_0 bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor class_row_0 forecolor .72 .76 .80 1 ; setitemcolor class_row_0 backcolor .055 .070 .090 .78 ; setitemcolor class_row_0 bordercolor .20 .26 .32 .45 ; }
@@ -1193,7 +1859,7 @@
 			style WINDOW_STYLE_EMPTY
 			tooltip "Play as Sniper"
 			noPulseOnFocus
-			action { setCvar hud_chosenClass 1 }
+			action { setCvar hud_chosenClass 1 ; resetFeederScroll cs_details_info }
 			onFocus { setitemcolor class_row_1 forecolor .93 .90 .84 1 ; setitemcolor class_row_1 backcolor .77 .23 .20 .28 ; setitemcolor class_row_1 bordercolor .77 .23 .20 .75 ; }
 			mouseEnter { setitemcolor class_row_1 forecolor .93 .90 .84 1 ; setitemcolor class_row_1 backcolor .77 .23 .20 .28 ; setitemcolor class_row_1 bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor class_row_1 forecolor .72 .76 .80 1 ; setitemcolor class_row_1 backcolor .055 .070 .090 .78 ; setitemcolor class_row_1 bordercolor .20 .26 .32 .45 ; }
@@ -1315,7 +1981,7 @@
 			style WINDOW_STYLE_EMPTY
 			tooltip "Play as Soldier"
 			noPulseOnFocus
-			action { setCvar hud_chosenClass 2 }
+			action { setCvar hud_chosenClass 2 ; resetFeederScroll cs_details_info }
 			onFocus { setitemcolor class_row_2 forecolor .93 .90 .84 1 ; setitemcolor class_row_2 backcolor .77 .23 .20 .28 ; setitemcolor class_row_2 bordercolor .77 .23 .20 .75 ; }
 			mouseEnter { setitemcolor class_row_2 forecolor .93 .90 .84 1 ; setitemcolor class_row_2 backcolor .77 .23 .20 .28 ; setitemcolor class_row_2 bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor class_row_2 forecolor .72 .76 .80 1 ; setitemcolor class_row_2 backcolor .055 .070 .090 .78 ; setitemcolor class_row_2 bordercolor .20 .26 .32 .45 ; }
@@ -1437,7 +2103,7 @@
 			style WINDOW_STYLE_EMPTY
 			tooltip "Play as Grenadier"
 			noPulseOnFocus
-			action { setCvar hud_chosenClass 3 }
+			action { setCvar hud_chosenClass 3 ; resetFeederScroll cs_details_info }
 			onFocus { setitemcolor class_row_3 forecolor .93 .90 .84 1 ; setitemcolor class_row_3 backcolor .77 .23 .20 .28 ; setitemcolor class_row_3 bordercolor .77 .23 .20 .75 ; }
 			mouseEnter { setitemcolor class_row_3 forecolor .93 .90 .84 1 ; setitemcolor class_row_3 backcolor .77 .23 .20 .28 ; setitemcolor class_row_3 bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor class_row_3 forecolor .72 .76 .80 1 ; setitemcolor class_row_3 backcolor .055 .070 .090 .78 ; setitemcolor class_row_3 bordercolor .20 .26 .32 .45 ; }
@@ -1559,7 +2225,7 @@
 			style WINDOW_STYLE_EMPTY
 			tooltip "Play as Paramedic"
 			noPulseOnFocus
-			action { setCvar hud_chosenClass 4 }
+			action { setCvar hud_chosenClass 4 ; resetFeederScroll cs_details_info }
 			onFocus { setitemcolor class_row_4 forecolor .93 .90 .84 1 ; setitemcolor class_row_4 backcolor .77 .23 .20 .28 ; setitemcolor class_row_4 bordercolor .77 .23 .20 .75 ; }
 			mouseEnter { setitemcolor class_row_4 forecolor .93 .90 .84 1 ; setitemcolor class_row_4 backcolor .77 .23 .20 .28 ; setitemcolor class_row_4 bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor class_row_4 forecolor .72 .76 .80 1 ; setitemcolor class_row_4 backcolor .055 .070 .090 .78 ; setitemcolor class_row_4 bordercolor .20 .26 .32 .45 ; }
@@ -1681,7 +2347,7 @@
 			style WINDOW_STYLE_EMPTY
 			tooltip "Play as Minigunner"
 			noPulseOnFocus
-			action { setCvar hud_chosenClass 5 }
+			action { setCvar hud_chosenClass 5 ; resetFeederScroll cs_details_info }
 			onFocus { setitemcolor class_row_5 forecolor .93 .90 .84 1 ; setitemcolor class_row_5 backcolor .77 .23 .20 .28 ; setitemcolor class_row_5 bordercolor .77 .23 .20 .75 ; }
 			mouseEnter { setitemcolor class_row_5 forecolor .93 .90 .84 1 ; setitemcolor class_row_5 backcolor .77 .23 .20 .28 ; setitemcolor class_row_5 bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor class_row_5 forecolor .72 .76 .80 1 ; setitemcolor class_row_5 backcolor .055 .070 .090 .78 ; setitemcolor class_row_5 bordercolor .20 .26 .32 .45 ; }
@@ -1803,7 +2469,7 @@
 			style WINDOW_STYLE_EMPTY
 			tooltip "Play as Flametrooper"
 			noPulseOnFocus
-			action { setCvar hud_chosenClass 6 }
+			action { setCvar hud_chosenClass 6 ; resetFeederScroll cs_details_info }
 			onFocus { setitemcolor class_row_6 forecolor .93 .90 .84 1 ; setitemcolor class_row_6 backcolor .77 .23 .20 .28 ; setitemcolor class_row_6 bordercolor .77 .23 .20 .75 ; }
 			mouseEnter { setitemcolor class_row_6 forecolor .93 .90 .84 1 ; setitemcolor class_row_6 backcolor .77 .23 .20 .28 ; setitemcolor class_row_6 bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor class_row_6 forecolor .72 .76 .80 1 ; setitemcolor class_row_6 backcolor .055 .070 .090 .78 ; setitemcolor class_row_6 bordercolor .20 .26 .32 .45 ; }
@@ -1925,7 +2591,7 @@
 			style WINDOW_STYLE_EMPTY
 			tooltip "Play as Agent"
 			noPulseOnFocus
-			action { setCvar hud_chosenClass 7 }
+			action { setCvar hud_chosenClass 7 ; resetFeederScroll cs_details_info }
 			onFocus { setitemcolor class_row_7 forecolor .93 .90 .84 1 ; setitemcolor class_row_7 backcolor .77 .23 .20 .28 ; setitemcolor class_row_7 bordercolor .77 .23 .20 .75 ; }
 			mouseEnter { setitemcolor class_row_7 forecolor .93 .90 .84 1 ; setitemcolor class_row_7 backcolor .77 .23 .20 .28 ; setitemcolor class_row_7 bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor class_row_7 forecolor .72 .76 .80 1 ; setitemcolor class_row_7 backcolor .055 .070 .090 .78 ; setitemcolor class_row_7 bordercolor .20 .26 .32 .45 ; }
@@ -2047,7 +2713,7 @@
 			style WINDOW_STYLE_EMPTY
 			tooltip "Play as Engineer"
 			noPulseOnFocus
-			action { setCvar hud_chosenClass 8 }
+			action { setCvar hud_chosenClass 8 ; resetFeederScroll cs_details_info }
 			onFocus { setitemcolor class_row_8 forecolor .93 .90 .84 1 ; setitemcolor class_row_8 backcolor .77 .23 .20 .28 ; setitemcolor class_row_8 bordercolor .77 .23 .20 .75 ; }
 			mouseEnter { setitemcolor class_row_8 forecolor .93 .90 .84 1 ; setitemcolor class_row_8 backcolor .77 .23 .20 .28 ; setitemcolor class_row_8 bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor class_row_8 forecolor .72 .76 .80 1 ; setitemcolor class_row_8 backcolor .055 .070 .090 .78 ; setitemcolor class_row_8 bordercolor .20 .26 .32 .45 ; }
@@ -2169,7 +2835,7 @@
 			style WINDOW_STYLE_EMPTY
 			tooltip "Play as Civilian"
 			noPulseOnFocus
-			action { setCvar hud_chosenClass 9 }
+			action { setCvar hud_chosenClass 9 ; resetFeederScroll cs_details_info }
 			onFocus { setitemcolor class_row_9 forecolor .93 .90 .84 1 ; setitemcolor class_row_9 backcolor .77 .23 .20 .28 ; setitemcolor class_row_9 bordercolor .77 .23 .20 .75 ; }
 			mouseEnter { setitemcolor class_row_9 forecolor .93 .90 .84 1 ; setitemcolor class_row_9 backcolor .77 .23 .20 .28 ; setitemcolor class_row_9 bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor class_row_9 forecolor .72 .76 .80 1 ; setitemcolor class_row_9 backcolor .055 .070 .090 .78 ; setitemcolor class_row_9 bordercolor .20 .26 .32 .45 ; }

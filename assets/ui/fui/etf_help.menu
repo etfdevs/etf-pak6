@@ -212,7 +212,7 @@
 			elementtype LISTBOX_TEXT
 			feeder FEEDER_HELP_CLASSES
 			flexcolumns
-			columns 1 0 130 18
+			columns 1 0 130 32
 			textalign ITEM_ALIGN_LEFT
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .82 .86 .90 1
@@ -259,7 +259,7 @@
 		}
 		itemDef {
 			name "ig_help_classes_title"
-			rect 139 -113 282 22
+			rect 139 -101 282 22
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw UI_CLASS_TITLE
@@ -267,7 +267,7 @@
 			textscale 0.34
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
-			textaligny 17
+			textaligny 0
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .93 .90 .84 1
 		}
@@ -325,7 +325,7 @@
 			elementtype LISTBOX_TEXT
 			feeder FEEDER_CLASSINFO
 			flexcolumns
-			columns 1 0 260 12
+			columns 1 0 260 100
 			textalign ITEM_ALIGN_LEFT
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .82 .86 .90 1
@@ -776,7 +776,7 @@
 			elementtype LISTBOX_TEXT
 			feeder FEEDER_WEAPONS
 			flexcolumns
-			columns 1 0 128 16
+			columns 1 0 128 32
 			textalign ITEM_ALIGN_LEFT
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .82 .86 .90 1
@@ -814,7 +814,7 @@
 			elementtype LISTBOX_TEXT
 			feeder FEEDER_GRENADES
 			flexcolumns
-			columns 1 0 128 16
+			columns 1 0 128 32
 			textalign ITEM_ALIGN_LEFT
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .82 .86 .90 1
@@ -852,7 +852,7 @@
 			elementtype LISTBOX_TEXT
 			feeder FEEDER_ITEMS
 			flexcolumns
-			columns 1 0 128 16
+			columns 1 0 128 32
 			textalign ITEM_ALIGN_LEFT
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .82 .86 .90 1
@@ -909,7 +909,7 @@
 			elementtype LISTBOX_TEXT
 			feeder FEEDER_WEAPINFO
 			flexcolumns
-			columns 1 0 374 12
+			columns 1 0 374 100
 			textalign ITEM_ALIGN_LEFT
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .82 .86 .90 1
@@ -974,7 +974,7 @@
 			elementtype LISTBOX_TEXT
 			feeder FEEDER_ALLMAPS
 			flexcolumns
-			columns 1 0 148 17
+			columns 1 0 148 48
 			textalign ITEM_ALIGN_LEFT
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .82 .86 .90 1
@@ -988,7 +988,7 @@
 		}
 		itemDef {
 			name "ig_help_maps_name"
-			rect 92 -113 376 22
+			rect 92 -101 376 22
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw UI_ALLMAPS_SELECTION
@@ -996,7 +996,7 @@
 			textscale 0.32
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
-			textaligny 17
+			textaligny 0
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .93 .90 .84 1
 		}
@@ -1045,7 +1045,7 @@
 			elementtype LISTBOX_TEXT
 			feeder FEEDER_MAPBLURB
 			flexcolumns
-			columns 1 0 354 12
+			columns 1 0 354 100
 			textalign ITEM_ALIGN_LEFT
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .82 .86 .90 1
