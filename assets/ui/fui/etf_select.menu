@@ -819,8 +819,8 @@
 		smallFont "fonts/veramobd" 20
 		bigFont "fonts/veramobd" 32
 
-		onOpen { setCvar ui_class_details "0" ; setfocus cs_accept }
-		onClose { setCvar ui_class_details "0" ; setmenufocus ingame }
+		onOpen { setfocus cs_accept }
+		onClose { setmenufocus ingame }
 		onESC { close tab_chooseclass }
 		onKey 49 { setCvar hud_chosenClass "0"; resetFeederScroll cs_details_info; }
 		onKey 50 { setCvar hud_chosenClass "1"; resetFeederScroll cs_details_info; }
@@ -833,8 +833,6 @@
 		onKey 57 { setCvar hud_chosenClass "8"; resetFeederScroll cs_details_info; }
 		onKey 48 { setCvar hud_chosenClass "9"; resetFeederScroll cs_details_info; }
 		onKey 32 { uiScript acceptClass; }
-		onKey 68 { conditionalScript ui_class_details 3 ( "setCvar ui_class_details 0 ; setfocus cs_accept" ) ( "setCvar ui_class_details 1 ; setfocus cs_details_hide" ) 1 }
-		onKey 100 { conditionalScript ui_class_details 3 ( "setCvar ui_class_details 0 ; setfocus cs_accept" ) ( "setCvar ui_class_details 1 ; setfocus cs_details_hide" ) 1 }
 
 		itemDef {
 			name "class_dim"
@@ -848,20 +846,6 @@
 		}
 		itemDef {
 			name "class_panel"
-			rect 0 0 580 342
-			layout center middle
-			visible MENU_TRUE
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			backcolor 0.043 0.055 0.071 0.95
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.24 0.3 0.36 0.55
-			decoration
-			cvarTest "ui_class_details"
-			hideCvar { "1" }
-		}
-		itemDef {
-			name "class_panel_expanded"
 			rect 0 20 600 400
 			layout center middle
 			visible MENU_TRUE
@@ -871,12 +855,10 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.24 0.3 0.36 0.55
 			decoration
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "class_title"
-			rect -64 -144 420 20
+			rect -74 -150 420 20
 			layout center middle
 			visible MENU_TRUE
 			text "CHOOSE A CLASS"
@@ -890,7 +872,7 @@
 		}
 		itemDef {
 			name "class_close"
-			rect 250 -146 52 20
+			rect 258 -150 52 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -915,7 +897,7 @@
 		}
 		itemDef {
 			name "class_preview_frame"
-			rect 149 -28 250 188
+			rect -24 -34 132 180
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -924,31 +906,27 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			decoration
-			cvarTest "ui_class_details"
-			hideCvar { "1" }
 		}
 		itemDef {
 			name "class_preview"
-			rect 149 -28 242 180
+			rect -24 -34 124 172
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			decoration
 			ownerdraw UI_CLASS_MODEL
-			cvarTest "ui_class_details"
-			hideCvar { "1" }
 		}
 		itemDef {
 			name "cs_accept"
-			rect 106 96 164 28
+			rect -24 80 132 28
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
 			text "ACCEPT CLASS"
 			textalign ITEM_ALIGN_CENTER
-			textalignx 82
+			textalignx 66
 			textaligny 18
-			textscale .22
+			textscale .18
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.85
@@ -962,71 +940,24 @@
 			mouseEnter { setitemcolor cs_accept forecolor .93 .90 .84 1 ; setitemcolor cs_accept backcolor .77 .23 .20 .28 ; setitemcolor cs_accept bordercolor .77 .23 .20 .75 ; }
 			mouseExit { setitemcolor cs_accept forecolor .82 .86 .90 1 ; setitemcolor cs_accept backcolor .055 .070 .090 .85 ; setitemcolor cs_accept bordercolor .20 .26 .32 .55 ; }
 			leaveFocus { setitemcolor cs_accept forecolor .82 .86 .90 1 ; setitemcolor cs_accept backcolor .055 .070 .090 .85 ; setitemcolor cs_accept bordercolor .20 .26 .32 .55 ; }
-			cvarTest "ui_class_details"
-			hideCvar { "1" }
-		}
-		itemDef {
-			name "cs_details_open"
-			rect 234 96 80 28
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_BUTTON
-			text "DETAILS"
-			textalign ITEM_ALIGN_CENTER
-			textalignx 40
-			textaligny 18
-			textscale 0.17
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			tooltip "Show class loadout, stats and abilities"
-			noPulseOnFocus
-			action { setCvar ui_class_details 1 ; setfocus cs_details_hide }
-			onFocus { setitemcolor cs_details_open forecolor .93 .90 .84 1 ; setitemcolor cs_details_open backcolor .77 .23 .20 .28 ; setitemcolor cs_details_open bordercolor .77 .23 .20 .75 ; }
-			mouseEnter { setitemcolor cs_details_open forecolor .93 .90 .84 1 ; setitemcolor cs_details_open backcolor .77 .23 .20 .28 ; setitemcolor cs_details_open bordercolor .77 .23 .20 .75 ; }
-			mouseExit { setitemcolor cs_details_open forecolor .82 .86 .90 1 ; setitemcolor cs_details_open backcolor .055 .070 .090 .85 ; setitemcolor cs_details_open bordercolor .20 .26 .32 .55 ; }
-			leaveFocus { setitemcolor cs_details_open forecolor .82 .86 .90 1 ; setitemcolor cs_details_open backcolor .055 .070 .090 .85 ; setitemcolor cs_details_open bordercolor .20 .26 .32 .55 ; }
-			cvarTest "ui_class_details"
-			showCvar { "0" }
 		}
 		itemDef {
 			name "class_hint"
-			rect 0 150 540 12
+			rect -121 176 326 12
 			layout center middle
 			visible MENU_TRUE
-			text "1-9 / 0  SELECT CLASS      SPACE  ACCEPT      D  DETAILS"
+			text "1-9 / 0  SELECT CLASS      SPACE  ACCEPT"
 			textalign ITEM_ALIGN_CENTER
-			textalignx 270
+			textalignx 163
 			textaligny 10
 			textscale .16
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor 0.38 0.43 0.49 1
 			decoration
-			cvarTest "ui_class_details"
-			hideCvar { "1" }
-		}
-		itemDef {
-			name "cs_details_title"
-			rect 149 -144 250 20
-			layout center middle
-			visible MENU_TRUE
-			ownerdraw UI_CLASS_TITLE
-			textscale .30
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 16
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor .93 .90 .84 1
-			decoration
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_hdr_loadout"
-			rect 149 -104.5 250 11
+			rect 168 -126.5 232 11
 			layout center middle
 			visible MENU_TRUE
 			text "LOADOUT"
@@ -1037,12 +968,10 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .52 .57 .63 1
 			decoration
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_inventory"
-			rect 149 -66 250 64
+			rect 168 -86 232 64
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw UI_CLASS_INVENTORY
@@ -1053,12 +982,10 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .82 .86 .90 1
 			decoration
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_hdr_stats"
-			rect 149 -22.5 250 11
+			rect 168 -42.5 232 11
 			layout center middle
 			visible MENU_TRUE
 			text "BASE STATS"
@@ -1069,12 +996,10 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .52 .57 .63 1
 			decoration
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_lbl_health"
-			rect 49 -8.5 50 11
+			rect 77 -29.5 50 11
 			layout center middle
 			visible MENU_TRUE
 			text "HEALTH"
@@ -1085,12 +1010,10 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .52 .57 .63 1
 			decoration
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_health_0"
-			rect 87 -8.5 14 9
+			rect 115 -29.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_HEALTH
@@ -1098,12 +1021,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_health_1"
-			rect 103 -8.5 14 9
+			rect 131 -29.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_HEALTH
@@ -1111,12 +1032,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_health_2"
-			rect 119 -8.5 14 9
+			rect 147 -29.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_HEALTH
@@ -1124,12 +1043,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_health_3"
-			rect 135 -8.5 14 9
+			rect 163 -29.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_HEALTH
@@ -1137,12 +1054,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_health_4"
-			rect 151 -8.5 14 9
+			rect 179 -29.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_HEALTH
@@ -1150,12 +1065,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_health_5"
-			rect 167 -8.5 14 9
+			rect 195 -29.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_HEALTH
@@ -1163,12 +1076,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_health_6"
-			rect 183 -8.5 14 9
+			rect 211 -29.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_HEALTH
@@ -1176,12 +1087,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_health_7"
-			rect 199 -8.5 14 9
+			rect 227 -29.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_HEALTH
@@ -1189,12 +1098,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_health_8"
-			rect 215 -8.5 14 9
+			rect 243 -29.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_HEALTH
@@ -1202,12 +1109,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_health_9"
-			rect 231 -8.5 14 9
+			rect 259 -29.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_HEALTH
@@ -1215,12 +1120,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_lbl_armour"
-			rect 49 11.5 50 11
+			rect 77 -12.5 50 11
 			layout center middle
 			visible MENU_TRUE
 			text "ARMOUR"
@@ -1231,12 +1134,10 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .52 .57 .63 1
 			decoration
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_armour_0"
-			rect 87 11.5 14 9
+			rect 115 -12.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_ARMOUR
@@ -1244,12 +1145,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_armour_1"
-			rect 103 11.5 14 9
+			rect 131 -12.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_ARMOUR
@@ -1257,12 +1156,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_armour_2"
-			rect 119 11.5 14 9
+			rect 147 -12.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_ARMOUR
@@ -1270,12 +1167,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_armour_3"
-			rect 135 11.5 14 9
+			rect 163 -12.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_ARMOUR
@@ -1283,12 +1178,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_armour_4"
-			rect 151 11.5 14 9
+			rect 179 -12.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_ARMOUR
@@ -1296,12 +1189,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_armour_5"
-			rect 167 11.5 14 9
+			rect 195 -12.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_ARMOUR
@@ -1309,12 +1200,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_armour_6"
-			rect 183 11.5 14 9
+			rect 211 -12.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_ARMOUR
@@ -1322,12 +1211,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_armour_7"
-			rect 199 11.5 14 9
+			rect 227 -12.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_ARMOUR
@@ -1335,12 +1222,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_armour_8"
-			rect 215 11.5 14 9
+			rect 243 -12.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_ARMOUR
@@ -1348,12 +1233,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_armour_9"
-			rect 231 11.5 14 9
+			rect 259 -12.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_ARMOUR
@@ -1361,12 +1244,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_lbl_speed"
-			rect 49 31.5 50 11
+			rect 77 4.5 50 11
 			layout center middle
 			visible MENU_TRUE
 			text "SPEED"
@@ -1377,12 +1258,10 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .52 .57 .63 1
 			decoration
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_speed_0"
-			rect 87 31.5 14 9
+			rect 115 4.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_SPEED
@@ -1390,12 +1269,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_speed_1"
-			rect 103 31.5 14 9
+			rect 131 4.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_SPEED
@@ -1403,12 +1280,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_speed_2"
-			rect 119 31.5 14 9
+			rect 147 4.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_SPEED
@@ -1416,12 +1291,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_speed_3"
-			rect 135 31.5 14 9
+			rect 163 4.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_SPEED
@@ -1429,12 +1302,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_speed_4"
-			rect 151 31.5 14 9
+			rect 179 4.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_SPEED
@@ -1442,12 +1313,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_speed_5"
-			rect 167 31.5 14 9
+			rect 195 4.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_SPEED
@@ -1455,12 +1324,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_speed_6"
-			rect 183 31.5 14 9
+			rect 211 4.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_SPEED
@@ -1468,12 +1335,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_speed_7"
-			rect 199 31.5 14 9
+			rect 227 4.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_SPEED
@@ -1481,12 +1346,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_speed_8"
-			rect 215 31.5 14 9
+			rect 243 4.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_SPEED
@@ -1494,12 +1357,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_stat_speed_9"
-			rect 231 31.5 14 9
+			rect 259 4.5 14 9
 			layout center middle
 			visible MENU_TRUE
 			ownerdraw HUD_CLASS_STAT_SPEED
@@ -1507,12 +1368,10 @@
 			decoration
 			forecolor .82 .86 .90 1
 			backcolor .13 .17 .21 .85
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_hdr_role"
-			rect 149 51.5 250 11
+			rect 168 18.5 232 11
 			layout center middle
 			visible MENU_TRUE
 			text "ROLE & ABILITIES"
@@ -1523,22 +1382,20 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .52 .57 .63 1
 			decoration
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "cs_details_info"
-			rect 149 130 250 144
+			rect 168 118 232 182
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_LISTBOX
-			elementheight 11
-			textscale .17
+			elementheight 10
+			textscale .16
 			textaligny -2.5
 			elementtype LISTBOX_TEXT
 			feeder FEEDER_CLASSINFO
 			flexcolumns
-			columns 1 0 230 100
+			columns 1 0 216 100
 			textalign ITEM_ALIGN_LEFT
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .82 .86 .90 1
@@ -1548,83 +1405,11 @@
 			border WINDOW_BORDER_FULL
 			bordercolor .20 .26 .32 .55
 			notselectable
-			cvarTest "ui_class_details"
-			showCvar { "1" }
-		}
-		itemDef {
-			name "cs_exp_accept"
-			rect -193 160 162 28
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_BUTTON
-			text "ACCEPT CLASS"
-			textalign ITEM_ALIGN_CENTER
-			textalignx 81
-			textaligny 18
-			textscale 0.2
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			tooltip "Play with this class"
-			noPulseOnFocus
-			action { uiScript acceptClass }
-			onFocus { setitemcolor cs_exp_accept forecolor .93 .90 .84 1 ; setitemcolor cs_exp_accept backcolor .77 .23 .20 .28 ; setitemcolor cs_exp_accept bordercolor .77 .23 .20 .75 ; }
-			mouseEnter { setitemcolor cs_exp_accept forecolor .93 .90 .84 1 ; setitemcolor cs_exp_accept backcolor .77 .23 .20 .28 ; setitemcolor cs_exp_accept bordercolor .77 .23 .20 .75 ; }
-			mouseExit { setitemcolor cs_exp_accept forecolor .82 .86 .90 1 ; setitemcolor cs_exp_accept backcolor .055 .070 .090 .85 ; setitemcolor cs_exp_accept bordercolor .20 .26 .32 .55 ; }
-			leaveFocus { setitemcolor cs_exp_accept forecolor .82 .86 .90 1 ; setitemcolor cs_exp_accept backcolor .055 .070 .090 .85 ; setitemcolor cs_exp_accept bordercolor .20 .26 .32 .55 ; }
-			cvarTest "ui_class_details"
-			showCvar { "1" }
-		}
-		itemDef {
-			name "cs_details_hide"
-			rect -50 160 112 28
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_BUTTON
-			text "HIDE DETAILS"
-			textalign ITEM_ALIGN_CENTER
-			textalignx 56
-			textaligny 18
-			textscale 0.17
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			tooltip "Hide class details"
-			noPulseOnFocus
-			action { setCvar ui_class_details 0 ; setfocus cs_accept }
-			onFocus { setitemcolor cs_details_hide forecolor .93 .90 .84 1 ; setitemcolor cs_details_hide backcolor .77 .23 .20 .28 ; setitemcolor cs_details_hide bordercolor .77 .23 .20 .75 ; }
-			mouseEnter { setitemcolor cs_details_hide forecolor .93 .90 .84 1 ; setitemcolor cs_details_hide backcolor .77 .23 .20 .28 ; setitemcolor cs_details_hide bordercolor .77 .23 .20 .75 ; }
-			mouseExit { setitemcolor cs_details_hide forecolor .82 .86 .90 1 ; setitemcolor cs_details_hide backcolor .055 .070 .090 .85 ; setitemcolor cs_details_hide bordercolor .20 .26 .32 .55 ; }
-			leaveFocus { setitemcolor cs_details_hide forecolor .82 .86 .90 1 ; setitemcolor cs_details_hide backcolor .055 .070 .090 .85 ; setitemcolor cs_details_hide bordercolor .20 .26 .32 .55 ; }
-			cvarTest "ui_class_details"
-			showCvar { "1" }
-		}
-		itemDef {
-			name "cs_exp_hint"
-			rect -134 190 280 12
-			layout center middle
-			visible MENU_TRUE
-			text "1-9 / 0  CLASS      SPACE  ACCEPT      D  HIDE"
-			textalign ITEM_ALIGN_CENTER
-			textalignx 140
-			textaligny 10
-			textscale .15
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor .38 .43 .49 1
-			decoration
-			cvarTest "ui_class_details"
-			showCvar { "1" }
 		}
 		itemDef {
 			name "class_bg_0"
 			group class_row_0
-			rect -134 -110 280 24
+			rect -192 -90 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -1636,7 +1421,7 @@
 		}
 		itemDef {
 			name "class_active_bg_0"
-			rect -134 -110 280 24
+			rect -192 -90 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -1650,7 +1435,7 @@
 		}
 		itemDef {
 			name "class_sel_0"
-			rect -271 -110 4 22
+			rect -281 -90 4 22
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -1663,7 +1448,7 @@
 		itemDef {
 			name "class_label_0"
 			group class_row_0
-			rect -134 -110 280 24
+			rect -192 -90 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -1679,7 +1464,7 @@
 		itemDef {
 			name "class_count_0"
 			group class_row_0
-			rect -21 -110 54 24
+			rect -127 -90 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -1694,7 +1479,7 @@
 		}
 		itemDef {
 			name "class_active_label_0"
-			rect -134 -110 280 24
+			rect -192 -90 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -1711,7 +1496,7 @@
 		}
 		itemDef {
 			name "class_active_count_0"
-			rect -21 -110 54 24
+			rect -127 -90 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -1728,7 +1513,7 @@
 		}
 		itemDef {
 			name "class_btn_0"
-			rect -134 -110 280 24
+			rect -192 -90 184 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -1746,7 +1531,7 @@
 		itemDef {
 			name "class_bg_1"
 			group class_row_1
-			rect -134 -84 280 24
+			rect -192 -64 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -1758,7 +1543,7 @@
 		}
 		itemDef {
 			name "class_active_bg_1"
-			rect -134 -84 280 24
+			rect -192 -64 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -1772,7 +1557,7 @@
 		}
 		itemDef {
 			name "class_sel_1"
-			rect -271 -84 4 22
+			rect -281 -64 4 22
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -1785,7 +1570,7 @@
 		itemDef {
 			name "class_label_1"
 			group class_row_1
-			rect -134 -84 280 24
+			rect -192 -64 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -1801,7 +1586,7 @@
 		itemDef {
 			name "class_count_1"
 			group class_row_1
-			rect -21 -84 54 24
+			rect -127 -64 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -1816,7 +1601,7 @@
 		}
 		itemDef {
 			name "class_active_label_1"
-			rect -134 -84 280 24
+			rect -192 -64 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -1833,7 +1618,7 @@
 		}
 		itemDef {
 			name "class_active_count_1"
-			rect -21 -84 54 24
+			rect -127 -64 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -1850,7 +1635,7 @@
 		}
 		itemDef {
 			name "class_btn_1"
-			rect -134 -84 280 24
+			rect -192 -64 184 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -1868,7 +1653,7 @@
 		itemDef {
 			name "class_bg_2"
 			group class_row_2
-			rect -134 -58 280 24
+			rect -192 -38 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -1880,7 +1665,7 @@
 		}
 		itemDef {
 			name "class_active_bg_2"
-			rect -134 -58 280 24
+			rect -192 -38 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -1894,7 +1679,7 @@
 		}
 		itemDef {
 			name "class_sel_2"
-			rect -271 -58 4 22
+			rect -281 -38 4 22
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -1907,7 +1692,7 @@
 		itemDef {
 			name "class_label_2"
 			group class_row_2
-			rect -134 -58 280 24
+			rect -192 -38 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -1923,7 +1708,7 @@
 		itemDef {
 			name "class_count_2"
 			group class_row_2
-			rect -21 -58 54 24
+			rect -127 -38 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -1938,7 +1723,7 @@
 		}
 		itemDef {
 			name "class_active_label_2"
-			rect -134 -58 280 24
+			rect -192 -38 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -1955,7 +1740,7 @@
 		}
 		itemDef {
 			name "class_active_count_2"
-			rect -21 -58 54 24
+			rect -127 -38 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -1972,7 +1757,7 @@
 		}
 		itemDef {
 			name "class_btn_2"
-			rect -134 -58 280 24
+			rect -192 -38 184 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -1990,7 +1775,7 @@
 		itemDef {
 			name "class_bg_3"
 			group class_row_3
-			rect -134 -32 280 24
+			rect -192 -12 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2002,7 +1787,7 @@
 		}
 		itemDef {
 			name "class_active_bg_3"
-			rect -134 -32 280 24
+			rect -192 -12 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2016,7 +1801,7 @@
 		}
 		itemDef {
 			name "class_sel_3"
-			rect -271 -32 4 22
+			rect -281 -12 4 22
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2029,7 +1814,7 @@
 		itemDef {
 			name "class_label_3"
 			group class_row_3
-			rect -134 -32 280 24
+			rect -192 -12 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2045,7 +1830,7 @@
 		itemDef {
 			name "class_count_3"
 			group class_row_3
-			rect -21 -32 54 24
+			rect -127 -12 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2060,7 +1845,7 @@
 		}
 		itemDef {
 			name "class_active_label_3"
-			rect -134 -32 280 24
+			rect -192 -12 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2077,7 +1862,7 @@
 		}
 		itemDef {
 			name "class_active_count_3"
-			rect -21 -32 54 24
+			rect -127 -12 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2094,7 +1879,7 @@
 		}
 		itemDef {
 			name "class_btn_3"
-			rect -134 -32 280 24
+			rect -192 -12 184 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -2112,7 +1897,7 @@
 		itemDef {
 			name "class_bg_4"
 			group class_row_4
-			rect -134 -6 280 24
+			rect -192 14 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2124,7 +1909,7 @@
 		}
 		itemDef {
 			name "class_active_bg_4"
-			rect -134 -6 280 24
+			rect -192 14 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2138,7 +1923,7 @@
 		}
 		itemDef {
 			name "class_sel_4"
-			rect -271 -6 4 22
+			rect -281 14 4 22
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2151,7 +1936,7 @@
 		itemDef {
 			name "class_label_4"
 			group class_row_4
-			rect -134 -6 280 24
+			rect -192 14 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2167,7 +1952,7 @@
 		itemDef {
 			name "class_count_4"
 			group class_row_4
-			rect -21 -6 54 24
+			rect -127 14 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2182,7 +1967,7 @@
 		}
 		itemDef {
 			name "class_active_label_4"
-			rect -134 -6 280 24
+			rect -192 14 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2199,7 +1984,7 @@
 		}
 		itemDef {
 			name "class_active_count_4"
-			rect -21 -6 54 24
+			rect -127 14 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2216,7 +2001,7 @@
 		}
 		itemDef {
 			name "class_btn_4"
-			rect -134 -6 280 24
+			rect -192 14 184 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -2234,7 +2019,7 @@
 		itemDef {
 			name "class_bg_5"
 			group class_row_5
-			rect -134 20 280 24
+			rect -192 40 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2246,7 +2031,7 @@
 		}
 		itemDef {
 			name "class_active_bg_5"
-			rect -134 20 280 24
+			rect -192 40 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2260,7 +2045,7 @@
 		}
 		itemDef {
 			name "class_sel_5"
-			rect -271 20 4 22
+			rect -281 40 4 22
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2273,7 +2058,7 @@
 		itemDef {
 			name "class_label_5"
 			group class_row_5
-			rect -134 20 280 24
+			rect -192 40 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2289,7 +2074,7 @@
 		itemDef {
 			name "class_count_5"
 			group class_row_5
-			rect -21 20 54 24
+			rect -127 40 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2304,7 +2089,7 @@
 		}
 		itemDef {
 			name "class_active_label_5"
-			rect -134 20 280 24
+			rect -192 40 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2321,7 +2106,7 @@
 		}
 		itemDef {
 			name "class_active_count_5"
-			rect -21 20 54 24
+			rect -127 40 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2338,7 +2123,7 @@
 		}
 		itemDef {
 			name "class_btn_5"
-			rect -134 20 280 24
+			rect -192 40 184 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -2356,7 +2141,7 @@
 		itemDef {
 			name "class_bg_6"
 			group class_row_6
-			rect -134 46 280 24
+			rect -192 66 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2368,7 +2153,7 @@
 		}
 		itemDef {
 			name "class_active_bg_6"
-			rect -134 46 280 24
+			rect -192 66 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2382,7 +2167,7 @@
 		}
 		itemDef {
 			name "class_sel_6"
-			rect -271 46 4 22
+			rect -281 66 4 22
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2395,7 +2180,7 @@
 		itemDef {
 			name "class_label_6"
 			group class_row_6
-			rect -134 46 280 24
+			rect -192 66 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2411,7 +2196,7 @@
 		itemDef {
 			name "class_count_6"
 			group class_row_6
-			rect -21 46 54 24
+			rect -127 66 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2426,7 +2211,7 @@
 		}
 		itemDef {
 			name "class_active_label_6"
-			rect -134 46 280 24
+			rect -192 66 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2443,7 +2228,7 @@
 		}
 		itemDef {
 			name "class_active_count_6"
-			rect -21 46 54 24
+			rect -127 66 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2460,7 +2245,7 @@
 		}
 		itemDef {
 			name "class_btn_6"
-			rect -134 46 280 24
+			rect -192 66 184 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -2478,7 +2263,7 @@
 		itemDef {
 			name "class_bg_7"
 			group class_row_7
-			rect -134 72 280 24
+			rect -192 92 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2490,7 +2275,7 @@
 		}
 		itemDef {
 			name "class_active_bg_7"
-			rect -134 72 280 24
+			rect -192 92 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2504,7 +2289,7 @@
 		}
 		itemDef {
 			name "class_sel_7"
-			rect -271 72 4 22
+			rect -281 92 4 22
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2517,7 +2302,7 @@
 		itemDef {
 			name "class_label_7"
 			group class_row_7
-			rect -134 72 280 24
+			rect -192 92 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2533,7 +2318,7 @@
 		itemDef {
 			name "class_count_7"
 			group class_row_7
-			rect -21 72 54 24
+			rect -127 92 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2548,7 +2333,7 @@
 		}
 		itemDef {
 			name "class_active_label_7"
-			rect -134 72 280 24
+			rect -192 92 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2565,7 +2350,7 @@
 		}
 		itemDef {
 			name "class_active_count_7"
-			rect -21 72 54 24
+			rect -127 92 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2582,7 +2367,7 @@
 		}
 		itemDef {
 			name "class_btn_7"
-			rect -134 72 280 24
+			rect -192 92 184 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -2600,7 +2385,7 @@
 		itemDef {
 			name "class_bg_8"
 			group class_row_8
-			rect -134 98 280 24
+			rect -192 118 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2612,7 +2397,7 @@
 		}
 		itemDef {
 			name "class_active_bg_8"
-			rect -134 98 280 24
+			rect -192 118 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2626,7 +2411,7 @@
 		}
 		itemDef {
 			name "class_sel_8"
-			rect -271 98 4 22
+			rect -281 118 4 22
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2639,7 +2424,7 @@
 		itemDef {
 			name "class_label_8"
 			group class_row_8
-			rect -134 98 280 24
+			rect -192 118 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2655,7 +2440,7 @@
 		itemDef {
 			name "class_count_8"
 			group class_row_8
-			rect -21 98 54 24
+			rect -127 118 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2670,7 +2455,7 @@
 		}
 		itemDef {
 			name "class_active_label_8"
-			rect -134 98 280 24
+			rect -192 118 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2687,7 +2472,7 @@
 		}
 		itemDef {
 			name "class_active_count_8"
-			rect -21 98 54 24
+			rect -127 118 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2704,7 +2489,7 @@
 		}
 		itemDef {
 			name "class_btn_8"
-			rect -134 98 280 24
+			rect -192 118 184 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -2722,7 +2507,7 @@
 		itemDef {
 			name "class_bg_9"
 			group class_row_9
-			rect -134 124 280 24
+			rect -192 144 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2734,7 +2519,7 @@
 		}
 		itemDef {
 			name "class_active_bg_9"
-			rect -134 124 280 24
+			rect -192 144 184 24
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2748,7 +2533,7 @@
 		}
 		itemDef {
 			name "class_sel_9"
-			rect -271 124 4 22
+			rect -281 144 4 22
 			layout center middle
 			visible MENU_TRUE
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2761,7 +2546,7 @@
 		itemDef {
 			name "class_label_9"
 			group class_row_9
-			rect -134 124 280 24
+			rect -192 144 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2777,7 +2562,7 @@
 		itemDef {
 			name "class_count_9"
 			group class_row_9
-			rect -21 124 54 24
+			rect -127 144 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2792,7 +2577,7 @@
 		}
 		itemDef {
 			name "class_active_label_9"
-			rect -134 124 280 24
+			rect -192 144 184 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2809,7 +2594,7 @@
 		}
 		itemDef {
 			name "class_active_count_9"
-			rect -21 124 54 24
+			rect -127 144 54 24
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_RIGHT
@@ -2826,7 +2611,7 @@
 		}
 		itemDef {
 			name "class_btn_9"
-			rect -134 124 280 24
+			rect -192 144 184 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
