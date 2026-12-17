@@ -69,7 +69,7 @@
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "ui_name"
 			maxchars 35
-			maxPaintChars 25
+			maxPaintChars 35
 			tooltip "The name you are playing as"
 			onFocus { setitemcolor namefield bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor namefield bordercolor .77 .23 .20 .80 ; }
@@ -1947,6 +1947,8 @@
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_EDITFIELD
+			maxchars 4
+			maxPaintChars 4
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
@@ -2200,6 +2202,8 @@
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_EDITFIELD
+			maxchars 6
+			maxPaintChars 6
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6

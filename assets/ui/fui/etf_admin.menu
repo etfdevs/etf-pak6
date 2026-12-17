@@ -130,6 +130,7 @@
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_adminmatchwarmup"
 			maxchars 10
+			maxPaintChars 10
 			onFocus { setitemcolor adminMatchWarmup bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor adminMatchWarmup bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor adminMatchWarmup bordercolor .28 .34 .40 .65 ; }
@@ -207,6 +208,7 @@
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_admintimelimit"
 			maxchars 10
+			maxPaintChars 10
 			onFocus { setitemcolor adminMatchTimelimit bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor adminMatchTimelimit bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor adminMatchTimelimit bordercolor .28 .34 .40 .65 ; }
@@ -404,7 +406,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_rconpassword"
-			maxchars 15
+			maxchars 63
+			maxPaintChars 63
 			onFocus { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor rconEntry bordercolor .28 .34 .40 .65 ; }
@@ -452,7 +455,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_adminpassword"
-			maxchars 15
+			maxchars 63
+			maxPaintChars 63
 			onFocus { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor adminEntry bordercolor .28 .34 .40 .65 ; }
@@ -648,6 +652,7 @@
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_botmin"
 			maxchars 3
+			maxPaintChars 3
 			onFocus { setitemcolor botmin bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor botmin bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor botmin bordercolor .28 .34 .40 .65 ; }
@@ -686,6 +691,7 @@
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_botmax"
 			maxchars 3
+			maxPaintChars 3
 			onFocus { setitemcolor botmax bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor botmax bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor botmax bordercolor .28 .34 .40 .65 ; }
@@ -762,8 +768,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_addbotname"
-			maxchars 25
-			maxPaintChars 24
+			maxchars 35
+			maxPaintChars 35
 			onFocus { setitemcolor addbotname bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor addbotname bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor addbotname bordercolor .28 .34 .40 .65 ; }
@@ -892,8 +898,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_botname"
-			maxchars 25
-			maxPaintChars 24
+			maxchars 35
+			maxPaintChars 35
 			onFocus { setitemcolor botname bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor botname bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor botname bordercolor .28 .34 .40 .65 ; }
@@ -970,7 +976,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_rconpassword"
-			maxchars 15
+			maxchars 63
+			maxPaintChars 63
 			onFocus { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor rconEntry bordercolor .28 .34 .40 .65 ; }
@@ -1018,7 +1025,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_adminpassword"
-			maxchars 15
+			maxchars 63
+			maxPaintChars 63
 			onFocus { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor adminEntry bordercolor .28 .34 .40 .65 ; }
@@ -1495,6 +1503,7 @@
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_adminbantime"
 			maxchars 3
+			maxPaintChars 3
 			onFocus { setitemcolor adminBanTimeEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor adminBanTimeEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor adminBanTimeEntry bordercolor .28 .34 .40 .65 ; }
@@ -1571,8 +1580,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_adminbanmsg"
-			maxchars 50
-			maxPaintChars 20
+			maxchars 120
+			maxPaintChars 120
 			onFocus { setitemcolor adminBanMsgEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor adminBanMsgEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor adminBanMsgEntry bordercolor .28 .34 .40 .65 ; }
@@ -1674,7 +1683,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_adminmap"
-			maxchars 15
+			maxchars 63
+			maxPaintChars 63
 			onFocus { setitemcolor adminMapEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor adminMapEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor adminMapEntry bordercolor .28 .34 .40 .65 ; }
@@ -1713,6 +1723,7 @@
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_admingameindex"
 			maxchars 3
+			maxPaintChars 3
 			onFocus { setitemcolor adminGameIndexEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor adminGameIndexEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor adminGameIndexEntry bordercolor .28 .34 .40 .65 ; }
@@ -1775,6 +1786,7 @@
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_admintimelimit"
 			maxchars 5
+			maxPaintChars 5
 			onFocus { setitemcolor adminTimelimitEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor adminTimelimitEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor adminTimelimitEntry bordercolor .28 .34 .40 .65 ; }
@@ -1951,7 +1963,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_rconpassword"
-			maxchars 15
+			maxchars 63
+			maxPaintChars 63
 			onFocus { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor rconEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor rconEntry bordercolor .28 .34 .40 .65 ; }
@@ -1999,7 +2012,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_adminpassword"
-			maxchars 15
+			maxchars 63
+			maxPaintChars 63
 			onFocus { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor adminEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor adminEntry bordercolor .28 .34 .40 .65 ; }
@@ -2047,8 +2061,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_rconcommand"
-			maxchars 50
-			maxPaintChars 18
+			maxchars 127
+			maxPaintChars 127
 			onFocus { setitemcolor rconCommandEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor rconCommandEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor rconCommandEntry bordercolor .28 .34 .40 .65 ; }

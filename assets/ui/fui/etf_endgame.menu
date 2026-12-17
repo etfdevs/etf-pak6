@@ -416,8 +416,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
 			cvar "hud_uichat"
-			maxchars 50
-			maxPaintChars 20
+			maxchars 150
+			maxPaintChars 150
 			action { uiScript SendUIChat }
 			onFocus { setitemcolor chatEntry bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor chatEntry bordercolor .77 .23 .20 .80 ; }
