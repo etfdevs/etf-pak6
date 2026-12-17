@@ -391,7 +391,7 @@
 			rect -79 66 170 24
 			layout center middle
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
@@ -439,7 +439,7 @@
 			rect -79 96 170 24
 			layout center middle
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
@@ -467,6 +467,31 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			decoration
 			cvar "hud_admin_auth"
+		}
+		itemDef {
+			name "match_show_password"
+			rect -140 130 130 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SHOW PASSWORDS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 65
+			textaligny 16.67
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Reveal password fields for 2 seconds"
+			noPulseOnFocus
+			action { showpassword }
+			onFocus { setitemcolor match_show_password forecolor .93 .90 .84 1 ; setitemcolor match_show_password backcolor .77 .23 .20 .28 ; setitemcolor match_show_password bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor match_show_password forecolor .93 .90 .84 1 ; setitemcolor match_show_password backcolor .77 .23 .20 .28 ; setitemcolor match_show_password bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor match_show_password forecolor 0.82 0.86 0.9 1 ; setitemcolor match_show_password backcolor 0.055 0.07 0.09 0.85 ; setitemcolor match_show_password bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor match_show_password forecolor 0.82 0.86 0.9 1 ; setitemcolor match_show_password backcolor 0.055 0.07 0.09 0.85 ; setitemcolor match_show_password bordercolor 0.2 0.26 0.32 0.55 ; }
 		}
 		itemDef {
 			name "admin_Auth"
@@ -932,7 +957,7 @@
 			rect -118 126 172 24
 			layout center middle
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
@@ -980,7 +1005,7 @@
 			rect 154 126 172 24
 			layout center middle
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
@@ -1008,6 +1033,31 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			decoration
 			cvar "hud_admin_auth"
+		}
+		itemDef {
+			name "bots_show_password"
+			rect -140 162 130 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SHOW PASSWORDS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 65
+			textaligny 16.67
+			textscale 0.16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Reveal password fields for 2 seconds"
+			noPulseOnFocus
+			action { showpassword }
+			onFocus { setitemcolor bots_show_password forecolor .93 .90 .84 1 ; setitemcolor bots_show_password backcolor .77 .23 .20 .28 ; setitemcolor bots_show_password bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor bots_show_password forecolor .93 .90 .84 1 ; setitemcolor bots_show_password backcolor .77 .23 .20 .28 ; setitemcolor bots_show_password bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor bots_show_password forecolor 0.82 0.86 0.9 1 ; setitemcolor bots_show_password backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bots_show_password bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor bots_show_password forecolor 0.82 0.86 0.9 1 ; setitemcolor bots_show_password backcolor 0.055 0.07 0.09 0.85 ; setitemcolor bots_show_password bordercolor 0.2 0.26 0.32 0.55 ; }
 		}
 		itemDef {
 			name "admin_Auth"
@@ -1888,7 +1938,7 @@
 			rect 22 144 96 24
 			layout center middle
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
@@ -1936,7 +1986,7 @@
 			rect 200 144 96 24
 			layout center middle
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
@@ -2003,6 +2053,31 @@
 			mouseEnter { setitemcolor rconCommandEntry bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor rconCommandEntry bordercolor .28 .34 .40 .65 ; }
 			leaveFocus { setitemcolor rconCommandEntry bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "admin_show_password"
+			rect -180 200 120 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SHOW PASSWORDS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 60
+			textaligny 14.06
+			textscale 0.15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Reveal password fields for 2 seconds"
+			noPulseOnFocus
+			action { showpassword }
+			onFocus { setitemcolor admin_show_password forecolor .93 .90 .84 1 ; setitemcolor admin_show_password backcolor .77 .23 .20 .28 ; setitemcolor admin_show_password bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor admin_show_password forecolor .93 .90 .84 1 ; setitemcolor admin_show_password backcolor .77 .23 .20 .28 ; setitemcolor admin_show_password bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor admin_show_password forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_show_password backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_show_password bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor admin_show_password forecolor 0.82 0.86 0.9 1 ; setitemcolor admin_show_password backcolor 0.055 0.07 0.09 0.85 ; setitemcolor admin_show_password bordercolor 0.2 0.26 0.32 0.55 ; }
 		}
 		itemDef {
 			name "admin_Auth"

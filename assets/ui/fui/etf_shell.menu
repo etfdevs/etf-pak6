@@ -524,6 +524,7 @@
 		ETF_BAR_BUTTON(page_play_browser, play_browser_info, 386, 380, 42, 21, "INFO", "Show server details and player list", uiScript BrowserServerInfo)
 		ETF_BAR_BUTTON(page_play_browser, play_browser_addfav, 432, 380, 42, 21, "+FAV", "Add selected server to favorites", uiScript addFavorite)
 		ETF_BAR_BUTTON(page_play_browser, play_browser_delfav, 478, 380, 42, 21, "-FAV", "Remove selected server from favorites", uiScript deleteFavorite)
+		ETF_BAR_BUTTON(page_play_browser, play_browser_show, 524, 380, 68, 34, "SHOW PW", "Reveal password fields for 2 seconds", showpassword)
 
 		itemDef {
 			group page_play_browser
@@ -567,7 +568,7 @@
 			rect 40 406 160 22
 			layout right top
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			maxchars 32
 			maxPaintChars 18
 			cvar "password"
@@ -706,7 +707,7 @@
 			rect 420 188 40 23
 			layout stretch top
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			maxchars 15
 			maxPaintChars 20
 			cvar "password"
@@ -723,6 +724,35 @@
 			bordercolor .28 .34 .40 .65
 			onFocus { setitemcolor play_quick_pass bordercolor .77 .23 .20 .8 ; }
 			leaveFocus { setitemcolor play_quick_pass bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_quick
+			cvarTest "ui_shell_page"
+			showCvar { page_play_quick }
+			name "play_quick_show"
+			rect 40 214 64 17
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SHOW"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 32
+			textaligny 12
+			textscale .15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+			backcolor .085 .105 .13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Reveal password fields for 2 seconds"
+			noPulseOnFocus
+			action { showpassword }
+			onFocus { setitemcolor play_quick_show forecolor .93 .90 .84 1 ; setitemcolor play_quick_show backcolor .77 .23 .20 .28 ; setitemcolor play_quick_show bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor play_quick_show forecolor .93 .90 .84 1 ; setitemcolor play_quick_show backcolor .77 .23 .20 .28 ; setitemcolor play_quick_show bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor play_quick_show forecolor .80 .84 .88 1 ; setitemcolor play_quick_show backcolor .085 .105 .13 1 ; setitemcolor play_quick_show bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor play_quick_show forecolor .80 .84 .88 1 ; setitemcolor play_quick_show backcolor .085 .105 .13 1 ; setitemcolor play_quick_show bordercolor .28 .34 .40 .65 ; }
 		}
 
 		itemDef {
@@ -897,7 +927,7 @@
 			rect 272 386 40 23
 			layout stretch top
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			maxchars 15
 			maxPaintChars 20
 			cvar "password"
@@ -914,6 +944,35 @@
 			bordercolor .28 .34 .40 .65
 			onFocus { setitemcolor play_find_pass bordercolor .77 .23 .20 .8 ; }
 			leaveFocus { setitemcolor play_find_pass bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_find
+			cvarTest "ui_shell_page"
+			showCvar { page_play_find }
+			name "play_find_show"
+			rect 40 414 64 20
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SHOW"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 32
+			textaligny 14
+			textscale .15
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+			backcolor .085 .105 .13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Reveal password fields for 2 seconds"
+			noPulseOnFocus
+			action { showpassword }
+			onFocus { setitemcolor play_find_show forecolor .93 .90 .84 1 ; setitemcolor play_find_show backcolor .77 .23 .20 .28 ; setitemcolor play_find_show bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor play_find_show forecolor .93 .90 .84 1 ; setitemcolor play_find_show backcolor .77 .23 .20 .28 ; setitemcolor play_find_show bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor play_find_show forecolor .80 .84 .88 1 ; setitemcolor play_find_show backcolor .085 .105 .13 1 ; setitemcolor play_find_show bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor play_find_show forecolor .80 .84 .88 1 ; setitemcolor play_find_show backcolor .085 .105 .13 1 ; setitemcolor play_find_show bordercolor .28 .34 .40 .65 ; }
 		}
 
 		// Play / Create Game
@@ -1228,7 +1287,7 @@
 			rect 272 328 164 20
 			layout left top
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			maxchars 12
 			maxPaintChars 10
 			cvar "password"
@@ -1255,7 +1314,7 @@
 			rect 442 328 40 20
 			layout stretch top
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			maxchars 12
 			maxPaintChars 10
 			cvar "rconPassword"
@@ -1282,7 +1341,7 @@
 			rect 272 352 164 20
 			layout left top
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			maxchars 12
 			maxPaintChars 10
 			cvar "g_adminPassword"
@@ -1309,7 +1368,7 @@
 			rect 442 352 40 20
 			layout stretch top
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			maxchars 12
 			maxPaintChars 10
 			cvar "g_matchPassword"
@@ -1329,6 +1388,35 @@
 		}
 
 		ETF_PAGE_BUTTON(page_play_create, play_create_start, 380, "START GAME", uiScript StartServer)
+
+		itemDef {
+			group page_play_create
+			cvarTest "ui_shell_page"
+			showCvar { page_play_create }
+			name "play_create_show"
+			rect 40 412 140 20
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SHOW PASSWORDS"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 70
+			textaligny 14
+			textscale .16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+			backcolor .085 .105 .13 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Reveal password fields for 2 seconds"
+			noPulseOnFocus
+			action { showpassword }
+			onFocus { setitemcolor play_create_show forecolor .93 .90 .84 1 ; setitemcolor play_create_show backcolor .77 .23 .20 .28 ; setitemcolor play_create_show bordercolor .77 .23 .20 .75 ; }
+			mouseEnter { setitemcolor play_create_show forecolor .93 .90 .84 1 ; setitemcolor play_create_show backcolor .77 .23 .20 .28 ; setitemcolor play_create_show bordercolor .77 .23 .20 .75 ; }
+			mouseExit { setitemcolor play_create_show forecolor .80 .84 .88 1 ; setitemcolor play_create_show backcolor .085 .105 .13 1 ; setitemcolor play_create_show bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor play_create_show forecolor .80 .84 .88 1 ; setitemcolor play_create_show backcolor .085 .105 .13 1 ; setitemcolor play_create_show bordercolor .28 .34 .40 .65 ; }
+		}
 
 		// ----------------------------------------------------------------
 		// SETUP
@@ -3465,10 +3553,10 @@
 
 		itemDef {
 			name "pword"
-			rect 0 12 432 28
+			rect -40 12 352 28
 			layout center middle
 			visible MENU_TRUE
-			type ITEM_TYPE_EDITFIELD
+			type ITEM_TYPE_PASSWORDFIELD
 			maxchars 32
 			maxPaintChars 24
 			cvar "password"
@@ -3489,6 +3577,32 @@
 			mouseEnter { setitemcolor pword bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor pword bordercolor .28 .34 .40 .65 ; }
 			leaveFocus { setitemcolor pword bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			name "password_show"
+			rect 180 12 72 28
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SHOW"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 36
+			textaligny 19
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .80 .84 .88 1
+			backcolor .10 .13 .16 1
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .30 .36 .42 .65
+			tooltip "Reveal the password for 2 seconds"
+			noPulseOnFocus
+			action { showpassword }
+			onFocus { setitemcolor password_show forecolor .93 .90 .84 1 ; setitemcolor password_show backcolor .16 .20 .25 1 ; }
+			mouseEnter { setitemcolor password_show forecolor .93 .90 .84 1 ; setitemcolor password_show backcolor .16 .20 .25 1 ; }
+			mouseExit { setitemcolor password_show forecolor .80 .84 .88 1 ; setitemcolor password_show backcolor .10 .13 .16 1 ; }
+			leaveFocus { setitemcolor password_show forecolor .80 .84 .88 1 ; setitemcolor password_show backcolor .10 .13 .16 1 ; }
 		}
 
 		itemDef {
