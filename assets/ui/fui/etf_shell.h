@@ -502,7 +502,7 @@ itemDef { \
 		type ITEM_TYPE_LISTBOX \
 		elementheight 16 \
 		textscale .21 \
-		textaligny -3 \
+		textaligny -4 \
 		elementtype LISTBOX_MULTI_CONTROLS \
 		feeder FEEDER \
 		flexcolumns \
