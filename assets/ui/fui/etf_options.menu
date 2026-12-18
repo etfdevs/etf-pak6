@@ -202,12 +202,12 @@
 			leaveFocus { setitemcolor opt_filterobits forecolor .82 .86 .90 1 ; setitemcolor opt_filterobits backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
-			name "opt_classsound"
+			name "opt_oldstylemenus"
 			rect -216 46 128 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
-			text "PLAY CLASS SOUND"
+			text "OLD POPUP MENUS"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 13.47
@@ -215,13 +215,13 @@
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.55
 			style WINDOW_STYLE_FILLED
-			cvar "cg_playClassSound"
-			tooltip "A sound lets you know which class you are playing"
+			cvar "cg_oldSkoolMenu"
+			tooltip "Use the legacy popup menu style"
 			noPulseOnFocus
-			onFocus { setitemcolor opt_classsound forecolor .93 .90 .84 1 ; setitemcolor opt_classsound backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor opt_classsound forecolor .93 .90 .84 1 ; setitemcolor opt_classsound backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor opt_classsound forecolor .82 .86 .90 1 ; setitemcolor opt_classsound backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor opt_classsound forecolor .82 .86 .90 1 ; setitemcolor opt_classsound backcolor .055 .070 .090 .55 ; }
+			onFocus { setitemcolor opt_oldstylemenus forecolor .93 .90 .84 1 ; setitemcolor opt_oldstylemenus backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_oldstylemenus forecolor .93 .90 .84 1 ; setitemcolor opt_oldstylemenus backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_oldstylemenus forecolor .82 .86 .90 1 ; setitemcolor opt_oldstylemenus backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_oldstylemenus forecolor .82 .86 .90 1 ; setitemcolor opt_oldstylemenus backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
 			name "opt_classmodels"
@@ -512,8 +512,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			cvar cg_ScoreSnapshot
-			cvarFloatList { "Off" 0 "TGA" 1 "JPEG" 2 }
-			tooltip "Take an automatic image from the scoreboard at game end"
+			cvarFloatList { "OFF" 0 "TGA" 1 "JPEG" 2 }
+			tooltip "Save an image of the scoreboard at game end"
 			noPulseOnFocus
 			onFocus { setitemcolor opt_snapshot forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_snapshot backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_snapshot bordercolor 0.77 0.23 0.2 0.75 ; }
 			mouseEnter { setitemcolor opt_snapshot forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_snapshot backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_snapshot bordercolor 0.77 0.23 0.2 0.75 ; }
@@ -537,8 +537,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			cvar cg_execClassConfigs
-			cvarFloatList { "Off" 0 "On First Spawn" 1 "On All Spawns" 2 }
-			tooltip "When to run the Class Configs"
+			cvarFloatList { "OFF" 0 "FIRST SPAWN" 1 "ALL SPAWNS" 2 }
+			tooltip "Set when class config files are executed"
 			noPulseOnFocus
 			onFocus { setitemcolor opt_classconfigs forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_classconfigs backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_classconfigs bordercolor 0.77 0.23 0.2 0.75 ; }
 			mouseEnter { setitemcolor opt_classconfigs forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_classconfigs backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_classconfigs bordercolor 0.77 0.23 0.2 0.75 ; }
@@ -547,11 +547,11 @@
 		}
 		itemDef {
 			name "opt_autoreload"
-			rect -146 123 268 22
+			rect -146 119 268 22
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
-			text "WEAPON RELOAD"
+			text "AUTO RELOAD"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
 			textaligny 13.47
@@ -562,8 +562,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			cvar cg_autoreload
-			cvarFloatList { "Never" 0 "Always reload when idle" 1 "Firing empty clip" 2 "As soon as clip is empty" 3 }
-			tooltip "Determines when (or if) your gun reloads"
+			cvarFloatList { "NEVER" 0 "ALWAYS WHEN IDLE" 1 "ON EMPTY CLICK" 2 "WHEN CLIP EMPTIES" 3 }
+			tooltip "Set when your weapon reloads"
 			noPulseOnFocus
 			onFocus { setitemcolor opt_autoreload forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_autoreload backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_autoreload bordercolor 0.77 0.23 0.2 0.75 ; }
 			mouseEnter { setitemcolor opt_autoreload forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_autoreload backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_autoreload bordercolor 0.77 0.23 0.2 0.75 ; }
@@ -572,7 +572,7 @@
 		}
 		itemDef {
 			name "opt_invertmouse"
-			rect 146 123 268 22
+			rect 146 119 268 22
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
@@ -587,7 +587,7 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			cvar m_pitch
-			cvarFloatList { "No" 0.022 "Yes" -0.022 }
+			cvarFloatList { "NO" 0.022 "YES" -0.022 }
 			tooltip "Reverse the up/down direction of your mouse"
 			noPulseOnFocus
 			onFocus { setitemcolor opt_invertmouse forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_invertmouse backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_invertmouse bordercolor 0.77 0.23 0.2 0.75 ; }
@@ -596,8 +596,59 @@
 			leaveFocus { setitemcolor opt_invertmouse forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_invertmouse backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_invertmouse bordercolor 0.2 0.26 0.32 0.55 ; }
 		}
 		itemDef {
+			name "opt_scoreboardsortmode"
+			rect -146 143 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "SCOREBOARD SORT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_scoreboardsortmode
+			cvarFloatList { "TEAM" 0 "NAME" 1 "SCORE" 2 "PING" 3 }
+			tooltip "Default scoreboard sorting mode"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_scoreboardsortmode forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_scoreboardsortmode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_scoreboardsortmode bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor opt_scoreboardsortmode forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_scoreboardsortmode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_scoreboardsortmode bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor opt_scoreboardsortmode forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_scoreboardsortmode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_scoreboardsortmode bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor opt_scoreboardsortmode forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_scoreboardsortmode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_scoreboardsortmode bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "opt_classsound"
+			rect 146 143 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "CLASS SPAWN SOUND"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_playClassSound
+			cvarFloatList { "OFF" 0 "DEFAULT VOICE" 1 "ALTERNATE VOICE" 2 }
+			tooltip "Play a class voice when you spawn as a new class"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_classsound forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_classsound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_classsound bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor opt_classsound forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_classsound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_classsound bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor opt_classsound forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_classsound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_classsound bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor opt_classsound forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_classsound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_classsound bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+
+		itemDef {
 			name "opt_grenade_hdr"
-			rect 0 150 560 12
+			rect 0 166 560 12
 			layout center middle
 			visible MENU_TRUE
 			text "GRENADE TIMER"
@@ -610,11 +661,11 @@
 		}
 		itemDef {
 			name "grensound"
-			rect -70 174 420 24
+			rect -70 184 420 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
-			text "GRENADE TIMER"
+			text "TIMER SOUND"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
 			textaligny 14.47
@@ -624,7 +675,7 @@
 			style WINDOW_STYLE_FILLED
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
-			cvar cg_grenadeprimesound
+			cvar cg_grenadePrimeSound
 			cvarStrList { "None"; ""; "Countdown"; "sound/grentimer/grentimer.wav"; "Countdown 2"; "sound/grentimer/grentimer_zzprime2.wav"; "Beep"; "sound/grentimer/grentimer1.wav"; "Beep 2"; "sound/grentimer/grentimer2.wav"; "Loud Beep"; "sound/grentimer/grentimer_deaf.wav"; "BH 1"; "sound/grentimer/grentimer_bh1.wav"; "BH 2"; "sound/grentimer/grentimer_bh2.wav"; "DON 1"; "sound/grentimer/grentimer_don1.wav"; "DON 2"; "sound/grentimer/grentimer_don2.wav"; "ELD 1"; "sound/grentimer/grentimer_eld1.wav"; "EQ 1"; "sound/grentimer/grentimer_eq1.wav"; "EQ 2"; "sound/grentimer/grentimer_eq2.wav"; "EQ 3"; "sound/grentimer/grentimer_eq3.wav"; "EQ 4"; "sound/grentimer/grentimer_eq4.wav"; "GBMH 1"; "sound/grentimer/grentimer_gmbh1.wav"; "GT 1"; "sound/grentimer/grentimer_gt1.wav"; "JM 1"; "sound/grentimer/grentimer_jm1.wav"; "JM 2"; "sound/grentimer/grentimer_jm2.wav"; "JM 3"; "sound/grentimer/grentimer_jm3.wav"; "JM 4"; "sound/grentimer/grentimer_jm4.wav"; "LOL 1"; "sound/grentimer/grentimer_lol1.wav"; "LOL 2"; "sound/grentimer/grentimer_lol2.wav"; "MOV"; "sound/grentimer/grentimer_mov1.wav";"Swiss"; "sound/grentimer/grentimer_swiss.wav" }
 			tooltip "The sound played when a grenade is primed"
 			noPulseOnFocus
@@ -635,7 +686,7 @@
 		}
 		itemDef {
 			name "grentimepreview"
-			rect 164 174 32 32
+			rect 164 184 32 32
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
@@ -787,7 +838,7 @@
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
-			text "PRIMARY TRANSPARENCY"
+			text "PRIMARY ALPHA"
 			textalign ITEM_ALIGN_RIGHT
 			textalignx 0
 			textaligny 12.47
@@ -800,7 +851,7 @@
 			cvarTest "cg_crosshairHealth"
 			disableCvar { "1" }
 			cvarfloat "cg_crosshairAlpha" 1 0 1
-			tooltip "Transparancy level of primary crosshair"
+			tooltip "Transparency level of the primary crosshair"
 			noPulseOnFocus
 			onFocus { setitemcolor xhairprimalpha bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor xhairprimalpha bordercolor .77 .23 .20 .80 ; }
@@ -813,7 +864,7 @@
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
-			text "ALTERNATE TRANSPARENCY"
+			text "ALTERNATE ALPHA"
 			textalign ITEM_ALIGN_RIGHT
 			textalignx 0
 			textaligny 12.47
@@ -826,7 +877,7 @@
 			cvarTest "cg_crosshairHealth"
 			disableCvar { "1" }
 			cvarfloat "cg_crosshairAlphaAlt" 1 0 1
-			tooltip "Transparancy level of alternate crosshair"
+			tooltip "Transparency level of the alternate crosshair"
 			noPulseOnFocus
 			onFocus { setitemcolor xhairaltalpha bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor xhairaltalpha bordercolor .77 .23 .20 .80 ; }
@@ -835,7 +886,7 @@
 		}
 		itemDef {
 			name "vopt_view_hdr"
-			rect 0 -4 560 12
+			rect 0 -8 560 12
 			layout center middle
 			visible MENU_TRUE
 			text "VIEW OPTIONS"
@@ -848,7 +899,7 @@
 		}
 		itemDef {
 			name "vopt_friendly_crosshair"
-			rect -192 14.5 176 17
+			rect -192 10 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -870,11 +921,11 @@
 		}
 		itemDef {
 			name "vopt_show_health_in_crosshair"
-			rect -192 32.5 176 17
+			rect -192 27.5 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
-			text "SHOW HEALTH IN CROSSHAIR"
+			text "HEALTH IN CROSSHAIR"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 11.97
@@ -883,7 +934,7 @@
 			backcolor 0.055 0.07 0.09 0.55
 			style WINDOW_STYLE_FILLED
 			cvar cg_crosshairHealth
-			tooltip "Crosshair colour will represent health"
+			tooltip "Crosshair colour represents your health"
 			noPulseOnFocus
 			onFocus { setitemcolor vopt_show_health_in_crosshair forecolor .93 .90 .84 1 ; setitemcolor vopt_show_health_in_crosshair backcolor .77 .23 .20 .24 ; }
 			mouseEnter { setitemcolor vopt_show_health_in_crosshair forecolor .93 .90 .84 1 ; setitemcolor vopt_show_health_in_crosshair backcolor .77 .23 .20 .24 ; }
@@ -892,7 +943,7 @@
 		}
 		itemDef {
 			name "vopt_low_effects"
-			rect -192 50.5 176 17
+			rect -192 45 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -914,7 +965,7 @@
 		}
 		itemDef {
 			name "vopt_draw_visual_aids"
-			rect -192 68.5 176 17
+			rect -192 62.5 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -936,7 +987,7 @@
 		}
 		itemDef {
 			name "vopt_draw_panels"
-			rect -192 86.5 176 17
+			rect -192 80 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -958,7 +1009,7 @@
 		}
 		itemDef {
 			name "vopt_impact_vibrations"
-			rect -192 104.5 176 17
+			rect -192 97.5 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -980,7 +1031,7 @@
 		}
 		itemDef {
 			name "vopt_no_3d_explosions"
-			rect -192 122.5 176 17
+			rect -192 115 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1002,11 +1053,11 @@
 		}
 		itemDef {
 			name "vopt_visual_grenade_timer_1"
-			rect -192 140.5 176 17
+			rect -192 132.5 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
-			text "VISUAL GRENADE TIMER 1"
+			text "GRENADE TIMER 1"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 11.97
@@ -1024,11 +1075,11 @@
 		}
 		itemDef {
 			name "vopt_visual_grenade_timer_2"
-			rect 0 14.5 176 17
+			rect 0 10 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
-			text "VISUAL GRENADE TIMER 2"
+			text "GRENADE TIMER 2"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 11.97
@@ -1046,7 +1097,7 @@
 		}
 		itemDef {
 			name "vopt_sniper_dot_colors"
-			rect 0 32.5 176 17
+			rect 0 27.5 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1068,11 +1119,11 @@
 		}
 		itemDef {
 			name "vopt_draw_speed"
-			rect 0 50.5 176 17
+			rect 0 45 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
-			text "DRAW SPEED"
+			text "DRAW SPEEDOMETER"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 11.97
@@ -1090,7 +1141,7 @@
 		}
 		itemDef {
 			name "vopt_show_fps"
-			rect 0 68.5 176 17
+			rect 0 62.5 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1102,7 +1153,7 @@
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.55
 			style WINDOW_STYLE_FILLED
-			cvar cg_drawfps
+			cvar cg_drawFPS
 			tooltip "Displays your current FPS on the HUD"
 			noPulseOnFocus
 			onFocus { setitemcolor vopt_show_fps forecolor .93 .90 .84 1 ; setitemcolor vopt_show_fps backcolor .77 .23 .20 .24 ; }
@@ -1112,7 +1163,7 @@
 		}
 		itemDef {
 			name "vopt_show_timer"
-			rect 0 86.5 176 17
+			rect 0 80 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1134,7 +1185,7 @@
 		}
 		itemDef {
 			name "vopt_identify_attacker"
-			rect 0 104.5 176 17
+			rect 0 97.5 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1156,7 +1207,7 @@
 		}
 		itemDef {
 			name "vopt_draw_flares"
-			rect 0 122.5 176 17
+			rect 0 115 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1177,8 +1228,52 @@
 			leaveFocus { setitemcolor vopt_draw_flares forecolor .82 .86 .90 1 ; setitemcolor vopt_draw_flares backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
+			name "vopt_reload_bar"
+			rect 0 132.5 176 17
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "RELOAD BAR"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11.97
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_drawReloadBar
+			tooltip "Show a reload progress bar on the HUD"
+			noPulseOnFocus
+			onFocus { setitemcolor vopt_reload_bar forecolor .93 .90 .84 1 ; setitemcolor vopt_reload_bar backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor vopt_reload_bar forecolor .93 .90 .84 1 ; setitemcolor vopt_reload_bar backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor vopt_reload_bar forecolor .82 .86 .90 1 ; setitemcolor vopt_reload_bar backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor vopt_reload_bar forecolor .82 .86 .90 1 ; setitemcolor vopt_reload_bar backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "vopt_sniper_dot_prediction"
+			rect 0 150 176 17
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "SNIPER DOT PREDICTION"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11.97
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_sniperHistoricalSight
+			tooltip "Use historical data for sniper dot prediction"
+			noPulseOnFocus
+			onFocus { setitemcolor vopt_sniper_dot_prediction forecolor .93 .90 .84 1 ; setitemcolor vopt_sniper_dot_prediction backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor vopt_sniper_dot_prediction forecolor .93 .90 .84 1 ; setitemcolor vopt_sniper_dot_prediction backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor vopt_sniper_dot_prediction forecolor .82 .86 .90 1 ; setitemcolor vopt_sniper_dot_prediction backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor vopt_sniper_dot_prediction forecolor .82 .86 .90 1 ; setitemcolor vopt_sniper_dot_prediction backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
 			name "vopt_low_quality_sky"
-			rect 192 14.5 176 17
+			rect 192 10 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1190,7 +1285,7 @@
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.55
 			style WINDOW_STYLE_FILLED
-			cvar r_fastsky
+			cvar r_fastSky
 			tooltip "Reduces sky quality to gain FPS"
 			noPulseOnFocus
 			onFocus { setitemcolor vopt_low_quality_sky forecolor .93 .90 .84 1 ; setitemcolor vopt_low_quality_sky backcolor .77 .23 .20 .24 ; }
@@ -1200,11 +1295,11 @@
 		}
 		itemDef {
 			name "vopt_draw_simple_items"
-			rect 192 32.5 176 17
+			rect 192 27.5 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
-			text "DRAW SIMPLE ITEMS"
+			text "SIMPLE ITEMS"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 11.97
@@ -1222,11 +1317,11 @@
 		}
 		itemDef {
 			name "vopt_draw_team_markers"
-			rect 192 50.5 176 17
+			rect 192 45 176 17
 			layout center middle
 			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "DRAW TEAM MARKERS"
+			type ITEM_TYPE_MULTI
+			text "TEAM MARKERS"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 11.97
@@ -1235,7 +1330,8 @@
 			backcolor 0.055 0.07 0.09 0.55
 			style WINDOW_STYLE_FILLED
 			cvar cg_drawFriend
-			tooltip "Places a marker over teammates"
+			cvarStrList { ETF_TEAM_MARKER_VALUES }
+			tooltip "Choose OFF, ON, TEAM or a fixed colour for teammate markers"
 			noPulseOnFocus
 			onFocus { setitemcolor vopt_draw_team_markers forecolor .93 .90 .84 1 ; setitemcolor vopt_draw_team_markers backcolor .77 .23 .20 .24 ; }
 			mouseEnter { setitemcolor vopt_draw_team_markers forecolor .93 .90 .84 1 ; setitemcolor vopt_draw_team_markers backcolor .77 .23 .20 .24 ; }
@@ -1244,7 +1340,7 @@
 		}
 		itemDef {
 			name "vopt_identify_targets"
-			rect 192 68.5 176 17
+			rect 192 62.5 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1266,7 +1362,7 @@
 		}
 		itemDef {
 			name "vopt_dynamic_lights"
-			rect 192 86.5 176 17
+			rect 192 80 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1288,11 +1384,11 @@
 		}
 		itemDef {
 			name "vopt_use_single_chatbox"
-			rect 192 104.5 176 17
+			rect 192 97.5 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
-			text "USE SINGLE CHATBOX"
+			text "SINGLE CHATBOX"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 11.97
@@ -1310,7 +1406,7 @@
 		}
 		itemDef {
 			name "vopt_show_sentry_cam"
-			rect 192 122.5 176 17
+			rect 192 115 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1331,8 +1427,30 @@
 			leaveFocus { setitemcolor vopt_show_sentry_cam forecolor .82 .86 .90 1 ; setitemcolor vopt_show_sentry_cam backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
+			name "vopt_draw_portal_skies"
+			rect 192 132.5 176 17
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "DRAW PORTAL SKIES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11.97
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_drawSkyPortal
+			tooltip "Render portal skyboxes"
+			noPulseOnFocus
+			onFocus { setitemcolor vopt_draw_portal_skies forecolor .93 .90 .84 1 ; setitemcolor vopt_draw_portal_skies backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor vopt_draw_portal_skies forecolor .93 .90 .84 1 ; setitemcolor vopt_draw_portal_skies backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor vopt_draw_portal_skies forecolor .82 .86 .90 1 ; setitemcolor vopt_draw_portal_skies backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor vopt_draw_portal_skies forecolor .82 .86 .90 1 ; setitemcolor vopt_draw_portal_skies backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
 			name "vopt_brass"
-			rect -57 165 146 20
+			rect -57 172 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -1357,7 +1475,7 @@
 		}
 		itemDef {
 			name "vopt_atmo"
-			rect 203 165 146 20
+			rect 203 172 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -1382,7 +1500,7 @@
 		}
 		itemDef {
 			name "vopt_wallmark"
-			rect -57 186 146 20
+			rect -57 194 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -1407,7 +1525,7 @@
 		}
 		itemDef {
 			name "vopt_sniperdot"
-			rect 203 186 146 20
+			rect 203 194 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -1657,14 +1775,14 @@
 		}
 		itemDef {
 			name "sys_ui_r_mode"
-			rect -142 -97.5 276 21
+			rect -142 -97.5 276 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
 			text "(WINDOWED) VIDEO MODE"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
-			textaligny 12.97
+			textaligny 12.47
 			textscale 0.17
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.85
@@ -1681,15 +1799,67 @@
 			leaveFocus { setitemcolor sys_ui_r_mode forecolor 0.82 0.86 0.9 1 ; setitemcolor sys_ui_r_mode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor sys_ui_r_mode bordercolor 0.2 0.26 0.32 0.55 ; }
 		}
 		itemDef {
+			name "sys_ui_r_customwidth"
+			rect -142 -77.5 276 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 5
+			maxPaintChars 5
+			text "CUSTOM WIDTH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_customwidth
+			tooltip "Window width used when VIDEO MODE is CUSTOM"
+			noPulseOnFocus
+			onFocus { setitemcolor sys_ui_r_customwidth forecolor 0.93 0.9 0.84 1 ; setitemcolor sys_ui_r_customwidth backcolor 0.77 0.23 0.2 0.28 ; setitemcolor sys_ui_r_customwidth bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor sys_ui_r_customwidth forecolor 0.93 0.9 0.84 1 ; setitemcolor sys_ui_r_customwidth backcolor 0.77 0.23 0.2 0.28 ; setitemcolor sys_ui_r_customwidth bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor sys_ui_r_customwidth forecolor 0.82 0.86 0.9 1 ; setitemcolor sys_ui_r_customwidth backcolor 0.055 0.07 0.09 0.85 ; setitemcolor sys_ui_r_customwidth bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor sys_ui_r_customwidth forecolor 0.82 0.86 0.9 1 ; setitemcolor sys_ui_r_customwidth backcolor 0.055 0.07 0.09 0.85 ; setitemcolor sys_ui_r_customwidth bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "sys_ui_r_customheight"
+			rect -142 -57.5 276 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 5
+			maxPaintChars 5
+			text "CUSTOM HEIGHT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_customheight
+			tooltip "Window height used when VIDEO MODE is CUSTOM"
+			noPulseOnFocus
+			onFocus { setitemcolor sys_ui_r_customheight forecolor 0.93 0.9 0.84 1 ; setitemcolor sys_ui_r_customheight backcolor 0.77 0.23 0.2 0.28 ; setitemcolor sys_ui_r_customheight bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor sys_ui_r_customheight forecolor 0.93 0.9 0.84 1 ; setitemcolor sys_ui_r_customheight backcolor 0.77 0.23 0.2 0.28 ; setitemcolor sys_ui_r_customheight bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor sys_ui_r_customheight forecolor 0.82 0.86 0.9 1 ; setitemcolor sys_ui_r_customheight backcolor 0.055 0.07 0.09 0.85 ; setitemcolor sys_ui_r_customheight bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor sys_ui_r_customheight forecolor 0.82 0.86 0.9 1 ; setitemcolor sys_ui_r_customheight backcolor 0.055 0.07 0.09 0.85 ; setitemcolor sys_ui_r_customheight bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
 			name "sys_ui_r_colorbits"
-			rect -142 -76.5 276 21
+			rect -142 -37.5 276 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
 			text "COLOR DEPTH"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
-			textaligny 12.97
+			textaligny 12.47
 			textscale 0.17
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.85
@@ -1707,14 +1877,14 @@
 		}
 		itemDef {
 			name "sys_ui_r_depthbits"
-			rect -142 -55.5 276 21
+			rect -142 -17.5 276 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
 			text "Z-BUFFER DEPTH"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
-			textaligny 12.97
+			textaligny 12.47
 			textscale 0.17
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.85
@@ -1732,14 +1902,14 @@
 		}
 		itemDef {
 			name "sys_ui_r_fullscreen"
-			rect -142 -34.5 276 21
+			rect -142 2.5 276 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
 			text "FULLSCREEN"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
-			textaligny 12.97
+			textaligny 12.47
 			textscale 0.17
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.85
@@ -1757,14 +1927,14 @@
 		}
 		itemDef {
 			name "sys_ui_r_subdivisions"
-			rect -142 -13.5 276 21
+			rect -142 22.5 276 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
 			text "CURVE DETAIL"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
-			textaligny 12.97
+			textaligny 12.47
 			textscale 0.17
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.85
@@ -1782,14 +1952,14 @@
 		}
 		itemDef {
 			name "sys_ui_r_lodbias"
-			rect -142 7.5 276 21
+			rect -142 42.5 276 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
 			text "CURVE LOD BIAS"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
-			textaligny 12.97
+			textaligny 12.47
 			textscale 0.17
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.85
@@ -1807,14 +1977,14 @@
 		}
 		itemDef {
 			name "sys_ui_r_texturemode"
-			rect -142 28.5 276 21
+			rect -142 62.5 276 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
 			text "TEXTURE FILTER"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
-			textaligny 12.97
+			textaligny 12.47
 			textscale 0.17
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.85
@@ -1832,14 +2002,14 @@
 		}
 		itemDef {
 			name "sys_ui_r_picmip"
-			rect -142 49.5 276 21
+			rect -142 82.5 276 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
 			text "TEXTURE DETAIL"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
-			textaligny 12.97
+			textaligny 12.47
 			textscale 0.17
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.85
@@ -1857,14 +2027,14 @@
 		}
 		itemDef {
 			name "sys_ui_r_texturebits"
-			rect -142 70.5 276 21
+			rect -142 102.5 276 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
 			text "TEXTURE QUALITY"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
-			textaligny 12.97
+			textaligny 12.47
 			textscale 0.17
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.85
@@ -1872,7 +2042,7 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			cvar ui_r_texturebits
-			cvarFloatList { "Default" 0 "16 bit " 16 "32 bit" 32 }
+			cvarFloatList { "Default" 0 "16 bit" 16 "32 bit" 32 }
 			tooltip "Controls the quality of your textures"
 			noPulseOnFocus
 			onFocus { setitemcolor sys_ui_r_texturebits forecolor 0.93 0.9 0.84 1 ; setitemcolor sys_ui_r_texturebits backcolor 0.77 0.23 0.2 0.28 ; setitemcolor sys_ui_r_texturebits bordercolor 0.77 0.23 0.2 0.75 ; }
@@ -1933,7 +2103,7 @@
 			rect 71 -36 110 24
 			layout center middle
 			visible MENU_TRUE
-			text "MAXIMUM FPS"
+			text "MAX FPS"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
 			textaligny 15.47
@@ -1947,8 +2117,8 @@
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_EDITFIELD
-			maxchars 4
-			maxPaintChars 4
+			maxchars 5
+			maxPaintChars 5
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
@@ -1959,8 +2129,8 @@
 			style WINDOW_STYLE_FILLED
 			border WINDOW_BORDER_FULL
 			bordercolor 0.28 0.34 0.4 0.65
-			cvar ui_com_maxfps
-			tooltip "Limits the Frames Per Second the game will display"
+			cvar ui_cl_maxfps
+			tooltip "Set the maximum frames per second (-1 for automatic)"
 			onFocus { setitemcolor sys_maxfps bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor sys_maxfps bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor sys_maxfps bordercolor .28 .34 .40 .65 ; }
@@ -2060,7 +2230,7 @@
 		}
 		itemDef {
 			name "sys_sound_hdr"
-			rect -142 92 276 12
+			rect -142 122 276 12
 			layout center middle
 			visible MENU_TRUE
 			text "SOUND OPTIONS"
@@ -2073,7 +2243,7 @@
 		}
 		itemDef {
 			name "sys_volume"
-			rect -79 112 146 20
+			rect -79 142 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -2097,7 +2267,7 @@
 		}
 		itemDef {
 			name "sys_musicvolume"
-			rect -79 136 146 20
+			rect -79 164 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -2121,7 +2291,7 @@
 		}
 		itemDef {
 			name "sys_soundquality"
-			rect -142 162.5 276 21
+			rect -142 186 276 21
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
@@ -2136,7 +2306,7 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			cvar s_khz
-			cvarFloatList { "Low" 11 "High" 22 "Very High" 44 "Ultra (may break)" 48 }
+			cvarFloatList { "LOW" 11 "HIGH" 22 "VERY HIGH" 44 "ULTRA (MAY BREAK)" 48 }
 			tooltip "Modifies the sound quality"
 			noPulseOnFocus
 			onFocus { setitemcolor sys_soundquality forecolor 0.93 0.9 0.84 1 ; setitemcolor sys_soundquality backcolor 0.77 0.23 0.2 0.28 ; setitemcolor sys_soundquality bordercolor 0.77 0.23 0.2 0.75 ; }
@@ -2146,7 +2316,7 @@
 		}
 		itemDef {
 			name "sys_other_hdr"
-			rect 148 92 264 12
+			rect 148 86 264 12
 			layout center middle
 			visible MENU_TRUE
 			text "OTHER OPTIONS"
@@ -2159,11 +2329,11 @@
 		}
 		itemDef {
 			name "sys_network"
-			rect 148 112.5 264 21
+			rect 148 104 264 21
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
-			text "NETWORK"
+			text "CONNECTION PRESET"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
 			textaligny 12.97
@@ -2174,7 +2344,7 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			cvar ui_netspeed
-			cvarFloatList { "Dialup Modem" 0 "ISDN" 1 "LAN/CABLE/xDSl" 2 }
+			cvarFloatList { "DIALUP" 0 "ISDN" 1 "LAN / CABLE" 2 }
 			tooltip "Configures network settings based on your selected connection"
 			noPulseOnFocus
 			action { uiScript setNetwork }
@@ -2184,8 +2354,89 @@
 			leaveFocus { setitemcolor sys_network forecolor 0.82 0.86 0.9 1 ; setitemcolor sys_network backcolor 0.055 0.07 0.09 0.85 ; setitemcolor sys_network bordercolor 0.2 0.26 0.32 0.55 ; }
 		}
 		itemDef {
+			name "sys_net_rate_lbl"
+			rect 70 124 110 12
+			layout center middle
+			visible MENU_TRUE
+			text "RATE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "sys_net_rate"
+			rect 230 124 100 12
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			cvar "rate"
+			textasint
+		}
+		itemDef {
+			name "sys_net_snaps_lbl"
+			rect 70 137 110 12
+			layout center middle
+			visible MENU_TRUE
+			text "SNAPS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "sys_net_snaps"
+			rect 230 137 100 12
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			cvar "snaps"
+			textasint
+		}
+		itemDef {
+			name "sys_net_maxpackets_lbl"
+			rect 70 150 110 12
+			layout center middle
+			visible MENU_TRUE
+			text "MAX PACKETS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "sys_net_maxpackets"
+			rect 230 150 100 12
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			decoration
+			cvar "cl_maxpackets"
+			textasint
+		}
+		itemDef {
 			name "sys_memory_lbl"
-			rect 66 142 100 24
+			rect 66 170 100 24
 			layout center middle
 			visible MENU_TRUE
 			text "MEMORY"
@@ -2198,7 +2449,7 @@
 		}
 		itemDef {
 			name "sys_memory"
-			rect 199 142 162 24
+			rect 199 170 162 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_EDITFIELD

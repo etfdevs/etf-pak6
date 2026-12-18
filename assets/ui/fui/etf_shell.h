@@ -415,6 +415,36 @@ itemDef { \
 	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
 }
 
+// Full-width multi/list selector row for string cvars.
+#define ETF_SETTING_MULTI_STR(PAGE, NAME, Y, CVAR, LABEL, VALUES, DETAIL) \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	name NAME \
+	rect 272 Y 40 20 \
+	layout stretch top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_MULTI \
+	cvar CVAR \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 6 \
+	textaligny 15 \
+	textscale .22 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .82 .86 .90 1 \
+	backcolor .055 .070 .090 .55 \
+	style WINDOW_STYLE_FILLED \
+	tooltip DETAIL \
+	noPulseOnFocus \
+	cvarStrList VALUES \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+}
+
 // Fixed-width multi selector used in two-column settings forms.
 #define ETF_SETTING_MULTI_AT(PAGE, NAME, X, Y, W, ANCHOR, CVAR, LABEL, VALUES, DETAIL) \
 itemDef { \

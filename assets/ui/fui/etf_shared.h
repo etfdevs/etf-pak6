@@ -26,3 +26,10 @@
 #define ETF_COLOR_BORDER .20 .26 .32
 #define ETF_COLOR_BORDER_BRIGHT .28 .34 .40
 #define ETF_COLOR_DISABLED .45 .48 .52
+
+// Team marker colour values accepted by cgame's colour parser.
+#define ETF_TEAM_MARKER_VALUES \
+	"OFF"; "0"; "ON"; "1"; "TEAM"; "team"; \
+	"WHITE"; "white"; "RED"; "red"; "GREEN"; "green"; "BLUE"; "blue"; \
+	"CYAN"; "cyan"; "YELLOW"; "yellow"; "MAGENTA"; "magenta"; \
+	"ORANGE"; "orange"; "GREY"; "grey"

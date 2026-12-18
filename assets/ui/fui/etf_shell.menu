@@ -1522,7 +1522,7 @@
 		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_tooltips, 166, "ui_showtooltips", "SHOW TOOLTIPS", "Enables or disables the display of tooltips")
 		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_predict, 190, "cg_predictWeapons", "WEAPON PREDICTION", "Enables prediction of hitscan weapons")
 		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_download, 214, "cl_allowDownload", "AUTO DOWNLOAD", "Automatically download missing files from the server")
-		ETF_SETTING_MULTI(page_setup_game, setup_game_reload, 240, "cg_autoReload", "AUTO RELOAD", { "NEVER" 0 "WHEN IDLE" 1 "EMPTY CLIP" 2 "CLIP EMPTY" 3 }, "Determines when your weapon reloads")
+		ETF_SETTING_MULTI(page_setup_game, setup_game_reload, 240, "cg_autoReload", "AUTO RELOAD", { "NEVER" 0 "ALWAYS WHEN IDLE" 1 "ON EMPTY CLICK" 2 "WHEN CLIP EMPTIES" 3 }, "Set when your weapon reloads")
 		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_classmodels, 264, "ui_class_models", "3D CLASS MODELS", "Show animated 3D class models instead of static class images")
 		itemDef {
 			group page_setup_game
@@ -1546,7 +1546,7 @@
 		ETF_PAGE_HEADING(page_setup_view, "VIEW & HUD", "CROSSHAIR, HUD READOUTS, EFFECTS AND HUD SELECTION")
 		ETF_PAGE_BACK(page_setup_view, setup_view_back, shellback)
 		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_crosshair, 110, "CROSSHAIR", "Size, colours, transparency and health display", shellpush page_setup_view_crosshair setup_view_crosshair_preview)
-		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_hud, 152, "HUD", "Readouts, markers, chat and team overlay", shellpush page_setup_view_hud setup_view_hud_aids)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_hud, 152, "HUD", "Readouts, markers and chat", shellpush page_setup_view_hud setup_view_hud_aids)
 		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_effects, 194, "EFFECTS", "Visual effects, skies, flares and timings", shellpush page_setup_view_effects setup_view_fx_low)
 		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_selecthud, 236, "SELECT HUD", "Choose a HUD layout and style", uiScript FindHuds ; shellpush page_setup_view_selecthud setup_hud_hud_list)
 
@@ -1762,7 +1762,7 @@
 
 		// Setup / View / HUD
 		ETF_PAGE_PANEL(page_setup_view_hud)
-		ETF_PAGE_HEADING(page_setup_view_hud, "HUD", "READOUTS, MARKERS, CHAT AND TEAM OVERLAY")
+		ETF_PAGE_HEADING(page_setup_view_hud, "HUD", "READOUTS, MARKERS AND CHAT")
 		ETF_PAGE_BACK(page_setup_view_hud, setup_hud_back, shellback)
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_aids, 102, "cg_visualAids", "DRAW VISUAL AIDS", "Draw icons corresponding to sounds and events")
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_panels, 126, "cg_drawPanel", "DRAW PANELS", "Draw in-game panels such as scoreboards")
@@ -1770,12 +1770,11 @@
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_fps, 174, "cg_drawFPS", "SHOW FPS", "Displays your current FPS on the HUD")
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_timer, 198, "cg_drawTimer", "SHOW TIMER", "Displays the current game timer on the HUD")
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_attacker, 222, "cg_drawAttacker", "IDENTIFY ATTACKER", "Displays your most recent attacker on the HUD")
-		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_markers, 246, "cg_drawFriend", "DRAW TEAM MARKERS", "Places a marker over teammates")
+		ETF_SETTING_MULTI_STR(page_setup_view_hud, setup_view_hud_markers, 246, "cg_drawFriend", "TEAM MARKERS", { ETF_TEAM_MARKER_VALUES }, "Choose OFF, ON, TEAM or a fixed colour for teammate markers")
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_targets, 270, "cg_drawCrosshairNames", "IDENTIFY TARGETS", "Show the name of the person in your crosshairs")
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_chat, 294, "cg_mergemm2", "SINGLE CHATBOX", "Put all chat messages in one location")
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_sentry, 318, "cg_showSentryCam", "SHOW SENTRY CAM", "Shows an engineer what their sentry sees")
-		ETF_SETTING_MULTI(page_setup_view_hud, setup_view_hud_overlay, 342, "cg_drawTeamOverlay", "TEAM OVERLAY", { "OFF" 0 "UPPER RIGHT" 1 "LOWER RIGHT" 2 "LOWER LEFT" 3 }, "Where to draw the team overlay")
-		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_reload, 368, "cg_drawReloadBar", "RELOAD BAR", "Show a reload progress bar on the HUD")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_reload, 342, "cg_drawReloadBar", "RELOAD BAR", "Show a reload progress bar on the HUD")
 
 		// Setup / View / Effects
 		ETF_PAGE_PANEL(page_setup_view_effects)
@@ -2052,11 +2051,11 @@
 		ETF_PAGE_HEADING(page_setup_fortress, "FORTRESS OPTIONS", "ETF-SPECIFIC GAMEPLAY AND HUD FEATURES")
 		ETF_PAGE_BACK(page_setup_fortress, setup_fortress_back, shellback)
 		ETF_SETTING_SECTION(page_setup_fortress, 96, "FORTRESS GAMEPLAY")
-		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_configs, 114, "cg_execClassConfigs", "ALL CLASS CONFIGS", { "OFF" 0 "FIRST SPAWN" 1 "ALL SPAWNS" 2 }, "When to execute class config files")
+		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_configs, 114, "cg_execClassConfigs", "USE ALL CLASS CONFIGS", { "OFF" 0 "FIRST SPAWN" 1 "ALL SPAWNS" 2 }, "Set when class config files are executed")
 		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_mapconfigs, 142, "cg_execMapConfigs", "MAP CONFIGS", "Execute map-specific configuration files")
-		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_classsound, 166, "cg_playClassSound", "CLASS SPAWN SOUND", "Play a sound when spawn changed class")
+		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_classsound, 166, "cg_playClassSound", "CLASS SPAWN SOUND", { "OFF" 0 "DEFAULT VOICE" 1 "ALTERNATE VOICE" 2 }, "Play a class voice when you spawn as a new class")
 		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_agentspeed, 190, "cg_adjustAgentSpeed", "AGENT SPEED MATCHES DISGUISE", "Adjust agent speed to match the disguised class")
-		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_oldmenus, 214, "cg_oldSkoolMenu", "OLD STYLE POPUP MENUS", "Use the legacy popup menu style")
+		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_oldmenus, 214, "cg_oldSkoolMenu", "OLD POPUP MENUS", "Use the legacy popup menu style")
 		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_obits, 238, "cg_filterObituaries", "FILTER OBITUARIES", "Disable death messages")
 		ETF_SETTING_SECTION(page_setup_fortress, 268, "FORTRESS HUD")
 		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_sortmode, 286, "cg_scoreboardsortmode", "SCOREBOARD SORT", { "TEAM" 0 "NAME" 1 "SCORE" 2 "PING" 3 }, "Default scoreboard sorting mode")
@@ -2169,13 +2168,71 @@
 		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_texturebits, 44, 142, 150, right, "ui_r_texturebits", "TEXTURE QUALITY", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Controls the quality of textures")
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_display, setup_sys_compressed, 44, 166, 150, right, "ui_r_ext_compressed_textures", "COMPRESSED TEXTURES", "Enable compressed textures")
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_display, setup_sys_ignoregamma, 44, 190, 150, right, "ui_r_ignorehwgamma", "IGNORE HW GAMMA", "Do not use hardware gamma correction")
-		ETF_SETTING_SLIDER(page_setup_system_display, setup_sys_gamma, 244, "ui_r_gamma", 1.3, 0.5, 3, 1, "BRIGHTNESS", "Set the brightness level of the game graphics")
-		ETF_SETTING_SLIDER(page_setup_system_display, setup_sys_viewsize, 270, "ui_cg_viewsize", 100, 30, 100, 1, "SCREEN SIZE", "Scale the displayed image down with black borders")
 		itemDef {
 			group page_setup_system_display
 			cvarTest "ui_shell_page"
 			showCvar { page_setup_system_display }
-			rect 272 296 40 12
+			name "setup_sys_customwidth"
+			rect 44 214 150 20
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 5
+			maxPaintChars 5
+			cvar "ui_r_customwidth"
+			text "CUSTOM WIDTH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 4
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Window width used when VIDEO MODE is CUSTOM"
+			onFocus { setitemcolor setup_sys_customwidth bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor setup_sys_customwidth bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor setup_sys_customwidth bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor setup_sys_customwidth bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			group page_setup_system_display
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_display }
+			name "setup_sys_customheight"
+			rect 44 238 150 20
+			layout right top
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 5
+			maxPaintChars 5
+			cvar "ui_r_customheight"
+			text "CUSTOM HEIGHT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 4
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Window height used when VIDEO MODE is CUSTOM"
+			onFocus { setitemcolor setup_sys_customheight bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor setup_sys_customheight bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor setup_sys_customheight bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor setup_sys_customheight bordercolor .28 .34 .40 .65 ; }
+		}
+		ETF_SETTING_SLIDER(page_setup_system_display, setup_sys_gamma, 278, "ui_r_gamma", 1.3, 0.5, 3, 1, "BRIGHTNESS", "Set the brightness level of the game graphics")
+		ETF_SETTING_SLIDER(page_setup_system_display, setup_sys_viewsize, 304, "ui_cg_viewsize", 100, 30, 100, 1, "SCREEN SIZE", "Scale the displayed image down with black borders")
+		itemDef {
+			group page_setup_system_display
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_display }
+			rect 272 330 40 12
 			layout stretch top
 			visible MENU_TRUE
 			decoration
@@ -2192,13 +2249,13 @@
 			cvarTest "ui_shell_page"
 			showCvar { page_setup_system_display }
 			name "setup_sys_maxfps"
-			rect 40 296 90 20
+			rect 40 330 90 20
 			layout right top
 			visible MENU_TRUE
-			type ITEM_TYPE_NUMERICFIELD
-			maxchars 4
-			maxPaintChars 4
-			cvar "ui_com_maxfps"
+			type ITEM_TYPE_EDITFIELD
+			maxchars 5
+			maxPaintChars 5
+			cvar "ui_cl_maxfps"
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
@@ -2210,19 +2267,19 @@
 			style WINDOW_STYLE_FILLED
 			border WINDOW_BORDER_FULL
 			bordercolor .28 .34 .40 .65
-			tooltip "Limits the frames per second the game will display"
+			tooltip "Set the maximum frames per second (-1 for automatic)"
 			onFocus { setitemcolor setup_sys_maxfps bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor setup_sys_maxfps bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor setup_sys_maxfps bordercolor .28 .34 .40 .65 ; }
 			leaveFocus { setitemcolor setup_sys_maxfps bordercolor .28 .34 .40 .65 ; }
 		}
-		ETF_SETUP_LINK(page_setup_system_display, setup_sys_apply, 332, "APPLY & RESTART VIDEO", uiScript ETFapplySystemSettings ; exec vid_restart)
-		ETF_SETUP_LINK(page_setup_system_display, setup_sys_revert, 360, "REVERT CHANGES", uiScript ETFreadSystemSettings)
+		ETF_SETUP_LINK(page_setup_system_display, setup_sys_apply, 362, "APPLY & RESTART VIDEO", uiScript ETFapplySystemSettings ; exec vid_restart)
+		ETF_SETUP_LINK(page_setup_system_display, setup_sys_revert, 390, "REVERT CHANGES", uiScript ETFreadSystemSettings)
 		itemDef {
 			group page_setup_system_display
 			cvarTest "ui_shell_page"
 			showCvar { page_setup_system_display }
-			rect 272 394 40 12
+			rect 272 420 40 12
 			layout stretch top
 			visible MENU_TRUE
 			decoration
@@ -2241,7 +2298,7 @@
 		ETF_PAGE_BACK(page_setup_system_sound, setup_sound_back, shellback)
 		ETF_SETTING_SLIDER(page_setup_system_sound, setup_sound_volume, 112, "s_volume", .8, 0, 1, 1, "EFFECTS VOLUME", "Sets the volume level of sound effects")
 		ETF_SETTING_SLIDER(page_setup_system_sound, setup_sound_music, 142, "s_musicvolume", .8, 0, 1, 1, "MUSIC VOLUME", "Sets the music volume level")
-		ETF_SETTING_MULTI(page_setup_system_sound, setup_sound_khz, 172, "s_khz", "SOUND QUALITY", { "LOW" 11 "HIGH" 22 "VERY HIGH" 44 "ULTRA" 48 }, "Modifies the sound quality")
+		ETF_SETTING_MULTI(page_setup_system_sound, setup_sound_khz, 172, "s_khz", "SOUND QUALITY", { "LOW" 11 "HIGH" 22 "VERY HIGH" 44 "ULTRA (MAY BREAK)" 48 }, "Modifies the sound quality")
 		ETF_SETTING_CHECKBOX(page_setup_system_sound, setup_sound_radio, 202, "cg_teamchatsounds", "RADIO COMM SOUNDS", "Play radio communication sounds from teammates")
 		itemDef {
 			group page_setup_system_sound
