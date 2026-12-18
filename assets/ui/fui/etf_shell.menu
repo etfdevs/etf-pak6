@@ -1433,7 +1433,7 @@
 		ETF_PAGE_PANEL(page_setup)
 		ETF_PAGE_HEADING(page_setup, "SETUP", "GAMEPLAY, VIEW, CONTROLS, CLASSES, FORTRESS AND SYSTEM")
 		ETF_PAGE_BACK(page_setup, setup_back, shellback)
-		ETF_SETUP_HUB_ROW(page_setup, setup_nav_game, 104, "GAMEPLAY", "Player name, tooltips, prediction, reload and downloads", uiScript readname ; shellpush page_setup_game setup_game_name)
+		ETF_SETUP_HUB_ROW(page_setup, setup_nav_game, 104, "GAMEPLAY", "Player name, prediction, reload, feedback and Agent options", uiScript readname ; shellpush page_setup_game setup_game_name)
 		ETF_SETUP_HUB_ROW(page_setup, setup_nav_view, 144, "VIEW & HUD", "Crosshair, HUD readouts, effects and HUD selection", shellpush page_setup_view setup_view_crosshair)
 		ETF_SETUP_HUB_ROW(page_setup, setup_nav_controls, 184, "CONTROLS", "Key bindings, mouse and sensitivity", shellpush page_setup_controls setup_controls_mouse)
 		ETF_SETUP_HUB_ROW(page_setup, setup_nav_classes, 224, "CLASS OPTIONS", "Per-class configs and class-specific options", shellpush page_setup_classes setup_class_recon)
@@ -1458,7 +1458,7 @@
 
 		// Setup / Gameplay
 		ETF_PAGE_PANEL(page_setup_game)
-		ETF_PAGE_HEADING(page_setup_game, "GAMEPLAY", "PLAYER, RELOAD AND INPUT OPTIONS")
+		ETF_PAGE_HEADING(page_setup_game, "GAMEPLAY", "PLAYER, GAMEPLAY AND FEEDBACK OPTIONS")
 		ETF_PAGE_BACK(page_setup_game, setup_game_back, shellback)
 		ETF_SETTING_SECTION(page_setup_game, 100, "PLAYER NAME")
 		itemDef {
@@ -1518,17 +1518,27 @@
 			mouseExit { setitemcolor setup_game_setname forecolor .82 .86 .90 1 ; setitemcolor setup_game_setname backcolor .085 .105 .13 1 ; setitemcolor setup_game_setname bordercolor .28 .34 .40 .65 ; }
 			leaveFocus { setitemcolor setup_game_setname forecolor .82 .86 .90 1 ; setitemcolor setup_game_setname backcolor .085 .105 .13 1 ; setitemcolor setup_game_setname bordercolor .28 .34 .40 .65 ; }
 		}
-		ETF_SETTING_SECTION(page_setup_game, 150, "GAMEPLAY")
-		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_tooltips, 166, "ui_showtooltips", "SHOW TOOLTIPS", "Enables or disables the display of tooltips")
-		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_predict, 190, "cg_predictWeapons", "WEAPON PREDICTION", "Enables prediction of hitscan weapons")
-		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_download, 214, "cl_allowDownload", "AUTO DOWNLOAD", "Automatically download missing files from the server")
-		ETF_SETTING_MULTI(page_setup_game, setup_game_reload, 240, "cg_autoReload", "AUTO RELOAD", { "NEVER" 0 "ALWAYS WHEN IDLE" 1 "ON EMPTY CLICK" 2 "WHEN CLIP EMPTIES" 3 }, "Set when your weapon reloads")
-		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_classmodels, 264, "ui_class_models", "3D CLASS MODELS", "Show animated 3D class models instead of static class images")
+		ETF_SETTING_SECTION(page_setup_game, 148, "GAMEPLAY & FEEDBACK")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_tooltips, 272, 166, 150, left, "ui_showtooltips", "SHOW TOOLTIPS", "Enables or disables the display of tooltips")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_predict, 272, 190, 150, left, "cg_predictWeapons", "WEAPON PREDICTION", "Enables prediction of hitscan weapons")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_download, 272, 214, 150, left, "cl_allowDownload", "AUTO DOWNLOAD", "Automatically download missing files from the server")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_classmodels, 272, 264, 150, left, "ui_class_models", "3D CLASS MODELS", "Show animated 3D class models instead of static class images")
+		ETF_SETTING_MULTI_AT(page_setup_game, setup_game_reload, 272, 240, 150, left, "cg_autoReload", "AUTO RELOAD", { "NEVER" 0 "ALWAYS" 1 "EMPTY CLICK" 2 "CLIP EMPTY" 3 }, "NEVER, ALWAYS (reload while idle), EMPTY CLICK (fire empty to reload), CLIP EMPTY (reload as clip empties)")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_damagekick, 44, 166, 150, right, "cg_damageKick", "DAMAGE VIEW KICK", "Shake the view when taking damage")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_hitbeep, 44, 190, 150, right, "cg_hitBeep", "HIT SOUND", "Play a sound when you hit someone")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_killbeep, 44, 214, 150, right, "cg_killBeep", "KILL SOUND", "Play a sound when you get a kill")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_flash, 44, 238, 150, right, "cg_flashAccessibility", "FLASH ACCESSIBILITY", "Use a dark fade instead of a white flash when blinded")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_killfeed, 44, 262, 150, right, "cg_killFeed", "KILL FEED", "Show kills in the optional kill feed with icons and causes")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_altnapalm, 44, 286, 150, right, "cg_altNapalmModel", "ALT NAPALM MODEL", "Use the rocket launcher model for the napalm cannon")
+		ETF_SETTING_SECTION(page_setup_game, 316, "AGENT OPTIONS")
+		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_agent_speed, 332, "cg_adjustAgentSpeed", "AGENT SPEED MATCHES DISGUISE", "Adjust agent speed to match the disguised class")
+		ETF_SETTING_MULTI(page_setup_game, setup_game_agent_autospawn, 358, "cg_autoDisguiseSpawn", "AUTO-DISGUISE ON SPAWN", { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }, "Automatically disguise when spawning as an Agent")
+		ETF_SETTING_MULTI(page_setup_game, setup_game_agent_autoreveal, 384, "cg_autoDisguiseReveal", "AUTO-DISGUISE WHEN REVEALED", { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }, "Automatically re-disguise after cover is blown")
 		itemDef {
 			group page_setup_game
 			cvarTest "ui_shell_page"
 			showCvar { page_setup_game }
-			rect 272 294 40 12
+			rect 272 416 40 12
 			layout stretch top
 			visible MENU_TRUE
 			decoration
@@ -2043,7 +2053,7 @@
 		ETF_CLASS_PAGE(page_setup_class_paramedic, setup_class_paramedic_back, setup_class_paramedic_config, setup_class_paramedic_save, setup_class_paramedic_load, 5, "PARAMEDIC", ETF_CLASS_DESC_PARAMEDIC, setup_class_paramedic_cells, "discard_paramedic_cells", setup_class_paramedic_shells, "discard_paramedic_shells", setup_class_paramedic_rockets, "discard_paramedic_rockets")
 		ETF_CLASS_PAGE(page_setup_class_minigunner, setup_class_minigunner_back, setup_class_minigunner_config, setup_class_minigunner_save, setup_class_minigunner_load, 6, "MINIGUNNER", ETF_CLASS_DESC_MINIGUNNER, setup_class_minigunner_cells, "discard_minigunner_cells", setup_class_minigunner_shells, "discard_minigunner_shells", setup_class_minigunner_rockets, "discard_minigunner_rockets")
 		ETF_CLASS_PAGE(page_setup_class_flametrooper, setup_class_flametrooper_back, setup_class_flametrooper_config, setup_class_flametrooper_save, setup_class_flametrooper_load, 7, "FLAME TROOPER", ETF_CLASS_DESC_FLAMETROOPER, setup_class_flametrooper_cells, "discard_flametrooper_cells", setup_class_flametrooper_shells, "discard_flametrooper_shells", setup_class_flametrooper_rockets, "discard_flametrooper_rockets")
-		ETF_CLASS_PAGE_AGENT(page_setup_class_agent, setup_class_agent_back, setup_class_agent_config, setup_class_agent_save, setup_class_agent_load, 8, "AGENT", ETF_CLASS_DESC_AGENT, setup_class_agent_cells, "discard_agent_cells", setup_class_agent_shells, "discard_agent_shells", setup_class_agent_rockets, "discard_agent_rockets")
+		ETF_CLASS_PAGE(page_setup_class_agent, setup_class_agent_back, setup_class_agent_config, setup_class_agent_save, setup_class_agent_load, 8, "AGENT", ETF_CLASS_DESC_AGENT, setup_class_agent_cells, "discard_agent_cells", setup_class_agent_shells, "discard_agent_shells", setup_class_agent_rockets, "discard_agent_rockets")
 		ETF_CLASS_PAGE(page_setup_class_engineer, setup_class_engineer_back, setup_class_engineer_config, setup_class_engineer_save, setup_class_engineer_load, 9, "ENGINEER", ETF_CLASS_DESC_ENGINEER, setup_class_engineer_cells, "discard_engineer_cells", setup_class_engineer_shells, "discard_engineer_shells", setup_class_engineer_rockets, "discard_engineer_rockets")
 		ETF_CLASS_PAGE_CIVILIAN(page_setup_class_civilian, setup_class_civilian_back, setup_class_civilian_config, setup_class_civilian_save, setup_class_civilian_load, 10, "CIVILIAN", ETF_CLASS_DESC_CIVILIAN)
 

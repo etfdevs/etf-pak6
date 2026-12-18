@@ -2,7 +2,7 @@
 #include "ui/fui/etf_ingame.h"
 
 {
-	menuDef {
+		menuDef {
 		name "menu_options"
 		visible MENU_FALSE
 		fullscreen MENU_FALSE
@@ -105,7 +105,7 @@
 			rect 0 -64 560 12
 			layout center middle
 			visible MENU_TRUE
-			text "GAMEPLAY OPTIONS"
+			text "GAMEPLAY & FEEDBACK OPTIONS"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 9.47
@@ -137,7 +137,7 @@
 		}
 		itemDef {
 			name "opt_autodownload"
-			rect -146 -16 268 20
+			rect -146 -18 268 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -159,7 +159,7 @@
 		}
 		itemDef {
 			name "opt_weaponpredict"
-			rect -146 8 268 20
+			rect -146 4 268 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -181,7 +181,7 @@
 		}
 		itemDef {
 			name "opt_classmodels"
-			rect -146 32 268 20
+			rect -146 28 268 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -200,6 +200,138 @@
 			mouseEnter { setitemcolor opt_classmodels forecolor .93 .90 .84 1 ; setitemcolor opt_classmodels backcolor .77 .23 .20 .24 ; }
 			mouseExit { setitemcolor opt_classmodels forecolor .82 .86 .90 1 ; setitemcolor opt_classmodels backcolor .055 .070 .090 .55 ; }
 			leaveFocus { setitemcolor opt_classmodels forecolor .82 .86 .90 1 ; setitemcolor opt_classmodels backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "opt_damagekick"
+			rect -146 52 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "DAMAGE VIEW KICK"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_damageKick"
+			tooltip "Shake the view when taking damage"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_damagekick forecolor .93 .90 .84 1 ; setitemcolor opt_damagekick backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_damagekick forecolor .93 .90 .84 1 ; setitemcolor opt_damagekick backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_damagekick forecolor .82 .86 .90 1 ; setitemcolor opt_damagekick backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_damagekick forecolor .82 .86 .90 1 ; setitemcolor opt_damagekick backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "opt_hitbeep"
+			rect -146 76 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "HIT SOUND"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_hitBeep"
+			tooltip "Play a sound when you hit someone"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_hitbeep forecolor .93 .90 .84 1 ; setitemcolor opt_hitbeep backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_hitbeep forecolor .93 .90 .84 1 ; setitemcolor opt_hitbeep backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_hitbeep forecolor .82 .86 .90 1 ; setitemcolor opt_hitbeep backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_hitbeep forecolor .82 .86 .90 1 ; setitemcolor opt_hitbeep backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "opt_killbeep"
+			rect -146 100 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "KILL SOUND"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_killBeep"
+			tooltip "Play a sound when you get a kill"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_killbeep forecolor .93 .90 .84 1 ; setitemcolor opt_killbeep backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_killbeep forecolor .93 .90 .84 1 ; setitemcolor opt_killbeep backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_killbeep forecolor .82 .86 .90 1 ; setitemcolor opt_killbeep backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_killbeep forecolor .82 .86 .90 1 ; setitemcolor opt_killbeep backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "opt_flashaccessibility"
+			rect -146 124 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "FLASH ACCESSIBILITY"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_flashAccessibility"
+			tooltip "Use a dark fade instead of a white flash when blinded"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_flashaccessibility forecolor .93 .90 .84 1 ; setitemcolor opt_flashaccessibility backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_flashaccessibility forecolor .93 .90 .84 1 ; setitemcolor opt_flashaccessibility backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_flashaccessibility forecolor .82 .86 .90 1 ; setitemcolor opt_flashaccessibility backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_flashaccessibility forecolor .82 .86 .90 1 ; setitemcolor opt_flashaccessibility backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "opt_killfeed"
+			rect -146 148 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "KILL FEED"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_killFeed"
+			tooltip "Show kills in the optional kill feed with icons and causes"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_killfeed forecolor .93 .90 .84 1 ; setitemcolor opt_killfeed backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_killfeed forecolor .93 .90 .84 1 ; setitemcolor opt_killfeed backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_killfeed forecolor .82 .86 .90 1 ; setitemcolor opt_killfeed backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_killfeed forecolor .82 .86 .90 1 ; setitemcolor opt_killfeed backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "opt_altnapalm"
+			rect -146 172 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "ALT NAPALM MODEL"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_altNapalmModel"
+			tooltip "Use the rocket launcher model for the napalm cannon"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_altnapalm forecolor .93 .90 .84 1 ; setitemcolor opt_altnapalm backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_altnapalm forecolor .93 .90 .84 1 ; setitemcolor opt_altnapalm backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_altnapalm forecolor .82 .86 .90 1 ; setitemcolor opt_altnapalm backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_altnapalm forecolor .82 .86 .90 1 ; setitemcolor opt_altnapalm backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
 			name "opt_smoothmouse"
@@ -225,7 +357,7 @@
 		}
 		itemDef {
 			name "opt_radiocomm"
-			rect 146 -16 268 20
+			rect 146 -18 268 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -247,7 +379,7 @@
 		}
 		itemDef {
 			name "opt_invertmouse"
-			rect 146 10 268 22
+			rect 146 5 268 22
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
@@ -272,7 +404,7 @@
 		}
 		itemDef {
 			name "opt_autoreload"
-			rect 146 38 268 22
+			rect 146 29 268 22
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
@@ -287,8 +419,8 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			cvar cg_autoReload
-			cvarFloatList { "NEVER" 0 "ALWAYS WHEN IDLE" 1 "ON EMPTY CLICK" 2 "WHEN CLIP EMPTIES" 3 }
-			tooltip "Set when your weapon reloads"
+			cvarFloatList { "NEVER" 0 "ALWAYS" 1 "EMPTY CLICK" 2 "CLIP EMPTY" 3 }
+			tooltip "NEVER, ALWAYS (reload while idle), EMPTY CLICK (fire empty to reload), CLIP EMPTY (reload as clip empties)"
 			noPulseOnFocus
 			onFocus { setitemcolor opt_autoreload forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_autoreload backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_autoreload bordercolor 0.77 0.23 0.2 0.75 ; }
 			mouseEnter { setitemcolor opt_autoreload forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_autoreload backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_autoreload bordercolor 0.77 0.23 0.2 0.75 ; }
@@ -297,7 +429,7 @@
 		}
 		itemDef {
 			name "opt_sensitivity_slider"
-			rect 203 70 146 20
+			rect 203 52 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -322,7 +454,7 @@
 		}
 		itemDef {
 			name "cvarlabel_sens"
-			rect 268 70 20 20
+			rect 268 52 20 20
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -334,7 +466,93 @@
 			cvar "sensitivity"
 			textasint
 		}
+		itemDef {
+			name "opt_agent_hdr"
+			rect 146 72 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "AGENT OPTIONS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "opt_agent_autospawn"
+			rect 146 93 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "AUTO-DISGUISE ON SPAWN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_autoDisguiseSpawn
+			cvarFloatList { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }
+			tooltip "Automatically disguise when spawning as an Agent"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_agent_autospawn forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_agent_autospawn backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_agent_autospawn bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor opt_agent_autospawn forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_agent_autospawn backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_agent_autospawn bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor opt_agent_autospawn forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_agent_autospawn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_agent_autospawn bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor opt_agent_autospawn forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_agent_autospawn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_agent_autospawn bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "opt_agent_autoreveal"
+			rect 146 119 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "AUTO-DISGUISE WHEN REVEALED"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_autoDisguiseReveal
+			cvarFloatList { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }
+			tooltip "Automatically re-disguise after cover is blown"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_agent_autoreveal forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_agent_autoreveal backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_agent_autoreveal bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor opt_agent_autoreveal forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_agent_autoreveal backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_agent_autoreveal bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor opt_agent_autoreveal forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_agent_autoreveal backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_agent_autoreveal bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor opt_agent_autoreveal forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_agent_autoreveal backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_agent_autoreveal bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "opt_agent_speed"
+			rect 146 144 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "AGENT SPEED MATCHES DISGUISE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_adjustAgentSpeed"
+			tooltip "Adjust agent speed to match the disguised class"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_agent_speed forecolor .93 .90 .84 1 ; setitemcolor opt_agent_speed backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_agent_speed forecolor .93 .90 .84 1 ; setitemcolor opt_agent_speed backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_agent_speed forecolor .82 .86 .90 1 ; setitemcolor opt_agent_speed backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_agent_speed forecolor .82 .86 .90 1 ; setitemcolor opt_agent_speed backcolor .055 .070 .090 .55 ; }
+		}
 	}
+
 
 
 	menuDef {
@@ -3042,102 +3260,9 @@
 			decoration
 		}
 
-		itemDef {
-			name "class_agent_hdr"
-			rect 146 96 268 12
-			layout center middle
-			visible MENU_TRUE
-			cvarTest "ui_class_selected"
-			showCvar { "7" }
-			text "AGENT OPTIONS"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 9.47
-			textscale 0.17
-			forecolor 0.52 0.57 0.63 1
-			decoration
-		}
 
-		itemDef {
-			name "class_agent_speed"
-			rect 146 116 268 20
-			layout center middle
-			visible MENU_TRUE
-			cvarTest "ui_class_selected"
-			showCvar { "7" }
-			type ITEM_TYPE_CHECKBOX
-			text "AGENT SPEED MATCHES DISGUISE"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar "cg_adjustAgentSpeed"
-			tooltip "Adjust agent speed to match the disguised class"
-			noPulseOnFocus
-			onFocus { setitemcolor class_agent_speed forecolor .93 .90 .84 1 ; setitemcolor class_agent_speed backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor class_agent_speed forecolor .93 .90 .84 1 ; setitemcolor class_agent_speed backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor class_agent_speed forecolor .82 .86 .90 1 ; setitemcolor class_agent_speed backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor class_agent_speed forecolor .82 .86 .90 1 ; setitemcolor class_agent_speed backcolor .055 .070 .090 .55 ; }
-		}
 
-		itemDef {
-			name "class_agent_autospawn"
-			rect 146 141 268 22
-			layout center middle
-			visible MENU_TRUE
-			cvarTest "ui_class_selected"
-			showCvar { "7" }
-			type ITEM_TYPE_MULTI
-			text "AUTO-DISGUISE ON SPAWN"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 6
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			cvar cg_autoDisguiseSpawn
-			cvarFloatList { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }
-			tooltip "Automatically disguise when spawning as an Agent"
-			noPulseOnFocus
-			onFocus { setitemcolor class_agent_autospawn forecolor 0.93 0.9 0.84 1 ; setitemcolor class_agent_autospawn backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_agent_autospawn bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseEnter { setitemcolor class_agent_autospawn forecolor 0.93 0.9 0.84 1 ; setitemcolor class_agent_autospawn backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_agent_autospawn bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseExit { setitemcolor class_agent_autospawn forecolor 0.82 0.86 0.9 1 ; setitemcolor class_agent_autospawn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_agent_autospawn bordercolor 0.2 0.26 0.32 0.55 ; }
-			leaveFocus { setitemcolor class_agent_autospawn forecolor 0.82 0.86 0.9 1 ; setitemcolor class_agent_autospawn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_agent_autospawn bordercolor 0.2 0.26 0.32 0.55 ; }
-		}
 
-		itemDef {
-			name "class_agent_autoreveal"
-			rect 146 166 268 22
-			layout center middle
-			visible MENU_TRUE
-			cvarTest "ui_class_selected"
-			showCvar { "7" }
-			type ITEM_TYPE_MULTI
-			text "AUTO-DISGUISE WHEN REVEALED"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 6
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			cvar cg_autoDisguiseReveal
-			cvarFloatList { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }
-			tooltip "Automatically re-disguise after cover is blown"
-			noPulseOnFocus
-			onFocus { setitemcolor class_agent_autoreveal forecolor 0.93 0.9 0.84 1 ; setitemcolor class_agent_autoreveal backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_agent_autoreveal bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseEnter { setitemcolor class_agent_autoreveal forecolor 0.93 0.9 0.84 1 ; setitemcolor class_agent_autoreveal backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_agent_autoreveal bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseExit { setitemcolor class_agent_autoreveal forecolor 0.82 0.86 0.9 1 ; setitemcolor class_agent_autoreveal backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_agent_autoreveal bordercolor 0.2 0.26 0.32 0.55 ; }
-			leaveFocus { setitemcolor class_agent_autoreveal forecolor 0.82 0.86 0.9 1 ; setitemcolor class_agent_autoreveal backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_agent_autoreveal bordercolor 0.2 0.26 0.32 0.55 ; }
-		}
 
 	}
 

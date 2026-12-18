@@ -664,18 +664,6 @@ itemDef { \
 	ETF_CLASS_PAGE_HEADER(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
 	ETF_CLASS_PAGE_OVERRIDES(PAGE, CELLS_NAME, CELLS_CVAR, SHELLS_NAME, SHELLS_CVAR, ROCKETS_NAME, ROCKETS_CVAR)
 
-// Agent class page adds disguise-specific options before the discard overrides.
-#define ETF_CLASS_PAGE_AGENT(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC, CELLS_NAME, CELLS_CVAR, SHELLS_NAME, SHELLS_CVAR, ROCKETS_NAME, ROCKETS_CVAR) \
-	ETF_CLASS_PAGE_HEADER(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
-	ETF_SETTING_SECTION(PAGE, 264, "AGENT OPTIONS") \
-	ETF_SETTING_CHECKBOX(PAGE, setup_class_agent_speed, 278, "cg_adjustAgentSpeed", "AGENT SPEED MATCHES DISGUISE", "Adjust agent speed to match the disguised class") \
-	ETF_SETTING_MULTI(PAGE, setup_class_agent_autospawn, 302, "cg_autoDisguiseSpawn", "AUTO-DISGUISE ON SPAWN", { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }, "Automatically disguise when spawning as an Agent") \
-	ETF_SETTING_MULTI(PAGE, setup_class_agent_autoreveal, 326, "cg_autoDisguiseReveal", "AUTO-DISGUISE WHEN REVEALED", { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }, "Automatically re-disguise after cover is blown") \
-	ETF_SETTING_SECTION(PAGE, 352, "AMMO DISCARD OVERRIDES") \
-	ETF_SETTING_SLIDER(PAGE, CELLS_NAME, 366, CELLS_CVAR, -1, -1, 100, 1, "CELLS LIMIT", "Cells to discard for this class; -1 uses the global Fortress default") \
-	ETF_SETTING_SLIDER(PAGE, SHELLS_NAME, 392, SHELLS_CVAR, -1, -1, 100, 1, "SHELLS LIMIT", "Shells to discard for this class; -1 uses the global Fortress default") \
-	ETF_SETTING_SLIDER(PAGE, ROCKETS_NAME, 418, ROCKETS_CVAR, -1, -1, 100, 1, "ROCKETS LIMIT", "Rockets to discard for this class; -1 uses the global Fortress default")
-
 // Civilian class page has no ammo to discard.
 #define ETF_CLASS_PAGE_CIVILIAN(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
 	ETF_CLASS_PAGE_HEADER(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \

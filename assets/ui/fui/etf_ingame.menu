@@ -206,7 +206,7 @@
 			bordercolor .24 .30 .36 .45
 		}
 
-		IG_BTN(ig_setup_options, -124, 60, 84, 42, "OPTIONS", "Gameplay, input and audio options", openfromtab menu_options)
+		IG_BTN(ig_setup_options, -124, 60, 84, 42, "OPTIONS", "Gameplay, feedback, class, input and audio options", openfromtab menu_options)
 
 		IG_BTN(ig_setup_view, -124, 84, 84, 42, "VIEW", "Crosshair / view / HUD options", openfromtab menu_viewoptions)
 
