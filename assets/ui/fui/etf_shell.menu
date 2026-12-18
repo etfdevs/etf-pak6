@@ -2004,24 +2004,25 @@
 
 		// Setup / Class options landing
 		ETF_PAGE_PANEL(page_setup_classes)
-		ETF_PAGE_HEADING(page_setup_classes, "CLASS OPTIONS", "PER-CLASS CONFIGS AND CLASS-SPECIFIC OPTIONS")
+		ETF_PAGE_HEADING(page_setup_classes, "CLASS OPTIONS", "GLOBAL CLASS CONFIG, CLASS CONFIGS AND PER-CLASS OPTIONS")
 		ETF_PAGE_BACK(page_setup_classes, setup_classes_back, shellback)
-		ETF_SETTING_SECTION(page_setup_classes, 96, "CHOOSE A CLASS")
-		ETF_SETUP_LINK(page_setup_classes, setup_class_recon, 118, "RECON", uiScript setClassConfigNum 1 ; shellpush page_setup_class_recon setup_class_recon_config)
-		ETF_SETUP_LINK(page_setup_classes, setup_class_sniper, 146, "SNIPER", uiScript setClassConfigNum 2 ; shellpush page_setup_class_sniper setup_class_sniper_config)
-		ETF_SETUP_LINK(page_setup_classes, setup_class_soldier, 174, "SOLDIER", uiScript setClassConfigNum 3 ; shellpush page_setup_class_soldier setup_class_soldier_config)
-		ETF_SETUP_LINK(page_setup_classes, setup_class_grenadier, 202, "GRENADIER", uiScript setClassConfigNum 4 ; shellpush page_setup_class_grenadier setup_class_grenadier_config)
-		ETF_SETUP_LINK(page_setup_classes, setup_class_paramedic, 230, "PARAMEDIC", uiScript setClassConfigNum 5 ; shellpush page_setup_class_paramedic setup_class_paramedic_config)
-		ETF_SETUP_LINK(page_setup_classes, setup_class_minigunner, 258, "MINIGUNNER", uiScript setClassConfigNum 6 ; shellpush page_setup_class_minigunner setup_class_minigunner_config)
-		ETF_SETUP_LINK(page_setup_classes, setup_class_flametrooper, 286, "FLAME TROOPER", uiScript setClassConfigNum 7 ; shellpush page_setup_class_flametrooper setup_class_flametrooper_config)
-		ETF_SETUP_LINK(page_setup_classes, setup_class_agent, 314, "AGENT", uiScript setClassConfigNum 8 ; shellpush page_setup_class_agent setup_class_agent_config)
-		ETF_SETUP_LINK(page_setup_classes, setup_class_engineer, 342, "ENGINEER", uiScript setClassConfigNum 9 ; shellpush page_setup_class_engineer setup_class_engineer_config)
-		ETF_SETUP_LINK(page_setup_classes, setup_class_civilian, 370, "CIVILIAN", uiScript setClassConfigNum 10 ; shellpush page_setup_class_civilian setup_class_civilian_config)
+		ETF_SETTING_SECTION(page_setup_classes, 96, "GLOBAL CLASS CONFIGS")
+		ETF_SETTING_MULTI(page_setup_classes, setup_classes_mode, 114, "cg_execClassConfigs", "USE ALL CLASS CONFIGS", { "OFF" 0 "FIRST SPAWN" 1 "ALL SPAWNS" 2 }, "Set when class config files are executed; overrides per-class activation modes")
+		ETF_SETUP_LINK(page_setup_classes, setup_class_recon, 140, "RECON", uiScript setClassConfigNum 1 ; shellpush page_setup_class_recon setup_class_recon_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_sniper, 167, "SNIPER", uiScript setClassConfigNum 2 ; shellpush page_setup_class_sniper setup_class_sniper_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_soldier, 194, "SOLDIER", uiScript setClassConfigNum 3 ; shellpush page_setup_class_soldier setup_class_soldier_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_grenadier, 221, "GRENADIER", uiScript setClassConfigNum 4 ; shellpush page_setup_class_grenadier setup_class_grenadier_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_paramedic, 248, "PARAMEDIC", uiScript setClassConfigNum 5 ; shellpush page_setup_class_paramedic setup_class_paramedic_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_minigunner, 275, "MINIGUNNER", uiScript setClassConfigNum 6 ; shellpush page_setup_class_minigunner setup_class_minigunner_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_flametrooper, 302, "FLAME TROOPER", uiScript setClassConfigNum 7 ; shellpush page_setup_class_flametrooper setup_class_flametrooper_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_agent, 329, "AGENT", uiScript setClassConfigNum 8 ; shellpush page_setup_class_agent setup_class_agent_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_engineer, 356, "ENGINEER", uiScript setClassConfigNum 9 ; shellpush page_setup_class_engineer setup_class_engineer_config)
+		ETF_SETUP_LINK(page_setup_classes, setup_class_civilian, 383, "CIVILIAN", uiScript setClassConfigNum 10 ; shellpush page_setup_class_civilian setup_class_civilian_config)
 		itemDef {
 			group page_setup_classes
 			cvarTest "ui_shell_page"
 			showCvar { page_setup_classes }
-			rect 272 410 40 12
+			rect 272 416 40 12
 			layout stretch top
 			visible MENU_TRUE
 			decoration
@@ -2035,32 +2036,30 @@
 		}
 
 		// Setup / Class pages
-		ETF_CLASS_PAGE(page_setup_class_recon, setup_class_recon_back, setup_class_recon_config, setup_class_recon_save, setup_class_recon_load, 1, "RECON", "An extremely fast, lightly armoured class.\nBuilt for flag runs and rapid response.")
-		ETF_CLASS_PAGE(page_setup_class_sniper, setup_class_sniper_back, setup_class_sniper_config, setup_class_sniper_save, setup_class_sniper_load, 2, "SNIPER", "Long-range specialist with high accuracy.\nControls sightlines with the sniper rifle.")
-		ETF_CLASS_PAGE(page_setup_class_soldier, setup_class_soldier_back, setup_class_soldier_config, setup_class_soldier_save, setup_class_soldier_load, 3, "SOLDIER", "General-purpose combat class.\nRocket launcher and heavy armour.")
-		ETF_CLASS_PAGE(page_setup_class_grenadier, setup_class_grenadier_back, setup_class_grenadier_config, setup_class_grenadier_save, setup_class_grenadier_load, 4, "GRENADIER", "Area denial and splash damage.\nGrenade launcher and pipe launcher.")
-		ETF_CLASS_PAGE(page_setup_class_paramedic, setup_class_paramedic_back, setup_class_paramedic_config, setup_class_paramedic_save, setup_class_paramedic_load, 5, "PARAMEDIC", "Medium-armoured support class.\nHeals teammates and revives the fallen.")
-		ETF_CLASS_PAGE(page_setup_class_minigunner, setup_class_minigunner_back, setup_class_minigunner_config, setup_class_minigunner_save, setup_class_minigunner_load, 6, "MINIGUNNER", "Heavy weapons and heavy armour.\nVery slow, but devastating up close.")
-		ETF_CLASS_PAGE(page_setup_class_flametrooper, setup_class_flametrooper_back, setup_class_flametrooper_config, setup_class_flametrooper_save, setup_class_flametrooper_load, 7, "FLAME TROOPER", "Fast lightweight attacker.\nFlamethrower and napalm cannon.")
-		ETF_CLASS_PAGE(page_setup_class_agent, setup_class_agent_back, setup_class_agent_config, setup_class_agent_save, setup_class_agent_load, 8, "AGENT", "Infiltrator with disguises.\nDart gun, double barrel and gas grenades.")
-		ETF_CLASS_PAGE(page_setup_class_engineer, setup_class_engineer_back, setup_class_engineer_config, setup_class_engineer_save, setup_class_engineer_load, 9, "ENGINEER", "Ultimate defensive class.\nBuilds autosentries and supply stations.")
-		ETF_CLASS_PAGE(page_setup_class_civilian, setup_class_civilian_back, setup_class_civilian_config, setup_class_civilian_save, setup_class_civilian_load, 10, "CIVILIAN", "Target-practice class.\nFragile and carrying only an axe.")
+		ETF_CLASS_PAGE(page_setup_class_recon, setup_class_recon_back, setup_class_recon_config, setup_class_recon_save, setup_class_recon_load, 1, "RECON", ETF_CLASS_DESC_RECON, setup_class_recon_cells, "discard_recon_cells", setup_class_recon_shells, "discard_recon_shells", setup_class_recon_rockets, "discard_recon_rockets")
+		ETF_CLASS_PAGE(page_setup_class_sniper, setup_class_sniper_back, setup_class_sniper_config, setup_class_sniper_save, setup_class_sniper_load, 2, "SNIPER", ETF_CLASS_DESC_SNIPER, setup_class_sniper_cells, "discard_sniper_cells", setup_class_sniper_shells, "discard_sniper_shells", setup_class_sniper_rockets, "discard_sniper_rockets")
+		ETF_CLASS_PAGE(page_setup_class_soldier, setup_class_soldier_back, setup_class_soldier_config, setup_class_soldier_save, setup_class_soldier_load, 3, "SOLDIER", ETF_CLASS_DESC_SOLDIER, setup_class_soldier_cells, "discard_soldier_cells", setup_class_soldier_shells, "discard_soldier_shells", setup_class_soldier_rockets, "discard_soldier_rockets")
+		ETF_CLASS_PAGE(page_setup_class_grenadier, setup_class_grenadier_back, setup_class_grenadier_config, setup_class_grenadier_save, setup_class_grenadier_load, 4, "GRENADIER", ETF_CLASS_DESC_GRENADIER, setup_class_grenadier_cells, "discard_grenadier_cells", setup_class_grenadier_shells, "discard_grenadier_shells", setup_class_grenadier_rockets, "discard_grenadier_rockets")
+		ETF_CLASS_PAGE(page_setup_class_paramedic, setup_class_paramedic_back, setup_class_paramedic_config, setup_class_paramedic_save, setup_class_paramedic_load, 5, "PARAMEDIC", ETF_CLASS_DESC_PARAMEDIC, setup_class_paramedic_cells, "discard_paramedic_cells", setup_class_paramedic_shells, "discard_paramedic_shells", setup_class_paramedic_rockets, "discard_paramedic_rockets")
+		ETF_CLASS_PAGE(page_setup_class_minigunner, setup_class_minigunner_back, setup_class_minigunner_config, setup_class_minigunner_save, setup_class_minigunner_load, 6, "MINIGUNNER", ETF_CLASS_DESC_MINIGUNNER, setup_class_minigunner_cells, "discard_minigunner_cells", setup_class_minigunner_shells, "discard_minigunner_shells", setup_class_minigunner_rockets, "discard_minigunner_rockets")
+		ETF_CLASS_PAGE(page_setup_class_flametrooper, setup_class_flametrooper_back, setup_class_flametrooper_config, setup_class_flametrooper_save, setup_class_flametrooper_load, 7, "FLAME TROOPER", ETF_CLASS_DESC_FLAMETROOPER, setup_class_flametrooper_cells, "discard_flametrooper_cells", setup_class_flametrooper_shells, "discard_flametrooper_shells", setup_class_flametrooper_rockets, "discard_flametrooper_rockets")
+		ETF_CLASS_PAGE_AGENT(page_setup_class_agent, setup_class_agent_back, setup_class_agent_config, setup_class_agent_save, setup_class_agent_load, 8, "AGENT", ETF_CLASS_DESC_AGENT, setup_class_agent_cells, "discard_agent_cells", setup_class_agent_shells, "discard_agent_shells", setup_class_agent_rockets, "discard_agent_rockets")
+		ETF_CLASS_PAGE(page_setup_class_engineer, setup_class_engineer_back, setup_class_engineer_config, setup_class_engineer_save, setup_class_engineer_load, 9, "ENGINEER", ETF_CLASS_DESC_ENGINEER, setup_class_engineer_cells, "discard_engineer_cells", setup_class_engineer_shells, "discard_engineer_shells", setup_class_engineer_rockets, "discard_engineer_rockets")
+		ETF_CLASS_PAGE_CIVILIAN(page_setup_class_civilian, setup_class_civilian_back, setup_class_civilian_config, setup_class_civilian_save, setup_class_civilian_load, 10, "CIVILIAN", ETF_CLASS_DESC_CIVILIAN)
 
 		// Setup / Fortress options
 		ETF_PAGE_PANEL(page_setup_fortress)
 		ETF_PAGE_HEADING(page_setup_fortress, "FORTRESS OPTIONS", "ETF-SPECIFIC GAMEPLAY AND HUD FEATURES")
 		ETF_PAGE_BACK(page_setup_fortress, setup_fortress_back, shellback)
 		ETF_SETTING_SECTION(page_setup_fortress, 96, "FORTRESS GAMEPLAY")
-		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_configs, 114, "cg_execClassConfigs", "USE ALL CLASS CONFIGS", { "OFF" 0 "FIRST SPAWN" 1 "ALL SPAWNS" 2 }, "Set when class config files are executed")
-		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_mapconfigs, 142, "cg_execMapConfigs", "MAP CONFIGS", "Execute map-specific configuration files")
-		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_classsound, 166, "cg_playClassSound", "CLASS SPAWN SOUND", { "OFF" 0 "DEFAULT VOICE" 1 "ALTERNATE VOICE" 2 }, "Play a class voice when you spawn as a new class")
-		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_agentspeed, 190, "cg_adjustAgentSpeed", "AGENT SPEED MATCHES DISGUISE", "Adjust agent speed to match the disguised class")
-		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_oldmenus, 214, "cg_oldSkoolMenu", "OLD POPUP MENUS", "Use the legacy popup menu style")
-		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_obits, 238, "cg_filterObituaries", "FILTER OBITUARIES", "Disable death messages")
-		ETF_SETTING_SECTION(page_setup_fortress, 268, "FORTRESS HUD")
-		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_sortmode, 286, "cg_scoreboardsortmode", "SCOREBOARD SORT", { "TEAM" 0 "NAME" 1 "SCORE" 2 "PING" 3 }, "Default scoreboard sorting mode")
-		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_snapshot, 310, "cg_scoreSnapshot", "SCOREBOARD SNAPSHOT", { "OFF" 0 "TGA" 1 "JPEG" 2 }, "Save an image of the scoreboard at game end")
-		ETF_SETUP_LINK(page_setup_fortress, setup_fortress_extra, 344, "TIMERS & AMMO LIMITS", shellpush page_setup_fortress_extra setup_fortress_timer1)
+		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_mapconfigs, 114, "cg_execMapConfigs", "MAP CONFIGS", "Execute map-specific configuration files")
+		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_classsound, 140, "cg_playClassSound", "CLASS SPAWN SOUND", { "OFF" 0 "DEFAULT VOICE" 1 "ALTERNATE VOICE" 2 }, "Play a class voice when you spawn as a new class")
+		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_oldmenus, 166, "cg_oldSkoolMenu", "OLD POPUP MENUS", "Use the legacy popup menu style")
+		ETF_SETTING_CHECKBOX(page_setup_fortress, setup_fortress_obits, 190, "cg_filterObituaries", "FILTER OBITUARIES", "Disable death messages")
+		ETF_SETTING_SECTION(page_setup_fortress, 220, "FORTRESS HUD")
+		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_sortmode, 238, "cg_scoreboardsortmode", "SCOREBOARD SORT", { "TEAM" 0 "NAME" 1 "SCORE" 2 "PING" 3 }, "Default scoreboard sorting mode")
+		ETF_SETTING_MULTI(page_setup_fortress, setup_fortress_snapshot, 262, "cg_scoreSnapshot", "SCOREBOARD SNAPSHOT", { "OFF" 0 "TGA" 1 "JPEG" 2 }, "Save an image of the scoreboard at game end")
+		ETF_SETUP_LINK(page_setup_fortress, setup_fortress_extra, 294, "TIMERS & AMMO LIMITS", shellpush page_setup_fortress_extra setup_fortress_timer1)
 
 		// Setup / Fortress timers & ammo
 		ETF_PAGE_PANEL(page_setup_fortress_extra)
@@ -2098,10 +2097,10 @@
 			leaveFocus { setitemcolor setup_fortress_primesound forecolor .82 .86 .90 1 ; setitemcolor setup_fortress_primesound backcolor .055 .070 .090 .55 ; }
 		}
 		ETF_SETUP_LINK(page_setup_fortress_extra, setup_fortress_playsound, 214, "PLAY TIMER SOUND", uiScript playGrenSound)
-		ETF_SETTING_SECTION(page_setup_fortress_extra, 252, "AMMO DISCARD LIMITS")
-		ETF_SETTING_SLIDER(page_setup_fortress_extra, setup_fortress_cells, 268, "discard_cells", -1, -1, 100, 1, "DISCARD CELLS", "How many cells to discard")
-		ETF_SETTING_SLIDER(page_setup_fortress_extra, setup_fortress_shells, 296, "discard_shells", -1, -1, 100, 1, "DISCARD SHELLS", "How many shells to discard")
-		ETF_SETTING_SLIDER(page_setup_fortress_extra, setup_fortress_rockets, 324, "discard_rockets", -1, -1, 100, 1, "DISCARD ROCKETS", "How many rockets to discard")
+		ETF_SETTING_SECTION(page_setup_fortress_extra, 252, "DEFAULT AMMO DISCARD LIMITS")
+		ETF_SETTING_SLIDER(page_setup_fortress_extra, setup_fortress_cells, 268, "discard_cells", -1, -1, 100, 1, "DEFAULT CELLS", "Default cells to discard; classes set to -1 use this")
+		ETF_SETTING_SLIDER(page_setup_fortress_extra, setup_fortress_shells, 296, "discard_shells", -1, -1, 100, 1, "DEFAULT SHELLS", "Default shells to discard; classes set to -1 use this")
+		ETF_SETTING_SLIDER(page_setup_fortress_extra, setup_fortress_rockets, 324, "discard_rockets", -1, -1, 100, 1, "DEFAULT ROCKETS", "Default rockets to discard; classes set to -1 use this")
 		itemDef {
 			group page_setup_fortress_extra
 			cvarTest "ui_shell_page"
@@ -2110,7 +2109,7 @@
 			layout stretch top
 			visible MENU_TRUE
 			decoration
-			text "DISCARD LIMITS ARE APPLIED WHEN DISCARDING AMMO"
+			text "PER-CLASS OVERRIDES LIVE UNDER CLASS OPTIONS"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 10

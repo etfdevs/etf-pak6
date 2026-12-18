@@ -565,8 +565,8 @@ itemDef { \
 	} \
 	ETF_SETUP_LINK(PAGE, CLEAR_NAME, 390, "CLEAR SELECTED BINDING", uiScript clearBinding)
 
-// Per-class options page: config activation toggle plus save/load actions.
-#define ETF_CLASS_PAGE(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
+// Shared class page header: description, class config activation, save/load.
+#define ETF_CLASS_PAGE_HEADER(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
 	ETF_PAGE_PANEL(PAGE) \
 	ETF_PAGE_HEADING(PAGE, TITLE, "CLASS CONFIG AND PER-CLASS OPTIONS") \
 	ETF_PAGE_BACK(PAGE, BACK_NAME, shellback) \
@@ -574,7 +574,7 @@ itemDef { \
 		group PAGE \
 		cvarTest "ui_shell_page" \
 		showCvar { PAGE } \
-		rect 272 98 40 26 \
+		rect 272 96 40 24 \
 		layout stretch top \
 		visible MENU_TRUE \
 		type ITEM_TYPE_MLTEXT \
@@ -588,13 +588,13 @@ itemDef { \
 		textstyle ITEM_TEXTSTYLE_NORMAL \
 		forecolor .58 .62 .68 1 \
 	} \
-	ETF_SETTING_SECTION(PAGE, 132, "CLASS CONFIG") \
+	ETF_SETTING_SECTION(PAGE, 124, "CLASS CONFIG") \
 	itemDef { \
 		group PAGE \
 		cvarTest "ui_shell_page" \
 		showCvar { PAGE } \
 		name CONFIG_NAME \
-		rect 272 150 40 30 \
+		rect 272 140 40 30 \
 		layout stretch top \
 		visible MENU_TRUE \
 		type ITEM_TYPE_OWNERDRAW \
@@ -618,34 +618,79 @@ itemDef { \
 		group PAGE \
 		cvarTest "ui_shell_page" \
 		showCvar { PAGE } \
-		rect 272 190 40 36 \
+		rect 272 172 40 20 \
 		layout stretch top \
 		visible MENU_TRUE \
 		type ITEM_TYPE_MLTEXT \
 		special 10 \
 		decoration \
-		text "Runs this class's config when you spawn.\nClick the status above to cycle: off, first spawn, all spawns.\nIf ALL CLASS CONFIGS is on, it overrides this." \
+		text "Runs this class's config on spawn; click status above to cycle.\nUSE ALL CLASS CONFIGS overrides this." \
 		textalign ITEM_ALIGN_LEFT \
 		textalignx 2 \
 		textaligny 10 \
-		textscale .18 \
+		textscale .17 \
 		textstyle ITEM_TEXTSTYLE_NORMAL \
 		forecolor .52 .57 .63 1 \
 	} \
-	ETF_SETTING_SECTION(PAGE, 226, "CONFIG FILE") \
-	ETF_SETUP_LINK(PAGE, SAVE_NAME, 244, "SAVE CURRENT SETTINGS TO CLASS CONFIG", uiScript setClassConfigNum NUM ; uiScript setConfigReadMode CONFIG_READ_CLASS ; uiScript saveBindings ; uiScript setConfigReadMode CONFIG_READ_NORMAL) \
-	ETF_SETUP_LINK(PAGE, LOAD_NAME, 272, "LOAD CLASS CONFIG NOW", uiScript setClassConfigNum NUM ; uiScript setConfigReadMode CONFIG_READ_CLASS ; uiScript ExecConfig ; uiScript setConfigReadMode CONFIG_READ_NORMAL) \
+	ETF_SETTING_SECTION(PAGE, 194, "CONFIG FILE") \
+	ETF_SETUP_LINK(PAGE, SAVE_NAME, 210, "SAVE CURRENT SETTINGS TO CLASS CONFIG", uiScript setClassConfigNum NUM ; uiScript setConfigReadMode CONFIG_READ_CLASS ; uiScript saveBindings ; uiScript setConfigReadMode CONFIG_READ_NORMAL) \
+	ETF_SETUP_LINK(PAGE, LOAD_NAME, 236, "LOAD CLASS CONFIG NOW", uiScript setClassConfigNum NUM ; uiScript setConfigReadMode CONFIG_READ_CLASS ; uiScript ExecConfig ; uiScript setConfigReadMode CONFIG_READ_NORMAL)
+
+// Per-class discard override sliders shown below the shared class page header.
+#define ETF_CLASS_PAGE_OVERRIDES(PAGE, CELLS_NAME, CELLS_CVAR, SHELLS_NAME, SHELLS_CVAR, ROCKETS_NAME, ROCKETS_CVAR) \
+	ETF_SETTING_SECTION(PAGE, 266, "AMMO DISCARD OVERRIDES") \
+	ETF_SETTING_SLIDER(PAGE, CELLS_NAME, 284, CELLS_CVAR, -1, -1, 100, 1, "CELLS LIMIT", "Cells to discard for this class; -1 uses the global Fortress default") \
+	ETF_SETTING_SLIDER(PAGE, SHELLS_NAME, 312, SHELLS_CVAR, -1, -1, 100, 1, "SHELLS LIMIT", "Shells to discard for this class; -1 uses the global Fortress default") \
+	ETF_SETTING_SLIDER(PAGE, ROCKETS_NAME, 340, ROCKETS_CVAR, -1, -1, 100, 1, "ROCKETS LIMIT", "Rockets to discard for this class; -1 uses the global Fortress default") \
 	itemDef { \
 		group PAGE \
 		cvarTest "ui_shell_page" \
 		showCvar { PAGE } \
-		rect 272 310 40 34 \
+		rect 272 366 40 12 \
+		layout stretch top \
+		visible MENU_TRUE \
+		decoration \
+		text "SET A LIMIT TO -1 TO USE THE GLOBAL FORTRESS DEFAULT" \
+		textalign ITEM_ALIGN_LEFT \
+		textalignx 2 \
+		textaligny 10 \
+		textscale .17 \
+		textstyle ITEM_TEXTSTYLE_NORMAL \
+		forecolor .38 .43 .49 1 \
+	}
+
+// Standard class page with per-class discard overrides.
+#define ETF_CLASS_PAGE(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC, CELLS_NAME, CELLS_CVAR, SHELLS_NAME, SHELLS_CVAR, ROCKETS_NAME, ROCKETS_CVAR) \
+	ETF_CLASS_PAGE_HEADER(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
+	ETF_CLASS_PAGE_OVERRIDES(PAGE, CELLS_NAME, CELLS_CVAR, SHELLS_NAME, SHELLS_CVAR, ROCKETS_NAME, ROCKETS_CVAR)
+
+// Agent class page adds disguise-specific options before the discard overrides.
+#define ETF_CLASS_PAGE_AGENT(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC, CELLS_NAME, CELLS_CVAR, SHELLS_NAME, SHELLS_CVAR, ROCKETS_NAME, ROCKETS_CVAR) \
+	ETF_CLASS_PAGE_HEADER(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
+	ETF_SETTING_SECTION(PAGE, 264, "AGENT OPTIONS") \
+	ETF_SETTING_CHECKBOX(PAGE, setup_class_agent_speed, 278, "cg_adjustAgentSpeed", "AGENT SPEED MATCHES DISGUISE", "Adjust agent speed to match the disguised class") \
+	ETF_SETTING_MULTI(PAGE, setup_class_agent_autospawn, 302, "cg_autoDisguiseSpawn", "AUTO-DISGUISE ON SPAWN", { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }, "Automatically disguise when spawning as an Agent") \
+	ETF_SETTING_MULTI(PAGE, setup_class_agent_autoreveal, 326, "cg_autoDisguiseReveal", "AUTO-DISGUISE WHEN REVEALED", { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }, "Automatically re-disguise after cover is blown") \
+	ETF_SETTING_SECTION(PAGE, 352, "AMMO DISCARD OVERRIDES") \
+	ETF_SETTING_SLIDER(PAGE, CELLS_NAME, 366, CELLS_CVAR, -1, -1, 100, 1, "CELLS LIMIT", "Cells to discard for this class; -1 uses the global Fortress default") \
+	ETF_SETTING_SLIDER(PAGE, SHELLS_NAME, 392, SHELLS_CVAR, -1, -1, 100, 1, "SHELLS LIMIT", "Shells to discard for this class; -1 uses the global Fortress default") \
+	ETF_SETTING_SLIDER(PAGE, ROCKETS_NAME, 418, ROCKETS_CVAR, -1, -1, 100, 1, "ROCKETS LIMIT", "Rockets to discard for this class; -1 uses the global Fortress default")
+
+// Civilian class page has no ammo to discard.
+#define ETF_CLASS_PAGE_CIVILIAN(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
+	ETF_CLASS_PAGE_HEADER(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
+	ETF_SETTING_SECTION(PAGE, 266, "AMMO DISCARD OVERRIDES") \
+	itemDef { \
+		group PAGE \
+		cvarTest "ui_shell_page" \
+		showCvar { PAGE } \
+		rect 272 284 40 24 \
 		layout stretch top \
 		visible MENU_TRUE \
 		type ITEM_TYPE_MLTEXT \
 		special 10 \
 		decoration \
-		text "Class configs save archived settings such as binds, crosshair,\nHUD and effects to classconfigs. Class-specific options\nwill be added to this page as they become available." \
+		text "THE CIVILIAN HAS NO AMMO TO DISCARD.\nCONFIG ACTIVATION AND SAVE/LOAD STILL APPLY." \
 		textalign ITEM_ALIGN_LEFT \
 		textalignx 2 \
 		textaligny 10 \

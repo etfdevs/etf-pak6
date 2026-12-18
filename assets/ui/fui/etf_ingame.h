@@ -208,6 +208,74 @@ itemDef { \
 	leaveFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .57 .15 .13 1 ; } \
 }
 
+// Per-class discard override slider + numeric value for the Classes modal.
+#define IG_CLASS_OVERRIDE_SLIDER(SLIDER_NAME, VALUE_NAME, CLASSVAL, CVAR, Y, LABEL, DETAIL) \
+itemDef { \
+	name SLIDER_NAME \
+	rect 181 Y 146 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	cvarTest "ui_class_selected" \
+	showCvar { CLASSVAL } \
+	type ITEM_TYPE_SLIDER \
+	text LABEL \
+	textalign ITEM_ALIGN_RIGHT \
+	textalignx 0 \
+	textaligny 12.47 \
+	textscale 0.17 \
+	forecolor 0.72 0.76 0.8 1 \
+	backcolor 0.055 0.07 0.09 0.85 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.2 0.26 0.32 0.55 \
+	cvarfloat CVAR -1 -1 100 \
+	scale 1 \
+	tooltip DETAIL \
+	noPulseOnFocus \
+	onFocus { setitemcolor SLIDER_NAME bordercolor .77 .23 .20 .80 ; } \
+	mouseEnter { setitemcolor SLIDER_NAME bordercolor .77 .23 .20 .80 ; } \
+	mouseExit { setitemcolor SLIDER_NAME bordercolor .28 .34 .40 .65 ; } \
+	leaveFocus { setitemcolor SLIDER_NAME bordercolor .28 .34 .40 .65 ; } \
+} \
+itemDef { \
+	name VALUE_NAME \
+	rect 268 Y 20 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	cvarTest "ui_class_selected" \
+	showCvar { CLASSVAL } \
+	type ITEM_TYPE_TEXT \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 0 \
+	textaligny 13.47 \
+	textscale 0.17 \
+	forecolor 0.72 0.76 0.8 1 \
+	decoration \
+	cvar CVAR \
+	textasint \
+}
+
+// Selected class description block in the Classes modal.
+#define IG_CLASS_DESC_ITEM(NAME, CLASSVAL, TEXT) \
+itemDef { \
+	name NAME \
+	rect -146 116 268 24 \
+	layout center middle \
+	visible MENU_TRUE \
+	cvarTest "ui_class_selected" \
+	showCvar { CLASSVAL } \
+	type ITEM_TYPE_MLTEXT \
+	special 10 \
+	decoration \
+	text TEXT \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 2 \
+	textaligny 10 \
+	textscale 0.17 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor 0.58 0.62 0.68 1 \
+}
+
 // ----------------------------------------------------------------
 // Standard modal page chrome shared by in-game full panels
 // (server info, admin screens, options/setup pages).

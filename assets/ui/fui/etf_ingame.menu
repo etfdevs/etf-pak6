@@ -196,7 +196,7 @@
 
 		itemDef {
 			name "ig_setup_panel"
-			rect -124 56 92 128
+			rect -124 56 92 176
 			layout center top
 			visible MENU_TRUE
 			decoration
@@ -206,15 +206,19 @@
 			bordercolor .24 .30 .36 .45
 		}
 
-		IG_BTN(ig_setup_options, -124, 60, 84, 42, "OPTIONS", "Gameplay and player options", openfromtab menu_options)
+		IG_BTN(ig_setup_options, -124, 60, 84, 42, "OPTIONS", "Gameplay, input and audio options", openfromtab menu_options)
 
 		IG_BTN(ig_setup_view, -124, 84, 84, 42, "VIEW", "Crosshair / view / HUD options", openfromtab menu_viewoptions)
 
 		IG_BTN(ig_setup_controls, -124, 108, 84, 42, "CONTROLS", "Key bindings / mouse and sensitivity", openfromtab menu_controls)
 
-		IG_BTN(ig_setup_system, -124, 132, 84, 42, "SYSTEM", "Display / sound / network / memory", openfromtab menu_system)
+		IG_BTN(ig_setup_classes, -124, 132, 84, 42, "CLASSES", "Per-class configs and class-specific options", openfromtab menu_classes)
 
-		IG_BTN(ig_setup_selhud, -124, 156, 84, 42, "SELECT HUD", "Choose a HUD layout and style", openfromtab menu_selecthud)
+		IG_BTN(ig_setup_fortress, -124, 156, 84, 42, "FORTRESS", "ETF-specific gameplay, HUD, timers and defaults", openfromtab menu_fortress)
+
+		IG_BTN(ig_setup_system, -124, 180, 84, 42, "SYSTEM", "Display / sound / network / memory", openfromtab menu_system)
+
+		IG_BTN(ig_setup_selhud, -124, 204, 84, 42, "SELECT HUD", "Choose a HUD layout and style", openfromtab menu_selecthud)
 
 		IG_TAB_SCRIM_HIT(ig_setup_scrim, menu_ingame_setup)
 	}

@@ -115,7 +115,7 @@
 		}
 		itemDef {
 			name "opt_showtooltips"
-			rect -216 -42 128 20
+			rect -146 -40 268 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -136,118 +136,8 @@
 			leaveFocus { setitemcolor opt_showtooltips forecolor .82 .86 .90 1 ; setitemcolor opt_showtooltips backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
-			name "opt_adjustagentspeed"
-			rect -216 -20 128 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "ADJUST AGENT SPEED"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar "cg_adjustAgentSpeed"
-			tooltip "Adjust agent speed to match disguised class"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_adjustagentspeed forecolor .93 .90 .84 1 ; setitemcolor opt_adjustagentspeed backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor opt_adjustagentspeed forecolor .93 .90 .84 1 ; setitemcolor opt_adjustagentspeed backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor opt_adjustagentspeed forecolor .82 .86 .90 1 ; setitemcolor opt_adjustagentspeed backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor opt_adjustagentspeed forecolor .82 .86 .90 1 ; setitemcolor opt_adjustagentspeed backcolor .055 .070 .090 .55 ; }
-		}
-		itemDef {
-			name "opt_mapconfigs"
-			rect -216 2 128 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "USE MAP CONFIGS"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar "cg_execMapConfigs"
-			tooltip "Execute map-specific configuration"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_mapconfigs forecolor .93 .90 .84 1 ; setitemcolor opt_mapconfigs backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor opt_mapconfigs forecolor .93 .90 .84 1 ; setitemcolor opt_mapconfigs backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor opt_mapconfigs forecolor .82 .86 .90 1 ; setitemcolor opt_mapconfigs backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor opt_mapconfigs forecolor .82 .86 .90 1 ; setitemcolor opt_mapconfigs backcolor .055 .070 .090 .55 ; }
-		}
-		itemDef {
-			name "opt_filterobits"
-			rect -216 24 128 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "FILTER OBITUARIES"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar "cg_filterObituaries"
-			tooltip "Disable death messages"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_filterobits forecolor .93 .90 .84 1 ; setitemcolor opt_filterobits backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor opt_filterobits forecolor .93 .90 .84 1 ; setitemcolor opt_filterobits backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor opt_filterobits forecolor .82 .86 .90 1 ; setitemcolor opt_filterobits backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor opt_filterobits forecolor .82 .86 .90 1 ; setitemcolor opt_filterobits backcolor .055 .070 .090 .55 ; }
-		}
-		itemDef {
-			name "opt_oldstylemenus"
-			rect -216 46 128 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "OLD POPUP MENUS"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar "cg_oldSkoolMenu"
-			tooltip "Use the legacy popup menu style"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_oldstylemenus forecolor .93 .90 .84 1 ; setitemcolor opt_oldstylemenus backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor opt_oldstylemenus forecolor .93 .90 .84 1 ; setitemcolor opt_oldstylemenus backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor opt_oldstylemenus forecolor .82 .86 .90 1 ; setitemcolor opt_oldstylemenus backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor opt_oldstylemenus forecolor .82 .86 .90 1 ; setitemcolor opt_oldstylemenus backcolor .055 .070 .090 .55 ; }
-		}
-		itemDef {
-			name "opt_classmodels"
-			rect -216 68 128 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "3D CLASS MODELS"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar "ui_class_models"
-			tooltip "Show animated 3D class models instead of static class images"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_classmodels forecolor .93 .90 .84 1 ; setitemcolor opt_classmodels backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor opt_classmodels forecolor .93 .90 .84 1 ; setitemcolor opt_classmodels backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor opt_classmodels forecolor .82 .86 .90 1 ; setitemcolor opt_classmodels backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor opt_classmodels forecolor .82 .86 .90 1 ; setitemcolor opt_classmodels backcolor .055 .070 .090 .55 ; }
-		}
-		itemDef {
 			name "opt_autodownload"
-			rect -80 -42 128 20
+			rect -146 -16 268 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -268,30 +158,8 @@
 			leaveFocus { setitemcolor opt_autodownload forecolor .82 .86 .90 1 ; setitemcolor opt_autodownload backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
-			name "opt_smoothmouse"
-			rect -80 -20 128 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "SMOOTH MOUSE"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar m_filter
-			tooltip "Smooths out mouse movement"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_smoothmouse forecolor .93 .90 .84 1 ; setitemcolor opt_smoothmouse backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor opt_smoothmouse forecolor .93 .90 .84 1 ; setitemcolor opt_smoothmouse backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor opt_smoothmouse forecolor .82 .86 .90 1 ; setitemcolor opt_smoothmouse backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor opt_smoothmouse forecolor .82 .86 .90 1 ; setitemcolor opt_smoothmouse backcolor .055 .070 .090 .55 ; }
-		}
-		itemDef {
 			name "opt_weaponpredict"
-			rect -80 2 128 20
+			rect -146 8 268 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -303,7 +171,7 @@
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.55
 			style WINDOW_STYLE_FILLED
-			cvar cg_predictWeapons
+			cvar "cg_predictWeapons"
 			tooltip "Enables the prediction of hitscan weapons"
 			noPulseOnFocus
 			onFocus { setitemcolor opt_weaponpredict forecolor .93 .90 .84 1 ; setitemcolor opt_weaponpredict backcolor .77 .23 .20 .24 ; }
@@ -312,8 +180,52 @@
 			leaveFocus { setitemcolor opt_weaponpredict forecolor .82 .86 .90 1 ; setitemcolor opt_weaponpredict backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
+			name "opt_classmodels"
+			rect -146 32 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "3D CLASS MODELS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "ui_class_models"
+			tooltip "Show animated 3D class models instead of static class images"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_classmodels forecolor .93 .90 .84 1 ; setitemcolor opt_classmodels backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_classmodels forecolor .93 .90 .84 1 ; setitemcolor opt_classmodels backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_classmodels forecolor .82 .86 .90 1 ; setitemcolor opt_classmodels backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_classmodels forecolor .82 .86 .90 1 ; setitemcolor opt_classmodels backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "opt_smoothmouse"
+			rect 146 -40 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "SMOOTH MOUSE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "m_filter"
+			tooltip "Smooths out mouse movement"
+			noPulseOnFocus
+			onFocus { setitemcolor opt_smoothmouse forecolor .93 .90 .84 1 ; setitemcolor opt_smoothmouse backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor opt_smoothmouse forecolor .93 .90 .84 1 ; setitemcolor opt_smoothmouse backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor opt_smoothmouse forecolor .82 .86 .90 1 ; setitemcolor opt_smoothmouse backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor opt_smoothmouse forecolor .82 .86 .90 1 ; setitemcolor opt_smoothmouse backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
 			name "opt_radiocomm"
-			rect -80 24 128 20
+			rect 146 -16 268 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -325,7 +237,7 @@
 			forecolor 0.82 0.86 0.9 1
 			backcolor 0.055 0.07 0.09 0.55
 			style WINDOW_STYLE_FILLED
-			cvar cg_teamchatsounds
+			cvar "cg_teamchatsounds"
 			tooltip "Play radio communication sounds from your team mates"
 			noPulseOnFocus
 			onFocus { setitemcolor opt_radiocomm forecolor .93 .90 .84 1 ; setitemcolor opt_radiocomm backcolor .77 .23 .20 .24 ; }
@@ -334,245 +246,8 @@
 			leaveFocus { setitemcolor opt_radiocomm forecolor .82 .86 .90 1 ; setitemcolor opt_radiocomm backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
-			name "discard_cells_slider"
-			rect 181 -2 146 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_SLIDER
-			text "DISCARD CELLS LIMIT"
-			textalign ITEM_ALIGN_RIGHT
-			textalignx 0
-			textaligny 12.47
-			textscale 0.17
-			forecolor 0.72 0.76 0.8 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			cvarfloat "discard_cells" -1 -1 100
-			scale 1
-			tooltip "How many cells you wish to discard"
-			noPulseOnFocus
-			onFocus { setitemcolor discard_cells_slider bordercolor .77 .23 .20 .80 ; }
-			mouseEnter { setitemcolor discard_cells_slider bordercolor .77 .23 .20 .80 ; }
-			mouseExit { setitemcolor discard_cells_slider bordercolor .28 .34 .40 .65 ; }
-			leaveFocus { setitemcolor discard_cells_slider bordercolor .28 .34 .40 .65 ; }
-		}
-		itemDef {
-			name "cvarlabel_cells_discard"
-			rect 268 -2 20 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_TEXT
-			text ""
-			textalign ITEM_ALIGN_LEFT
-			textalignx 0
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.72 0.76 0.8 1
-			decoration
-			cvar "discard_cells"
-			textasint
-		}
-		itemDef {
-			name "discard_shells_slider"
-			rect 181 22 146 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_SLIDER
-			text "DISCARD SHELLS LIMIT"
-			textalign ITEM_ALIGN_RIGHT
-			textalignx 0
-			textaligny 12.47
-			textscale 0.17
-			forecolor 0.72 0.76 0.8 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			cvarfloat "discard_shells" -1 -1 100
-			tooltip "Indicate how many shells you wish to discard"
-			noPulseOnFocus
-			onFocus { setitemcolor discard_shells_slider bordercolor .77 .23 .20 .80 ; }
-			mouseEnter { setitemcolor discard_shells_slider bordercolor .77 .23 .20 .80 ; }
-			mouseExit { setitemcolor discard_shells_slider bordercolor .28 .34 .40 .65 ; }
-			leaveFocus { setitemcolor discard_shells_slider bordercolor .28 .34 .40 .65 ; }
-		}
-		itemDef {
-			name "cvarlabel_shells_discard"
-			rect 268 22 20 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_TEXT
-			text ""
-			textalign ITEM_ALIGN_LEFT
-			textalignx 0
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.72 0.76 0.8 1
-			decoration
-			cvar "discard_shells"
-			textasint
-		}
-		itemDef {
-			name "discard_rockets_slider"
-			rect 181 46 146 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_SLIDER
-			text "DISCARD ROCKETS LIMIT"
-			textalign ITEM_ALIGN_RIGHT
-			textalignx 0
-			textaligny 12.47
-			textscale 0.17
-			forecolor 0.72 0.76 0.8 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			cvarfloat "discard_rockets" -1 -1 100
-			tooltip "How many rockets you wish to discard"
-			noPulseOnFocus
-			onFocus { setitemcolor discard_rockets_slider bordercolor .77 .23 .20 .80 ; }
-			mouseEnter { setitemcolor discard_rockets_slider bordercolor .77 .23 .20 .80 ; }
-			mouseExit { setitemcolor discard_rockets_slider bordercolor .28 .34 .40 .65 ; }
-			leaveFocus { setitemcolor discard_rockets_slider bordercolor .28 .34 .40 .65 ; }
-		}
-		itemDef {
-			name "cvarlabel_rockets_discard"
-			rect 268 46 20 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_TEXT
-			text ""
-			textalign ITEM_ALIGN_LEFT
-			textalignx 0
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.72 0.76 0.8 1
-			decoration
-			cvar "discard_rockets"
-			textasint
-		}
-		itemDef {
-			name "opt_sensitivity_slider"
-			rect 181 70 146 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_SLIDER
-			text "MOUSE SENSITIVITY"
-			textalign ITEM_ALIGN_RIGHT
-			textalignx 0
-			textaligny 12.47
-			textscale 0.17
-			forecolor 0.72 0.76 0.8 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			cvarfloat "sensitivity" 5 2 30
-			scale 1
-			tooltip "How much your mouse movement affects game movement"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_sensitivity_slider bordercolor .77 .23 .20 .80 ; }
-			mouseEnter { setitemcolor opt_sensitivity_slider bordercolor .77 .23 .20 .80 ; }
-			mouseExit { setitemcolor opt_sensitivity_slider bordercolor .28 .34 .40 .65 ; }
-			leaveFocus { setitemcolor opt_sensitivity_slider bordercolor .28 .34 .40 .65 ; }
-		}
-		itemDef {
-			name "cvarlabel_sens"
-			rect 268 70 20 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_TEXT
-			text ""
-			textalign ITEM_ALIGN_LEFT
-			textalignx 0
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.72 0.76 0.8 1
-			decoration
-			cvar "sensitivity"
-			textasint
-		}
-		itemDef {
-			name "opt_snapshot"
-			rect -146 95 268 22
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_MULTI
-			text "SCOREBOARD SNAPSHOT"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 6
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			cvar cg_ScoreSnapshot
-			cvarFloatList { "OFF" 0 "TGA" 1 "JPEG" 2 }
-			tooltip "Save an image of the scoreboard at game end"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_snapshot forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_snapshot backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_snapshot bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseEnter { setitemcolor opt_snapshot forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_snapshot backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_snapshot bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseExit { setitemcolor opt_snapshot forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_snapshot backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_snapshot bordercolor 0.2 0.26 0.32 0.55 ; }
-			leaveFocus { setitemcolor opt_snapshot forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_snapshot backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_snapshot bordercolor 0.2 0.26 0.32 0.55 ; }
-		}
-		itemDef {
-			name "opt_classconfigs"
-			rect 146 95 268 22
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_MULTI
-			text "USE ALL CLASS CONFIGS"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 6
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			cvar cg_execClassConfigs
-			cvarFloatList { "OFF" 0 "FIRST SPAWN" 1 "ALL SPAWNS" 2 }
-			tooltip "Set when class config files are executed"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_classconfigs forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_classconfigs backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_classconfigs bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseEnter { setitemcolor opt_classconfigs forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_classconfigs backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_classconfigs bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseExit { setitemcolor opt_classconfigs forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_classconfigs backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_classconfigs bordercolor 0.2 0.26 0.32 0.55 ; }
-			leaveFocus { setitemcolor opt_classconfigs forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_classconfigs backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_classconfigs bordercolor 0.2 0.26 0.32 0.55 ; }
-		}
-		itemDef {
-			name "opt_autoreload"
-			rect -146 119 268 22
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_MULTI
-			text "AUTO RELOAD"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 6
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			cvar cg_autoreload
-			cvarFloatList { "NEVER" 0 "ALWAYS WHEN IDLE" 1 "ON EMPTY CLICK" 2 "WHEN CLIP EMPTIES" 3 }
-			tooltip "Set when your weapon reloads"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_autoreload forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_autoreload backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_autoreload bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseEnter { setitemcolor opt_autoreload forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_autoreload backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_autoreload bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseExit { setitemcolor opt_autoreload forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_autoreload backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_autoreload bordercolor 0.2 0.26 0.32 0.55 ; }
-			leaveFocus { setitemcolor opt_autoreload forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_autoreload backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_autoreload bordercolor 0.2 0.26 0.32 0.55 ; }
-		}
-		itemDef {
 			name "opt_invertmouse"
-			rect 146 119 268 22
+			rect 146 10 268 22
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
@@ -596,12 +271,12 @@
 			leaveFocus { setitemcolor opt_invertmouse forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_invertmouse backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_invertmouse bordercolor 0.2 0.26 0.32 0.55 ; }
 		}
 		itemDef {
-			name "opt_scoreboardsortmode"
-			rect -146 143 268 22
+			name "opt_autoreload"
+			rect 146 38 268 22
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
-			text "SCOREBOARD SORT"
+			text "AUTO RELOAD"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
 			textaligny 13.47
@@ -611,95 +286,56 @@
 			style WINDOW_STYLE_FILLED
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
-			cvar cg_scoreboardsortmode
-			cvarFloatList { "TEAM" 0 "NAME" 1 "SCORE" 2 "PING" 3 }
-			tooltip "Default scoreboard sorting mode"
+			cvar cg_autoReload
+			cvarFloatList { "NEVER" 0 "ALWAYS WHEN IDLE" 1 "ON EMPTY CLICK" 2 "WHEN CLIP EMPTIES" 3 }
+			tooltip "Set when your weapon reloads"
 			noPulseOnFocus
-			onFocus { setitemcolor opt_scoreboardsortmode forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_scoreboardsortmode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_scoreboardsortmode bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseEnter { setitemcolor opt_scoreboardsortmode forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_scoreboardsortmode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_scoreboardsortmode bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseExit { setitemcolor opt_scoreboardsortmode forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_scoreboardsortmode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_scoreboardsortmode bordercolor 0.2 0.26 0.32 0.55 ; }
-			leaveFocus { setitemcolor opt_scoreboardsortmode forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_scoreboardsortmode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_scoreboardsortmode bordercolor 0.2 0.26 0.32 0.55 ; }
+			onFocus { setitemcolor opt_autoreload forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_autoreload backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_autoreload bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor opt_autoreload forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_autoreload backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_autoreload bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor opt_autoreload forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_autoreload backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_autoreload bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor opt_autoreload forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_autoreload backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_autoreload bordercolor 0.2 0.26 0.32 0.55 ; }
 		}
 		itemDef {
-			name "opt_classsound"
-			rect 146 143 268 22
+			name "opt_sensitivity_slider"
+			rect 203 70 146 20
 			layout center middle
 			visible MENU_TRUE
-			type ITEM_TYPE_MULTI
-			text "CLASS SPAWN SOUND"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 6
-			textaligny 13.47
+			type ITEM_TYPE_SLIDER
+			text "MOUSE SENSITIVITY"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
 			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
+			forecolor 0.72 0.76 0.8 1
 			backcolor 0.055 0.07 0.09 0.85
 			style WINDOW_STYLE_FILLED
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
-			cvar cg_playClassSound
-			cvarFloatList { "OFF" 0 "DEFAULT VOICE" 1 "ALTERNATE VOICE" 2 }
-			tooltip "Play a class voice when you spawn as a new class"
+			cvarfloat "sensitivity" 2 2 30
+			scale 1
+			tooltip "How much your mouse movement affects aiming"
 			noPulseOnFocus
-			onFocus { setitemcolor opt_classsound forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_classsound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_classsound bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseEnter { setitemcolor opt_classsound forecolor 0.93 0.9 0.84 1 ; setitemcolor opt_classsound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor opt_classsound bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseExit { setitemcolor opt_classsound forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_classsound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_classsound bordercolor 0.2 0.26 0.32 0.55 ; }
-			leaveFocus { setitemcolor opt_classsound forecolor 0.82 0.86 0.9 1 ; setitemcolor opt_classsound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor opt_classsound bordercolor 0.2 0.26 0.32 0.55 ; }
+			onFocus { setitemcolor opt_sensitivity_slider bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor opt_sensitivity_slider bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor opt_sensitivity_slider bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor opt_sensitivity_slider bordercolor .28 .34 .40 .65 ; }
 		}
-
 		itemDef {
-			name "opt_grenade_hdr"
-			rect 0 166 560 12
+			name "cvarlabel_sens"
+			rect 268 70 20 20
 			layout center middle
 			visible MENU_TRUE
-			text "GRENADE TIMER"
 			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 9.47
+			textalignx 0
+			textaligny 13.47
 			textscale 0.17
-			forecolor 0.52 0.57 0.63 1
+			forecolor 0.72 0.76 0.8 1
 			decoration
-		}
-		itemDef {
-			name "grensound"
-			rect -70 184 420 24
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_MULTI
-			text "TIMER SOUND"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 6
-			textaligny 14.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			cvar cg_grenadePrimeSound
-			cvarStrList { "None"; ""; "Countdown"; "sound/grentimer/grentimer.wav"; "Countdown 2"; "sound/grentimer/grentimer_zzprime2.wav"; "Beep"; "sound/grentimer/grentimer1.wav"; "Beep 2"; "sound/grentimer/grentimer2.wav"; "Loud Beep"; "sound/grentimer/grentimer_deaf.wav"; "BH 1"; "sound/grentimer/grentimer_bh1.wav"; "BH 2"; "sound/grentimer/grentimer_bh2.wav"; "DON 1"; "sound/grentimer/grentimer_don1.wav"; "DON 2"; "sound/grentimer/grentimer_don2.wav"; "ELD 1"; "sound/grentimer/grentimer_eld1.wav"; "EQ 1"; "sound/grentimer/grentimer_eq1.wav"; "EQ 2"; "sound/grentimer/grentimer_eq2.wav"; "EQ 3"; "sound/grentimer/grentimer_eq3.wav"; "EQ 4"; "sound/grentimer/grentimer_eq4.wav"; "GBMH 1"; "sound/grentimer/grentimer_gmbh1.wav"; "GT 1"; "sound/grentimer/grentimer_gt1.wav"; "JM 1"; "sound/grentimer/grentimer_jm1.wav"; "JM 2"; "sound/grentimer/grentimer_jm2.wav"; "JM 3"; "sound/grentimer/grentimer_jm3.wav"; "JM 4"; "sound/grentimer/grentimer_jm4.wav"; "LOL 1"; "sound/grentimer/grentimer_lol1.wav"; "LOL 2"; "sound/grentimer/grentimer_lol2.wav"; "MOV"; "sound/grentimer/grentimer_mov1.wav";"Swiss"; "sound/grentimer/grentimer_swiss.wav" }
-			tooltip "The sound played when a grenade is primed"
-			noPulseOnFocus
-			onFocus { setitemcolor grensound forecolor 0.93 0.9 0.84 1 ; setitemcolor grensound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor grensound bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseEnter { setitemcolor grensound forecolor 0.93 0.9 0.84 1 ; setitemcolor grensound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor grensound bordercolor 0.77 0.23 0.2 0.75 ; }
-			mouseExit { setitemcolor grensound forecolor 0.82 0.86 0.9 1 ; setitemcolor grensound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor grensound bordercolor 0.2 0.26 0.32 0.55 ; }
-			leaveFocus { setitemcolor grensound forecolor 0.82 0.86 0.9 1 ; setitemcolor grensound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor grensound bordercolor 0.2 0.26 0.32 0.55 ; }
-		}
-		itemDef {
-			name "grentimepreview"
-			rect 164 184 32 32
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_BUTTON
-			text ""
-			style WINDOW_STYLE_SHADER
-			background "ui/gfx/button_play"
-			altbackground "ui/gfx/button_play_h"
-			tooltip "Play the timer sound"
-			action { uiScript playGrenSound }
-			mouseEnter { setitembackground grentimepreview alt }
-			mouseExit { setitembackground grentimepreview primary }
+			cvar "sensitivity"
+			textasint
 		}
 	}
+
 
 	menuDef {
 		name "menu_viewoptions"
@@ -921,7 +557,7 @@
 		}
 		itemDef {
 			name "vopt_show_health_in_crosshair"
-			rect -192 27.5 176 17
+			rect -192 28 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -943,7 +579,7 @@
 		}
 		itemDef {
 			name "vopt_low_effects"
-			rect -192 45 176 17
+			rect -192 46 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -965,7 +601,7 @@
 		}
 		itemDef {
 			name "vopt_draw_visual_aids"
-			rect -192 62.5 176 17
+			rect -192 64 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -987,7 +623,7 @@
 		}
 		itemDef {
 			name "vopt_draw_panels"
-			rect -192 80 176 17
+			rect -192 82 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1009,7 +645,7 @@
 		}
 		itemDef {
 			name "vopt_impact_vibrations"
-			rect -192 97.5 176 17
+			rect -192 100 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1031,7 +667,7 @@
 		}
 		itemDef {
 			name "vopt_no_3d_explosions"
-			rect -192 115 176 17
+			rect -192 118 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1052,52 +688,8 @@
 			leaveFocus { setitemcolor vopt_no_3d_explosions forecolor .82 .86 .90 1 ; setitemcolor vopt_no_3d_explosions backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
-			name "vopt_visual_grenade_timer_1"
-			rect -192 132.5 176 17
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "GRENADE TIMER 1"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 11.97
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar cg_showGrenadeTimer1
-			tooltip "Show visual timer for grenade 1"
-			noPulseOnFocus
-			onFocus { setitemcolor vopt_visual_grenade_timer_1 forecolor .93 .90 .84 1 ; setitemcolor vopt_visual_grenade_timer_1 backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor vopt_visual_grenade_timer_1 forecolor .93 .90 .84 1 ; setitemcolor vopt_visual_grenade_timer_1 backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor vopt_visual_grenade_timer_1 forecolor .82 .86 .90 1 ; setitemcolor vopt_visual_grenade_timer_1 backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor vopt_visual_grenade_timer_1 forecolor .82 .86 .90 1 ; setitemcolor vopt_visual_grenade_timer_1 backcolor .055 .070 .090 .55 ; }
-		}
-		itemDef {
-			name "vopt_visual_grenade_timer_2"
-			rect 0 10 176 17
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "GRENADE TIMER 2"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 11.97
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar cg_showGrenadeTimer2
-			tooltip "Show visual timer for grenade 2"
-			noPulseOnFocus
-			onFocus { setitemcolor vopt_visual_grenade_timer_2 forecolor .93 .90 .84 1 ; setitemcolor vopt_visual_grenade_timer_2 backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor vopt_visual_grenade_timer_2 forecolor .93 .90 .84 1 ; setitemcolor vopt_visual_grenade_timer_2 backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor vopt_visual_grenade_timer_2 forecolor .82 .86 .90 1 ; setitemcolor vopt_visual_grenade_timer_2 backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor vopt_visual_grenade_timer_2 forecolor .82 .86 .90 1 ; setitemcolor vopt_visual_grenade_timer_2 backcolor .055 .070 .090 .55 ; }
-		}
-		itemDef {
 			name "vopt_sniper_dot_colors"
-			rect 0 27.5 176 17
+			rect 0 10 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1119,7 +711,7 @@
 		}
 		itemDef {
 			name "vopt_draw_speed"
-			rect 0 45 176 17
+			rect 0 28 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1141,7 +733,7 @@
 		}
 		itemDef {
 			name "vopt_show_fps"
-			rect 0 62.5 176 17
+			rect 0 46 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1163,7 +755,7 @@
 		}
 		itemDef {
 			name "vopt_show_timer"
-			rect 0 80 176 17
+			rect 0 64 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1185,7 +777,7 @@
 		}
 		itemDef {
 			name "vopt_identify_attacker"
-			rect 0 97.5 176 17
+			rect 0 82 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1207,7 +799,7 @@
 		}
 		itemDef {
 			name "vopt_draw_flares"
-			rect 0 115 176 17
+			rect 0 100 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1229,7 +821,7 @@
 		}
 		itemDef {
 			name "vopt_reload_bar"
-			rect 0 132.5 176 17
+			rect 0 118 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1251,7 +843,7 @@
 		}
 		itemDef {
 			name "vopt_sniper_dot_prediction"
-			rect 0 150 176 17
+			rect 0 136 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1295,7 +887,7 @@
 		}
 		itemDef {
 			name "vopt_draw_simple_items"
-			rect 192 27.5 176 17
+			rect 192 28 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1317,7 +909,7 @@
 		}
 		itemDef {
 			name "vopt_draw_team_markers"
-			rect 192 45 176 17
+			rect 192 46 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
@@ -1340,7 +932,7 @@
 		}
 		itemDef {
 			name "vopt_identify_targets"
-			rect 192 62.5 176 17
+			rect 192 64 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1362,7 +954,7 @@
 		}
 		itemDef {
 			name "vopt_dynamic_lights"
-			rect 192 80 176 17
+			rect 192 82 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1384,7 +976,7 @@
 		}
 		itemDef {
 			name "vopt_use_single_chatbox"
-			rect 192 97.5 176 17
+			rect 192 100 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1406,7 +998,7 @@
 		}
 		itemDef {
 			name "vopt_show_sentry_cam"
-			rect 192 115 176 17
+			rect 192 118 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1428,7 +1020,7 @@
 		}
 		itemDef {
 			name "vopt_draw_portal_skies"
-			rect 192 132.5 176 17
+			rect 192 136 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1450,7 +1042,7 @@
 		}
 		itemDef {
 			name "vopt_brass"
-			rect -57 172 146 20
+			rect -57 165 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -1475,7 +1067,7 @@
 		}
 		itemDef {
 			name "vopt_atmo"
-			rect 203 172 146 20
+			rect 203 165 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -1500,7 +1092,7 @@
 		}
 		itemDef {
 			name "vopt_wallmark"
-			rect -57 194 146 20
+			rect -57 186 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -1525,7 +1117,7 @@
 		}
 		itemDef {
 			name "vopt_sniperdot"
-			rect 203 194 146 20
+			rect 203 186 146 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_SLIDER
@@ -2702,4 +2294,851 @@
 			leaveFocus { setitemcolor hudcancel forecolor 0.82 0.86 0.9 1 ; setitemcolor hudcancel backcolor 0.055 0.07 0.09 0.85 ; setitemcolor hudcancel bordercolor 0.2 0.26 0.32 0.55 ; }
 		}
 	}
+	menuDef {
+		name "menu_fortress"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onESC { close menu_fortress }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("SETUP FORTRESS")
+		IG_MODAL_CLOSE(fortress_close, close menu_fortress, "Close this screen")
+		IG_MODAL_CONTENT
+		itemDef {
+			name "fort_gameplay_hdr"
+			rect -146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "FORTRESS GAMEPLAY"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "fort_mapconfigs"
+			rect -146 -94 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "USE MAP CONFIGS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_execMapConfigs"
+			tooltip "Execute map-specific configuration files"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_mapconfigs forecolor .93 .90 .84 1 ; setitemcolor fort_mapconfigs backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor fort_mapconfigs forecolor .93 .90 .84 1 ; setitemcolor fort_mapconfigs backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor fort_mapconfigs forecolor .82 .86 .90 1 ; setitemcolor fort_mapconfigs backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor fort_mapconfigs forecolor .82 .86 .90 1 ; setitemcolor fort_mapconfigs backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "fort_classsound"
+			rect -146 -68 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "CLASS SPAWN SOUND"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_playClassSound
+			cvarFloatList { "OFF" 0 "DEFAULT VOICE" 1 "ALTERNATE VOICE" 2 }
+			tooltip "Play a class voice when you spawn as a new class"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_classsound forecolor 0.93 0.9 0.84 1 ; setitemcolor fort_classsound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor fort_classsound bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor fort_classsound forecolor 0.93 0.9 0.84 1 ; setitemcolor fort_classsound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor fort_classsound bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor fort_classsound forecolor 0.82 0.86 0.9 1 ; setitemcolor fort_classsound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor fort_classsound bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor fort_classsound forecolor 0.82 0.86 0.9 1 ; setitemcolor fort_classsound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor fort_classsound bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "fort_oldstylemenus"
+			rect -146 -42 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "OLD POPUP MENUS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_oldSkoolMenu"
+			tooltip "Use the legacy popup menu style"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_oldstylemenus forecolor .93 .90 .84 1 ; setitemcolor fort_oldstylemenus backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor fort_oldstylemenus forecolor .93 .90 .84 1 ; setitemcolor fort_oldstylemenus backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor fort_oldstylemenus forecolor .82 .86 .90 1 ; setitemcolor fort_oldstylemenus backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor fort_oldstylemenus forecolor .82 .86 .90 1 ; setitemcolor fort_oldstylemenus backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "fort_filterobits"
+			rect -146 -16 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "FILTER OBITUARIES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_filterObituaries"
+			tooltip "Disable death messages"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_filterobits forecolor .93 .90 .84 1 ; setitemcolor fort_filterobits backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor fort_filterobits forecolor .93 .90 .84 1 ; setitemcolor fort_filterobits backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor fort_filterobits forecolor .82 .86 .90 1 ; setitemcolor fort_filterobits backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor fort_filterobits forecolor .82 .86 .90 1 ; setitemcolor fort_filterobits backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "fort_timers_hdr"
+			rect -146 16 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "VISUAL GRENADE TIMERS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "fort_timer1"
+			rect -146 34 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "GRENADE TIMER 1"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_showGrenadeTimer1"
+			tooltip "Show visual timer for grenade 1"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_timer1 forecolor .93 .90 .84 1 ; setitemcolor fort_timer1 backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor fort_timer1 forecolor .93 .90 .84 1 ; setitemcolor fort_timer1 backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor fort_timer1 forecolor .82 .86 .90 1 ; setitemcolor fort_timer1 backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor fort_timer1 forecolor .82 .86 .90 1 ; setitemcolor fort_timer1 backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "fort_timer2"
+			rect -146 58 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "GRENADE TIMER 2"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_showGrenadeTimer2"
+			tooltip "Show visual timer for grenade 2"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_timer2 forecolor .93 .90 .84 1 ; setitemcolor fort_timer2 backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor fort_timer2 forecolor .93 .90 .84 1 ; setitemcolor fort_timer2 backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor fort_timer2 forecolor .82 .86 .90 1 ; setitemcolor fort_timer2 backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor fort_timer2 forecolor .82 .86 .90 1 ; setitemcolor fort_timer2 backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "fort_primesound"
+			rect -146 84 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "TIMER SOUND"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_grenadePrimeSound
+			cvarStrList { "None"; ""; "Countdown"; "sound/grentimer/grentimer.wav"; "Countdown 2"; "sound/grentimer/grentimer_zzprime2.wav"; "Beep"; "sound/grentimer/grentimer1.wav"; "Beep 2"; "sound/grentimer/grentimer2.wav"; "Loud Beep"; "sound/grentimer/grentimer_deaf.wav"; "BH 1"; "sound/grentimer/grentimer_bh1.wav"; "BH 2"; "sound/grentimer/grentimer_bh2.wav"; "DON 1"; "sound/grentimer/grentimer_don1.wav"; "DON 2"; "sound/grentimer/grentimer_don2.wav"; "ELD 1"; "sound/grentimer/grentimer_eld1.wav"; "EQ 1"; "sound/grentimer/grentimer_eq1.wav"; "EQ 2"; "sound/grentimer/grentimer_eq2.wav"; "EQ 3"; "sound/grentimer/grentimer_eq3.wav"; "EQ 4"; "sound/grentimer/grentimer_eq4.wav"; "GBMH 1"; "sound/grentimer/grentimer_gmbh1.wav"; "GT 1"; "sound/grentimer/grentimer_gt1.wav"; "JM 1"; "sound/grentimer/grentimer_jm1.wav"; "JM 2"; "sound/grentimer/grentimer_jm2.wav"; "JM 3"; "sound/grentimer/grentimer_jm3.wav"; "JM 4"; "sound/grentimer/grentimer_jm4.wav"; "LOL 1"; "sound/grentimer/grentimer_lol1.wav"; "LOL 2"; "sound/grentimer/grentimer_lol2.wav"; "MOV"; "sound/grentimer/grentimer_mov1.wav";"Swiss"; "sound/grentimer/grentimer_swiss.wav" }
+			tooltip "Sound played when a grenade is primed"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_primesound forecolor 0.93 0.9 0.84 1 ; setitemcolor fort_primesound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor fort_primesound bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor fort_primesound forecolor 0.93 0.9 0.84 1 ; setitemcolor fort_primesound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor fort_primesound bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor fort_primesound forecolor 0.82 0.86 0.9 1 ; setitemcolor fort_primesound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor fort_primesound bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor fort_primesound forecolor 0.82 0.86 0.9 1 ; setitemcolor fort_primesound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor fort_primesound bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "fort_playsound"
+			rect -146 112 150 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "PLAY TIMER SOUND"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 75
+			textaligny 14.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Play the selected timer sound"
+			noPulseOnFocus
+			action { uiScript playGrenSound }
+			onFocus { setitemcolor fort_playsound forecolor 0.93 0.9 0.84 1 ; setitemcolor fort_playsound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor fort_playsound bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor fort_playsound forecolor 0.93 0.9 0.84 1 ; setitemcolor fort_playsound backcolor 0.77 0.23 0.2 0.28 ; setitemcolor fort_playsound bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor fort_playsound forecolor 0.82 0.86 0.9 1 ; setitemcolor fort_playsound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor fort_playsound bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor fort_playsound forecolor 0.82 0.86 0.9 1 ; setitemcolor fort_playsound backcolor 0.055 0.07 0.09 0.85 ; setitemcolor fort_playsound bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "fort_hud_hdr"
+			rect 146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "FORTRESS HUD"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "fort_sortmode"
+			rect 146 -94 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "SCOREBOARD SORT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_scoreboardsortmode
+			cvarFloatList { "TEAM" 0 "NAME" 1 "SCORE" 2 "PING" 3 }
+			tooltip "Default scoreboard sorting mode"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_sortmode forecolor 0.93 0.9 0.84 1 ; setitemcolor fort_sortmode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor fort_sortmode bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor fort_sortmode forecolor 0.93 0.9 0.84 1 ; setitemcolor fort_sortmode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor fort_sortmode bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor fort_sortmode forecolor 0.82 0.86 0.9 1 ; setitemcolor fort_sortmode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor fort_sortmode bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor fort_sortmode forecolor 0.82 0.86 0.9 1 ; setitemcolor fort_sortmode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor fort_sortmode bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "fort_snapshot"
+			rect 146 -68 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "SCOREBOARD SNAPSHOT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_scoreSnapshot
+			cvarFloatList { "OFF" 0 "TGA" 1 "JPEG" 2 }
+			tooltip "Save an image of the scoreboard at game end"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_snapshot forecolor 0.93 0.9 0.84 1 ; setitemcolor fort_snapshot backcolor 0.77 0.23 0.2 0.28 ; setitemcolor fort_snapshot bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor fort_snapshot forecolor 0.93 0.9 0.84 1 ; setitemcolor fort_snapshot backcolor 0.77 0.23 0.2 0.28 ; setitemcolor fort_snapshot bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor fort_snapshot forecolor 0.82 0.86 0.9 1 ; setitemcolor fort_snapshot backcolor 0.055 0.07 0.09 0.85 ; setitemcolor fort_snapshot bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor fort_snapshot forecolor 0.82 0.86 0.9 1 ; setitemcolor fort_snapshot backcolor 0.055 0.07 0.09 0.85 ; setitemcolor fort_snapshot bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "fort_discard_hdr"
+			rect 146 -34 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "DEFAULT AMMO DISCARD LIMITS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "fort_discard_cells"
+			rect 181 -12 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "CELLS LIMIT"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "discard_cells" -1 -1 100
+			scale 1
+			tooltip "Default cells to discard; class overrides use this when set to -1"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_discard_cells bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor fort_discard_cells bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor fort_discard_cells bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor fort_discard_cells bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "fort_discard_cells_val"
+			rect 268 -12 20 20
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			cvar "discard_cells"
+			textasint
+		}
+		itemDef {
+			name "fort_discard_shells"
+			rect 181 14 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "SHELLS LIMIT"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "discard_shells" -1 -1 100
+			scale 1
+			tooltip "Default shells to discard; class overrides use this when set to -1"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_discard_shells bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor fort_discard_shells bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor fort_discard_shells bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor fort_discard_shells bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "fort_discard_shells_val"
+			rect 268 14 20 20
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			cvar "discard_shells"
+			textasint
+		}
+		itemDef {
+			name "fort_discard_rockets"
+			rect 181 40 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "ROCKETS LIMIT"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "discard_rockets" -1 -1 100
+			scale 1
+			tooltip "Default rockets to discard; class overrides use this when set to -1"
+			noPulseOnFocus
+			onFocus { setitemcolor fort_discard_rockets bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor fort_discard_rockets bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor fort_discard_rockets bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor fort_discard_rockets bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "fort_discard_rockets_val"
+			rect 268 40 20 20
+			layout center middle
+			visible MENU_TRUE
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			decoration
+			cvar "discard_rockets"
+			textasint
+		}
+		itemDef {
+			name "fort_discard_note"
+			rect 146 68 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "PER-CLASS OVERRIDES TAKE PRIORITY WHEN SET"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+	}
+	menuDef {
+		name "menu_classes"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onOpen { uiScript openClassConfigs ; setfocus classconfig_list }
+		onESC { close menu_classes }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("CLASS OPTIONS")
+		IG_MODAL_CLOSE(classes_close, close menu_classes, "Close this screen")
+		IG_MODAL_CONTENT
+		itemDef {
+			name "class_global_mode"
+			rect 0 -106 560 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "USE ALL CLASS CONFIGS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_execClassConfigs
+			cvarFloatList { "OFF" 0 "FIRST SPAWN" 1 "ALL SPAWNS" 2 }
+			tooltip "Set when class config files are executed; overrides per-class activation modes"
+			noPulseOnFocus
+			onFocus { setitemcolor class_global_mode forecolor 0.93 0.9 0.84 1 ; setitemcolor class_global_mode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_global_mode bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor class_global_mode forecolor 0.93 0.9 0.84 1 ; setitemcolor class_global_mode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_global_mode bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor class_global_mode forecolor 0.82 0.86 0.9 1 ; setitemcolor class_global_mode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_global_mode bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor class_global_mode forecolor 0.82 0.86 0.9 1 ; setitemcolor class_global_mode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_global_mode bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+
+		itemDef {
+			name "class_list_hdr"
+			rect -146 -78 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "CHOOSE A CLASS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+
+		itemDef {
+			name "classconfig_list"
+			rect -146 17 268 166
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			elementheight 16
+			textscale 0.18
+			textaligny -4.33
+			elementtype LISTBOX_TEXT
+			feeder FEEDER_CLASS_CONFIGS
+			flexcolumns
+			columns 1 0 252 28
+			textalign ITEM_ALIGN_LEFT
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			outlinecolor 0.77 0.23 0.2 0.26
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			onFocus { setitemcolor classconfig_list bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor classconfig_list bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor classconfig_list bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor classconfig_list bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+
+		IG_CLASS_DESC_ITEM(class_desc_recon, "0", ETF_CLASS_DESC_RECON)
+
+		IG_CLASS_DESC_ITEM(class_desc_sniper, "1", ETF_CLASS_DESC_SNIPER)
+
+		IG_CLASS_DESC_ITEM(class_desc_soldier, "2", ETF_CLASS_DESC_SOLDIER)
+
+		IG_CLASS_DESC_ITEM(class_desc_grenadier, "3", ETF_CLASS_DESC_GRENADIER)
+
+		IG_CLASS_DESC_ITEM(class_desc_paramedic, "4", ETF_CLASS_DESC_PARAMEDIC)
+
+		IG_CLASS_DESC_ITEM(class_desc_minigunner, "5", ETF_CLASS_DESC_MINIGUNNER)
+
+		IG_CLASS_DESC_ITEM(class_desc_flametrooper, "6", ETF_CLASS_DESC_FLAMETROOPER)
+
+		IG_CLASS_DESC_ITEM(class_desc_agent, "7", ETF_CLASS_DESC_AGENT)
+
+		IG_CLASS_DESC_ITEM(class_desc_engineer, "8", ETF_CLASS_DESC_ENGINEER)
+
+		IG_CLASS_DESC_ITEM(class_desc_civilian, "9", ETF_CLASS_DESC_CIVILIAN)
+
+		itemDef {
+			name "class_note1"
+			rect -146 148 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "EACH CLASS STORES ITS OWN CONFIG AND OPTIONS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+			decoration
+		}
+
+		itemDef {
+			name "class_note2"
+			rect -146 162 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "AMMO LIMITS SET TO -1 USE THE GLOBAL DEFAULTS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+			decoration
+		}
+
+		itemDef {
+			name "class_config_hdr"
+			rect 146 -78 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "SELECTED CLASS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+
+		itemDef {
+			name "class_config_active"
+			rect 146 -53 268 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_OWNERDRAW
+			ownerdraw UI_CLASSCONFIG_ACTIVE
+			textalignx 6
+			textaligny 9
+			textscale 0.20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor 0.93 0.90 0.84 1
+			backcolor 0.055 0.070 0.090 0.65
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.24 0.30 0.36 0.60
+			tooltip "Click to cycle: Not Active, Active on first spawn, Active on all spawns"
+			onFocus { setitemcolor class_config_active backcolor .77 .23 .20 .24 ; setitemcolor class_config_active bordercolor .77 .23 .20 .65 ; }
+			mouseEnter { setitemcolor class_config_active backcolor .77 .23 .20 .24 ; setitemcolor class_config_active bordercolor .77 .23 .20 .65 ; }
+			mouseExit { setitemcolor class_config_active backcolor .055 .070 .090 .65 ; setitemcolor class_config_active bordercolor .24 .30 .36 .60 ; }
+			leaveFocus { setitemcolor class_config_active backcolor .055 .070 .090 .65 ; setitemcolor class_config_active bordercolor .24 .30 .36 .60 ; }
+		}
+
+		itemDef {
+			name "class_save_btn"
+			rect 77 -22 130 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "SAVE CLASS CONFIG"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 65
+			textaligny 14.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Save archived settings to this class's config file"
+			noPulseOnFocus
+			action { uiScript setConfigReadMode CONFIG_READ_CLASS ; uiScript saveBindings ; uiScript setConfigReadMode CONFIG_READ_NORMAL }
+			onFocus { setitemcolor class_save_btn forecolor 0.93 0.9 0.84 1 ; setitemcolor class_save_btn backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_save_btn bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor class_save_btn forecolor 0.93 0.9 0.84 1 ; setitemcolor class_save_btn backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_save_btn bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor class_save_btn forecolor 0.82 0.86 0.9 1 ; setitemcolor class_save_btn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_save_btn bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor class_save_btn forecolor 0.82 0.86 0.9 1 ; setitemcolor class_save_btn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_save_btn bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+
+		itemDef {
+			name "class_load_btn"
+			rect 215 -22 130 24
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "LOAD CLASS CONFIG"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 65
+			textaligny 14.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Load this class's config file now"
+			noPulseOnFocus
+			action { uiScript setConfigReadMode CONFIG_READ_CLASS ; uiScript ExecConfig ; uiScript setConfigReadMode CONFIG_READ_NORMAL }
+			onFocus { setitemcolor class_load_btn forecolor 0.93 0.9 0.84 1 ; setitemcolor class_load_btn backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_load_btn bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor class_load_btn forecolor 0.93 0.9 0.84 1 ; setitemcolor class_load_btn backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_load_btn bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor class_load_btn forecolor 0.82 0.86 0.9 1 ; setitemcolor class_load_btn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_load_btn bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor class_load_btn forecolor 0.82 0.86 0.9 1 ; setitemcolor class_load_btn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_load_btn bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+
+		itemDef {
+			name "class_overrides_hdr"
+			rect 146 4 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "AMMO DISCARD OVERRIDES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_recon_cells_slider, cc_recon_cells_val, "0", "discard_recon_cells", 26, "CELLS LIMIT", "Cells to discard for Recon (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_recon_shells_slider, cc_recon_shells_val, "0", "discard_recon_shells", 50, "SHELLS LIMIT", "Shells to discard for Recon (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_recon_rockets_slider, cc_recon_rockets_val, "0", "discard_recon_rockets", 74, "ROCKETS LIMIT", "Rockets to discard for Recon (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_sniper_cells_slider, cc_sniper_cells_val, "1", "discard_sniper_cells", 26, "CELLS LIMIT", "Cells to discard for Sniper (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_sniper_shells_slider, cc_sniper_shells_val, "1", "discard_sniper_shells", 50, "SHELLS LIMIT", "Shells to discard for Sniper (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_sniper_rockets_slider, cc_sniper_rockets_val, "1", "discard_sniper_rockets", 74, "ROCKETS LIMIT", "Rockets to discard for Sniper (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_soldier_cells_slider, cc_soldier_cells_val, "2", "discard_soldier_cells", 26, "CELLS LIMIT", "Cells to discard for Soldier (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_soldier_shells_slider, cc_soldier_shells_val, "2", "discard_soldier_shells", 50, "SHELLS LIMIT", "Shells to discard for Soldier (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_soldier_rockets_slider, cc_soldier_rockets_val, "2", "discard_soldier_rockets", 74, "ROCKETS LIMIT", "Rockets to discard for Soldier (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_grenadier_cells_slider, cc_grenadier_cells_val, "3", "discard_grenadier_cells", 26, "CELLS LIMIT", "Cells to discard for Grenadier (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_grenadier_shells_slider, cc_grenadier_shells_val, "3", "discard_grenadier_shells", 50, "SHELLS LIMIT", "Shells to discard for Grenadier (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_grenadier_rockets_slider, cc_grenadier_rockets_val, "3", "discard_grenadier_rockets", 74, "ROCKETS LIMIT", "Rockets to discard for Grenadier (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_paramedic_cells_slider, cc_paramedic_cells_val, "4", "discard_paramedic_cells", 26, "CELLS LIMIT", "Cells to discard for Paramedic (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_paramedic_shells_slider, cc_paramedic_shells_val, "4", "discard_paramedic_shells", 50, "SHELLS LIMIT", "Shells to discard for Paramedic (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_paramedic_rockets_slider, cc_paramedic_rockets_val, "4", "discard_paramedic_rockets", 74, "ROCKETS LIMIT", "Rockets to discard for Paramedic (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_minigunner_cells_slider, cc_minigunner_cells_val, "5", "discard_minigunner_cells", 26, "CELLS LIMIT", "Cells to discard for Minigunner (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_minigunner_shells_slider, cc_minigunner_shells_val, "5", "discard_minigunner_shells", 50, "SHELLS LIMIT", "Shells to discard for Minigunner (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_minigunner_rockets_slider, cc_minigunner_rockets_val, "5", "discard_minigunner_rockets", 74, "ROCKETS LIMIT", "Rockets to discard for Minigunner (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_flametrooper_cells_slider, cc_flametrooper_cells_val, "6", "discard_flametrooper_cells", 26, "CELLS LIMIT", "Cells to discard for Flame Trooper (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_flametrooper_shells_slider, cc_flametrooper_shells_val, "6", "discard_flametrooper_shells", 50, "SHELLS LIMIT", "Shells to discard for Flame Trooper (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_flametrooper_rockets_slider, cc_flametrooper_rockets_val, "6", "discard_flametrooper_rockets", 74, "ROCKETS LIMIT", "Rockets to discard for Flame Trooper (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_agent_cells_slider, cc_agent_cells_val, "7", "discard_agent_cells", 26, "CELLS LIMIT", "Cells to discard for Agent (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_agent_shells_slider, cc_agent_shells_val, "7", "discard_agent_shells", 50, "SHELLS LIMIT", "Shells to discard for Agent (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_agent_rockets_slider, cc_agent_rockets_val, "7", "discard_agent_rockets", 74, "ROCKETS LIMIT", "Rockets to discard for Agent (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_engineer_cells_slider, cc_engineer_cells_val, "8", "discard_engineer_cells", 26, "CELLS LIMIT", "Cells to discard for Engineer (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_engineer_shells_slider, cc_engineer_shells_val, "8", "discard_engineer_shells", 50, "SHELLS LIMIT", "Shells to discard for Engineer (-1 uses the global Fortress default)")
+
+		IG_CLASS_OVERRIDE_SLIDER(cc_engineer_rockets_slider, cc_engineer_rockets_val, "8", "discard_engineer_rockets", 74, "ROCKETS LIMIT", "Rockets to discard for Engineer (-1 uses the global Fortress default)")
+
+		itemDef {
+			name "class_civilian_note"
+			rect 146 26 268 20
+			layout center middle
+			visible MENU_TRUE
+			cvarTest "ui_class_selected"
+			showCvar { "9" }
+			text "CIVILIAN HAS NO AMMO TO DISCARD"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			decoration
+		}
+
+		itemDef {
+			name "class_agent_hdr"
+			rect 146 96 268 12
+			layout center middle
+			visible MENU_TRUE
+			cvarTest "ui_class_selected"
+			showCvar { "7" }
+			text "AGENT OPTIONS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+
+		itemDef {
+			name "class_agent_speed"
+			rect 146 116 268 20
+			layout center middle
+			visible MENU_TRUE
+			cvarTest "ui_class_selected"
+			showCvar { "7" }
+			type ITEM_TYPE_CHECKBOX
+			text "AGENT SPEED MATCHES DISGUISE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "cg_adjustAgentSpeed"
+			tooltip "Adjust agent speed to match the disguised class"
+			noPulseOnFocus
+			onFocus { setitemcolor class_agent_speed forecolor .93 .90 .84 1 ; setitemcolor class_agent_speed backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor class_agent_speed forecolor .93 .90 .84 1 ; setitemcolor class_agent_speed backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor class_agent_speed forecolor .82 .86 .90 1 ; setitemcolor class_agent_speed backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor class_agent_speed forecolor .82 .86 .90 1 ; setitemcolor class_agent_speed backcolor .055 .070 .090 .55 ; }
+		}
+
+		itemDef {
+			name "class_agent_autospawn"
+			rect 146 141 268 22
+			layout center middle
+			visible MENU_TRUE
+			cvarTest "ui_class_selected"
+			showCvar { "7" }
+			type ITEM_TYPE_MULTI
+			text "AUTO-DISGUISE ON SPAWN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_autoDisguiseSpawn
+			cvarFloatList { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }
+			tooltip "Automatically disguise when spawning as an Agent"
+			noPulseOnFocus
+			onFocus { setitemcolor class_agent_autospawn forecolor 0.93 0.9 0.84 1 ; setitemcolor class_agent_autospawn backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_agent_autospawn bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor class_agent_autospawn forecolor 0.93 0.9 0.84 1 ; setitemcolor class_agent_autospawn backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_agent_autospawn bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor class_agent_autospawn forecolor 0.82 0.86 0.9 1 ; setitemcolor class_agent_autospawn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_agent_autospawn bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor class_agent_autospawn forecolor 0.82 0.86 0.9 1 ; setitemcolor class_agent_autospawn backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_agent_autospawn bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+
+		itemDef {
+			name "class_agent_autoreveal"
+			rect 146 166 268 22
+			layout center middle
+			visible MENU_TRUE
+			cvarTest "ui_class_selected"
+			showCvar { "7" }
+			type ITEM_TYPE_MULTI
+			text "AUTO-DISGUISE WHEN REVEALED"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_autoDisguiseReveal
+			cvarFloatList { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }
+			tooltip "Automatically re-disguise after cover is blown"
+			noPulseOnFocus
+			onFocus { setitemcolor class_agent_autoreveal forecolor 0.93 0.9 0.84 1 ; setitemcolor class_agent_autoreveal backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_agent_autoreveal bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor class_agent_autoreveal forecolor 0.93 0.9 0.84 1 ; setitemcolor class_agent_autoreveal backcolor 0.77 0.23 0.2 0.28 ; setitemcolor class_agent_autoreveal bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor class_agent_autoreveal forecolor 0.82 0.86 0.9 1 ; setitemcolor class_agent_autoreveal backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_agent_autoreveal bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor class_agent_autoreveal forecolor 0.82 0.86 0.9 1 ; setitemcolor class_agent_autoreveal backcolor 0.055 0.07 0.09 0.85 ; setitemcolor class_agent_autoreveal bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+
+	}
+
 }

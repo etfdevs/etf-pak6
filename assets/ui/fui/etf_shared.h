@@ -27,6 +27,18 @@
 #define ETF_COLOR_BORDER_BRIGHT .28 .34 .40
 #define ETF_COLOR_DISABLED .45 .48 .52
 
+// Class descriptions shared by shell class pages and in-game class options.
+#define ETF_CLASS_DESC_RECON "An extremely fast, lightly armoured class.\nBuilt for flag runs and rapid response."
+#define ETF_CLASS_DESC_SNIPER "Long-range specialist with high accuracy.\nControls sightlines with the sniper rifle."
+#define ETF_CLASS_DESC_SOLDIER "General-purpose combat class.\nRocket launcher and heavy armour."
+#define ETF_CLASS_DESC_GRENADIER "Area denial and splash damage.\nGrenade launcher and pipe launcher."
+#define ETF_CLASS_DESC_PARAMEDIC "Medium-armoured support class.\nHeals teammates and revives the fallen."
+#define ETF_CLASS_DESC_MINIGUNNER "Heavy weapons and heavy armour.\nVery slow, but devastating up close."
+#define ETF_CLASS_DESC_FLAMETROOPER "Fast lightweight attacker.\nFlamethrower and napalm cannon."
+#define ETF_CLASS_DESC_AGENT "Infiltrator with disguises.\nDart gun, double barrel and gas grenades."
+#define ETF_CLASS_DESC_ENGINEER "Ultimate defensive class.\nBuilds autosentries and supply stations."
+#define ETF_CLASS_DESC_CIVILIAN "Target-practice class.\nFragile and carrying only an axe."
+
 // Team marker colour values accepted by cgame's colour parser.
 #define ETF_TEAM_MARKER_VALUES \
 	"OFF"; "0"; "ON"; "1"; "TEAM"; "team"; \
