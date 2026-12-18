@@ -1422,19 +1422,19 @@
 		// SETUP
 		// ----------------------------------------------------------------
 		// Every Setup page keeps the shared rail visible.
-		ETF_NAV_BAR(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, 202)
-		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, setup_nav_play, 176, "PLAY", .56, .61, .67, 0, shellgoto page_play play_nav_play)
-		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, setup_nav_setup, 202, "SETUP", .93, .90, .84, .14, shellgoto page_setup setup_nav_setup)
-		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, setup_nav_extras, 228, "EXTRAS", .56, .61, .67, 0, shellgoto page_extras extras_nav_extras)
-		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, setup_nav_help, 254, "HELP", .56, .61, .67, 0, shellgoto page_help help_nav_help)
-		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_memory, setup_nav_quit, 280, "QUIT", .78, .41, .37, 0, open etf_quit)
+		ETF_NAV_BAR(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, 202)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, setup_nav_play, 176, "PLAY", .56, .61, .67, 0, shellgoto page_play play_nav_play)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, setup_nav_setup, 202, "SETUP", .93, .90, .84, .14, shellgoto page_setup setup_nav_setup)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, setup_nav_extras, 228, "EXTRAS", .56, .61, .67, 0, shellgoto page_extras extras_nav_extras)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, setup_nav_help, 254, "HELP", .56, .61, .67, 0, shellgoto page_help help_nav_help)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, setup_nav_quit, 280, "QUIT", .78, .41, .37, 0, open etf_quit)
 
 		// Setup landing page
 		ETF_PAGE_PANEL(page_setup)
 		ETF_PAGE_HEADING(page_setup, "SETUP", "GAMEPLAY, VIEW, CONTROLS, CLASSES, FORTRESS AND SYSTEM")
 		ETF_PAGE_BACK(page_setup, setup_back, shellback)
 		ETF_SETUP_HUB_ROW(page_setup, setup_nav_game, 104, "GAMEPLAY", "Player name, prediction, reload, feedback and Agent options", uiScript readname ; shellpush page_setup_game setup_game_name)
-		ETF_SETUP_HUB_ROW(page_setup, setup_nav_view, 144, "VIEW & HUD", "Crosshair, HUD readouts, effects and HUD selection", shellpush page_setup_view setup_view_crosshair)
+		ETF_SETUP_HUB_ROW(page_setup, setup_nav_view, 144, "VIEW & HUD", "Crosshair, HUD, chat, camera, effects and HUD selection", shellpush page_setup_view setup_view_crosshair)
 		ETF_SETUP_HUB_ROW(page_setup, setup_nav_controls, 184, "CONTROLS", "Key bindings, mouse and sensitivity", shellpush page_setup_controls setup_controls_mouse)
 		ETF_SETUP_HUB_ROW(page_setup, setup_nav_classes, 224, "CLASS OPTIONS", "Per-class configs and class-specific options", shellpush page_setup_classes setup_class_recon)
 		ETF_SETUP_HUB_ROW(page_setup, setup_nav_fortress, 264, "FORTRESS OPTIONS", "ETF-specific gameplay, scoreboard, timer and ammo features", shellpush page_setup_fortress setup_fortress_configs)
@@ -1528,8 +1528,7 @@
 		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_hitbeep, 44, 190, 150, right, "cg_hitBeep", "HIT SOUND", "Play a sound when you hit someone")
 		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_killbeep, 44, 214, 150, right, "cg_killBeep", "KILL SOUND", "Play a sound when you get a kill")
 		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_flash, 44, 238, 150, right, "cg_flashAccessibility", "FLASH ACCESSIBILITY", "Use a dark fade instead of a white flash when blinded")
-		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_killfeed, 44, 262, 150, right, "cg_killFeed", "KILL FEED", "Show kills in the optional kill feed with icons and causes")
-		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_altnapalm, 44, 286, 150, right, "cg_altNapalmModel", "ALT NAPALM MODEL", "Use the rocket launcher model for the napalm cannon")
+		ETF_SETTING_CHECKBOX_AT(page_setup_game, setup_game_altnapalm, 44, 262, 150, right, "cg_altNapalmModel", "ALT NAPALM MODEL", "Use the rocket launcher model for the napalm cannon")
 		ETF_SETTING_SECTION(page_setup_game, 316, "AGENT OPTIONS")
 		ETF_SETTING_CHECKBOX(page_setup_game, setup_game_agent_speed, 332, "cg_adjustAgentSpeed", "AGENT SPEED MATCHES DISGUISE", "Adjust agent speed to match the disguised class")
 		ETF_SETTING_MULTI(page_setup_game, setup_game_agent_autospawn, 358, "cg_autoDisguiseSpawn", "AUTO-DISGUISE ON SPAWN", { "OFF" 0 "LAST DISGUISE" 1 "LAST ENEMY SPAWN" 2 }, "Automatically disguise when spawning as an Agent")
@@ -1553,16 +1552,19 @@
 
 		// Setup / View & HUD landing
 		ETF_PAGE_PANEL(page_setup_view)
-		ETF_PAGE_HEADING(page_setup_view, "VIEW & HUD", "CROSSHAIR, HUD READOUTS, EFFECTS AND HUD SELECTION")
+		ETF_PAGE_HEADING(page_setup_view, "VIEW & HUD", "CROSSHAIR, HUD, CHAT, CAMERA, BOBBING AND EFFECTS")
 		ETF_PAGE_BACK(page_setup_view, setup_view_back, shellback)
-		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_crosshair, 110, "CROSSHAIR", "Size, colours, transparency and health display", shellpush page_setup_view_crosshair setup_view_crosshair_preview)
-		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_hud, 152, "HUD", "Readouts, markers and chat", shellpush page_setup_view_hud setup_view_hud_aids)
-		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_effects, 194, "EFFECTS", "Visual effects, skies, flares and timings", shellpush page_setup_view_effects setup_view_fx_low)
-		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_selecthud, 236, "SELECT HUD", "Choose a HUD layout and style", uiScript FindHuds ; shellpush page_setup_view_selecthud setup_hud_hud_list)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_crosshair, 110, "CROSSHAIR", "Size, colours, transparency, offsets and health display", shellpush page_setup_view_crosshair setup_view_crosshair_preview)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_hud, 152, "HUD", "Readouts, markers and visibility", shellpush page_setup_view_hud setup_view_hud_aids)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_chat, 194, "CHAT & KILL FEED", "Chatbox filters and kill feed layout", shellpush page_setup_view_chat setup_view_chat_single)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_camera, 236, "CAMERA & VIEWMODEL", "Field of view, viewmodel and gun position", shellpush page_setup_view_camera setup_view_cam_fov)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_bob, 278, "VIEW BOBBING", "Weapon, falling and running view motion", shellpush page_setup_view_bob setup_view_bob_weapon)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_effects, 320, "EFFECTS", "Visual effects, skies, flares and timings", shellpush page_setup_view_effects setup_view_fx_low)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_selecthud, 362, "SELECT HUD", "Choose a HUD layout and style", uiScript FindHuds ; shellpush page_setup_view_selecthud setup_hud_hud_list)
 
 		// Setup / View / Crosshair
 		ETF_PAGE_PANEL(page_setup_view_crosshair)
-		ETF_PAGE_HEADING(page_setup_view_crosshair, "CROSSHAIR", "SIZE, COLOURS AND HEALTH DISPLAY")
+		ETF_PAGE_HEADING(page_setup_view_crosshair, "CROSSHAIR", "SIZE, COLOURS, OFFSETS AND HEALTH DISPLAY")
 		ETF_PAGE_BACK(page_setup_view_crosshair, setup_crosshair_back, shellback)
 		itemDef {
 			group page_setup_view_crosshair
@@ -1769,10 +1771,12 @@
 		}
 		ETF_SETTING_CHECKBOX(page_setup_view_crosshair, setup_view_crosshair_friendly, 310, "cg_friendlyCrosshair", "FRIENDLY CROSSHAIR", "Change crosshair colour to indicate teammates")
 		ETF_SETTING_CHECKBOX(page_setup_view_crosshair, setup_view_crosshair_health, 334, "cg_crosshairHealth", "HEALTH IN CROSSHAIR", "Crosshair colour represents your health")
+		ETF_SETTING_SLIDER(page_setup_view_crosshair, setup_view_crosshair_x, 360, "cg_crosshairX", 0, -160, 160, 1, "HORIZONTAL OFFSET", "Move the crosshair left or right in screen units")
+		ETF_SETTING_SLIDER(page_setup_view_crosshair, setup_view_crosshair_y, 388, "cg_crosshairY", 0, -120, 120, 1, "VERTICAL OFFSET", "Move the crosshair up or down in screen units")
 
 		// Setup / View / HUD
 		ETF_PAGE_PANEL(page_setup_view_hud)
-		ETF_PAGE_HEADING(page_setup_view_hud, "HUD", "READOUTS, MARKERS AND CHAT")
+		ETF_PAGE_HEADING(page_setup_view_hud, "HUD", "READOUTS AND MARKERS")
 		ETF_PAGE_BACK(page_setup_view_hud, setup_hud_back, shellback)
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_aids, 102, "cg_visualAids", "DRAW VISUAL AIDS", "Draw icons corresponding to sounds and events")
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_panels, 126, "cg_drawPanel", "DRAW PANELS", "Draw in-game panels such as scoreboards")
@@ -1781,10 +1785,105 @@
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_timer, 198, "cg_drawTimer", "SHOW TIMER", "Displays the current game timer on the HUD")
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_attacker, 222, "cg_drawAttacker", "IDENTIFY ATTACKER", "Displays your most recent attacker on the HUD")
 		ETF_SETTING_MULTI_STR(page_setup_view_hud, setup_view_hud_markers, 246, "cg_drawFriend", "TEAM MARKERS", { ETF_TEAM_MARKER_VALUES }, "Choose OFF, ON, TEAM or a fixed colour for teammate markers")
-		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_targets, 270, "cg_drawCrosshairNames", "IDENTIFY TARGETS", "Show the name of the person in your crosshairs")
-		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_chat, 294, "cg_mergemm2", "SINGLE CHATBOX", "Put all chat messages in one location")
+		ETF_SETTING_SLIDER(page_setup_view_hud, setup_view_hud_markersize, 270, "cg_drawFriendSize", 6, 6, 24, 1, "TEAM MARKER SIZE", "Size of teammate markers (6 to 24)")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_targets, 294, "cg_drawCrosshairNames", "IDENTIFY TARGETS", "Show the name of the person in your crosshairs")
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_sentry, 318, "cg_showSentryCam", "SHOW SENTRY CAM", "Shows an engineer what their sentry sees")
 		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_reload, 342, "cg_drawReloadBar", "RELOAD BAR", "Show a reload progress bar on the HUD")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_lagometer, 366, "cg_lagometer", "LAGOMETER", "Show the network lag graph and connection indicators")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_snipercharge, 390, "cg_drawSniperCharge", "SNIPER CHARGE BAR", "Show the charge meter above the crosshair while aiming the sniper rifle")
+		ETF_SETTING_CHECKBOX(page_setup_view_hud, setup_view_hud_status, 414, "cg_drawStatus", "DRAW HUD", "Draw the in-game HUD and status displays")
+
+		// Setup / View / Chat & Kill Feed
+		ETF_PAGE_PANEL(page_setup_view_chat)
+		ETF_PAGE_HEADING(page_setup_view_chat, "CHAT & KILL FEED", "CHATBOX FILTERS AND KILL FEED LAYOUT")
+		ETF_PAGE_BACK(page_setup_view_chat, setup_chat_back, shellback)
+		ETF_SETTING_SECTION(page_setup_view_chat, 96, "CHAT")
+		ETF_SETTING_CHECKBOX(page_setup_view_chat, setup_view_chat_single, 114, "cg_mergemm2", "SINGLE CHATBOX", "Put all chat messages in one location")
+		ETF_SETTING_CHECKBOX(page_setup_view_chat, setup_view_chat_teamonly, 138, "cg_teamChatsOnly", "TEAM CHAT ONLY", "Ignore all-chat messages; team chat stays visible")
+		ETF_SETTING_CHECKBOX(page_setup_view_chat, setup_view_chat_system, 162, "cg_onlychats", "HIDE SYSTEM MESSAGES", "Hide game system messages from the chat box; they still appear in the console")
+		ETF_SETTING_SECTION(page_setup_view_chat, 194, "KILL FEED")
+		ETF_SETTING_CHECKBOX(page_setup_view_chat, setup_view_chat_killfeed, 212, "cg_killFeed", "KILL FEED", "Show kills in the optional kill feed with icons and causes")
+		ETF_SETTING_SLIDER(page_setup_view_chat, setup_view_chat_feed_x, 240, "cg_killFeedX", 640, 0, 640, 1, "KILL FEED X", "Horizontal kill feed anchor in 640x480 screen units")
+		ETF_SETTING_SLIDER(page_setup_view_chat, setup_view_chat_feed_y, 268, "cg_killFeedY", 125, 0, 480, 1, "KILL FEED Y", "Vertical kill feed anchor in screen units")
+		ETF_SETTING_SLIDER(page_setup_view_chat, setup_view_chat_feed_scale, 296, "cg_killFeedScale", .18, .1, .5, 1, "KILL FEED SCALE", "Text and icon size of the kill feed (0.10 to 0.50)")
+		itemDef {
+			group page_setup_view_chat
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_chat }
+			rect 272 330 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "KILL FEED POSITION USES 640x480 SCREEN UNITS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / View / Camera & Viewmodel
+		ETF_PAGE_PANEL(page_setup_view_camera)
+		ETF_PAGE_HEADING(page_setup_view_camera, "CAMERA & VIEWMODEL", "FIELD OF VIEW, VIEWMODEL AND GUN POSITION")
+		ETF_PAGE_BACK(page_setup_view_camera, setup_cam_back, shellback)
+		ETF_SETTING_SECTION(page_setup_view_camera, 96, "FIELD OF VIEW")
+		ETF_SETTING_SLIDER(page_setup_view_camera, setup_view_cam_fov, 114, "cg_fov", 90, 5, 135, 1, "FIELD OF VIEW", "Horizontal field of view in degrees (5 to 135)")
+		ETF_SETTING_SLIDER(page_setup_view_camera, setup_view_cam_zoomfov, 140, "cg_zoomfov", 22.5, 5, 90, 1, "ZOOM FOV", "Field of view used while zoomed, in degrees")
+		ETF_SETTING_CHECKBOX(page_setup_view_camera, setup_view_cam_aspect, 166, "cg_fovAspectAdjust", "FOV ASPECT ADJUST", "Scale field of view for the current widescreen aspect ratio")
+		ETF_SETTING_SECTION(page_setup_view_camera, 194, "VIEWMODEL & GUN")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_camera, setup_view_cam_viewmodel, 272, 212, 150, left, "cg_fovViewmodel", "VIEWMODEL FOV", "Apply a separate field of view to the first-person weapon model")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_camera, setup_view_cam_viewmodeladjust, 44, 212, 150, right, "cg_fovViewmodelAdjust", "VIEWMODEL ADJUST", "Lower the viewmodel as field of view increases")
+		ETF_SETTING_MULTI(page_setup_view_camera, setup_view_cam_gunpos, 236, "cg_drawGun", "GUN POSITION", { "HIDDEN" 0 "RIGHT" 1 "LEFT" 2 "CENTERED" 3 }, "Choose whether and where to draw the first-person weapon model")
+		ETF_SETTING_SLIDER(page_setup_view_camera, setup_view_cam_gunx, 264, "cg_gunX", 0, -8, 8, 1, "GUN X OFFSET", "Move the viewmodel forward or backward")
+		ETF_SETTING_SLIDER(page_setup_view_camera, setup_view_cam_guny, 292, "cg_gunY", 0, -8, 8, 1, "GUN Y OFFSET", "Move the viewmodel left or right")
+		ETF_SETTING_SLIDER(page_setup_view_camera, setup_view_cam_gunz, 320, "cg_gunZ", 0, -8, 8, 1, "GUN Z OFFSET", "Move the viewmodel up or down")
+		itemDef {
+			group page_setup_view_camera
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_camera }
+			rect 272 352 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "0 LEAVES EACH GUN OFFSET CENTERED"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / View / View Bobbing
+		ETF_PAGE_PANEL(page_setup_view_bob)
+		ETF_PAGE_HEADING(page_setup_view_bob, "VIEW BOBBING", "WEAPON, FALLING AND RUNNING VIEW MOTION")
+		ETF_PAGE_BACK(page_setup_view_bob, setup_bob_back, shellback)
+		ETF_SETTING_SECTION(page_setup_view_bob, 96, "BOBBING TOGGLES")
+		ETF_SETTING_CHECKBOX(page_setup_view_bob, setup_view_bob_weapon, 114, "cg_weaponBob", "WEAPON BOBBING", "Bob the first-person weapon while moving")
+		ETF_SETTING_CHECKBOX(page_setup_view_bob, setup_view_bob_falling, 138, "cg_fallingBob", "FALLING BOB", "Apply view bobbing while falling")
+		ETF_SETTING_SECTION(page_setup_view_bob, 170, "VIEW SWAY")
+		ETF_SETTING_SLIDER(page_setup_view_bob, setup_view_bob_runpitch, 188, "cg_runpitch", .002, 0, .02, 1, "RUN PITCH", "Vertical view sway while running")
+		ETF_SETTING_SLIDER(page_setup_view_bob, setup_view_bob_runroll, 216, "cg_runroll", .005, 0, .02, 1, "RUN ROLL", "View roll while running")
+		ETF_SETTING_SLIDER(page_setup_view_bob, setup_view_bob_up, 244, "cg_bobup", .005, 0, .02, 1, "BOB UP", "Vertical head bob while moving")
+		ETF_SETTING_SLIDER(page_setup_view_bob, setup_view_bob_pitch, 272, "cg_bobpitch", .002, 0, .02, 1, "BOB PITCH", "Forward and back head bob while moving")
+		ETF_SETTING_SLIDER(page_setup_view_bob, setup_view_bob_roll, 300, "cg_bobroll", .002, 0, .02, 1, "BOB ROLL", "Head roll while moving")
+		itemDef {
+			group page_setup_view_bob
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_view_bob }
+			rect 272 332 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "SET A SLIDER TO 0 TO DISABLE THAT BOBBING AXIS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
 
 		// Setup / View / Effects
 		ETF_PAGE_PANEL(page_setup_view_effects)
@@ -1803,7 +1902,7 @@
 		ETF_SETTING_SLIDER(page_setup_view_effects, setup_view_fx_brass, 240, "cg_brassTime", 2500, 0, 2500, 1, "EJECTING BRASS", "How long to show shells ejected from your weapon")
 		ETF_SETTING_SLIDER(page_setup_view_effects, setup_view_fx_atmos, 268, "cg_atmosphericEffects", 10, 0, 10, 10, "ATMOSPHERIC EFFECTS", "Strength of effects such as rain and snow")
 		ETF_SETTING_SLIDER(page_setup_view_effects, setup_view_fx_marks, 296, "cg_markTime", 20000, 0, 50000, 1, "WALLMARK TIME", "How long wallmarks are shown for")
-		ETF_SETTING_SLIDER(page_setup_view_effects, setup_view_fx_dotscale, 324, "cg_sniperDotScale", 2, 1, 3, 10, "SNIPER DOT SCALE", "Size of the sniper dot")
+		ETF_SETTING_SLIDER(page_setup_view_effects, setup_view_fx_dotscale, 324, "cg_sniperDotScale", .3, .1, .7, 1, "SNIPER DOT SCALE", "Size of the sniper dot (0.1 to 0.7)")
 
 		// Setup / View / Select HUD
 		ETF_PAGE_PANEL(page_setup_view_selecthud)
@@ -2134,8 +2233,8 @@
 		ETF_PAGE_BACK(page_setup_system, setup_system_back, shellback)
 		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_display, 110, "DISPLAY & GRAPHICS", "Resolution, textures, brightness, view size and FPS", uiScript ETFreadSystemSettings ; shellpush page_setup_system_display setup_sys_mode)
 		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_sound, 152, "SOUND", "Effects, music, sound quality and radio comms", shellpush page_setup_system_sound setup_sound_volume)
-		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_network, 194, "NETWORK", "Connection preset and network rates", shellpush page_setup_system_network setup_net_preset)
-		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_memory, 236, "MEMORY & PERFORMANCE", "Hunk memory and engine restart options", uiScript ETFreadSystemSettings ; shellpush page_setup_system_memory setup_sys_hunk)
+		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_network, 194, "NETWORK", "Connection preset, network rates, prediction and timing", shellpush page_setup_system_network setup_net_preset)
+		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_memory, 236, "MEMORY & PERFORMANCE", "Hunk memory and loading screen options", uiScript ETFreadSystemSettings ; shellpush page_setup_system_memory setup_sys_hunk)
 
 		// Setup / System / Display & Graphics
 		ETF_PAGE_PANEL(page_setup_system_display)
@@ -2328,7 +2427,7 @@
 
 		// Setup / System / Network
 		ETF_PAGE_PANEL(page_setup_system_network)
-		ETF_PAGE_HEADING(page_setup_system_network, "NETWORK", "CONNECTION PRESET AND NETWORK RATES")
+		ETF_PAGE_HEADING(page_setup_system_network, "NETWORK", "CONNECTION PRESET, NETWORK RATES AND PREDICTION")
 		ETF_PAGE_BACK(page_setup_system_network, setup_net_back, shellback)
 		itemDef {
 			group page_setup_system_network
@@ -2461,7 +2560,7 @@
 			group page_setup_system_network
 			cvarTest "ui_shell_page"
 			showCvar { page_setup_system_network }
-			rect 272 240 40 12
+			rect 272 236 40 12
 			layout stretch top
 			visible MENU_TRUE
 			decoration
@@ -2473,10 +2572,58 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .38 .43 .49 1
 		}
+		ETF_SETUP_LINK(page_setup_system_network, setup_net_advanced, 264, "PREDICTION & TIMING", shellpush page_setup_system_network_advanced setup_net_advanced_pmovesmooth)
+
+		// Setup / System / Network / Prediction & Timing
+		ETF_PAGE_PANEL(page_setup_system_network_advanced)
+		ETF_PAGE_HEADING(page_setup_system_network_advanced, "PREDICTION & TIMING", "MOVEMENT, UNLAGGED AND NETWORK TIMING")
+		ETF_PAGE_BACK(page_setup_system_network_advanced, setup_net_advanced_back, shellback)
+		ETF_SETTING_SECTION(page_setup_system_network_advanced, 96, "MOVEMENT & PREDICTION")
+		ETF_SETTING_CHECKBOX_AT(page_setup_system_network_advanced, setup_net_advanced_pmovesmooth, 272, 114, 150, left, "cg_pmovesmooth", "SMOOTH MOVEMENT", "Interpolate movement between fixed pmove frames")
+		ETF_SETTING_CHECKBOX_AT(page_setup_system_network_advanced, setup_net_advanced_optimize, 44, 114, 150, right, "cg_optimizePrediction", "OPTIMIZED PREDICTION", "Reuse valid predicted movement states for better performance")
+		ETF_SETTING_CHECKBOX_AT(page_setup_system_network_advanced, setup_net_advanced_predictitems, 272, 138, 150, left, "cg_predictItems", "PREDICT ITEM PICKUPS", "Predict item pickups client-side to reduce delay")
+		ETF_SETTING_CHECKBOX_AT(page_setup_system_network_advanced, setup_net_advanced_unlagged, 44, 138, 150, right, "cg_unlagged", "UNLAGGED", "Use server-side antilag so shots register on historical positions")
+		ETF_SETTING_SECTION(page_setup_system_network_advanced, 170, "TIMING & LATENCY")
+		ETF_SETTING_SLIDER(page_setup_system_network_advanced, setup_net_advanced_cmdtime, 188, "cg_cmdTimeNudge", 0, 0, 999, 1, "COMMAND TIME NUDGE", "Milliseconds added to outgoing command timing")
+		ETF_SETTING_SLIDER(page_setup_system_network_advanced, setup_net_advanced_timenudge, 216, "cl_timeNudge", 0, -50, 50, 1, "CLIENT TIME NUDGE", "Milliseconds added to client timing (-50 to 50)")
+		ETF_SETTING_SLIDER(page_setup_system_network_advanced, setup_net_advanced_projectile, 244, "cg_projectileNudge", 0, 0, 100, 1, "PROJECTILE NUDGE", "Milliseconds of extra visual extrapolation for other players' projectiles")
+		ETF_SETTING_SLIDER(page_setup_system_network_advanced, setup_net_advanced_packetdelay, 272, "cg_packetdelay", 0, 0, 200, 1, "PACKET DELAY", "Artificially delay outgoing network packets; 0 is normal")
+		itemDef {
+			group page_setup_system_network_advanced
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_network_advanced }
+			rect 272 304 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "0 MS DISABLES EACH TIMING ADJUSTMENT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+		itemDef {
+			group page_setup_system_network_advanced
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_network_advanced }
+			rect 272 320 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "ADVANCED SETTINGS AFFECT RESPONSIVENESS AND NETWORK BEHAVIOR"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
 
 		// Setup / System / Memory
 		ETF_PAGE_PANEL(page_setup_system_memory)
-		ETF_PAGE_HEADING(page_setup_system_memory, "MEMORY & PERFORMANCE", "HUNK MEMORY AND ENGINE SETTINGS")
+		ETF_PAGE_HEADING(page_setup_system_memory, "MEMORY & PERFORMANCE", "HUNK MEMORY AND LOADING SCREEN OPTIONS")
 		ETF_PAGE_BACK(page_setup_system_memory, setup_memory_back, shellback)
 		ETF_SETTING_SECTION(page_setup_system_memory, 112, "HUNK MEMORY (MB)")
 		itemDef {
@@ -2526,6 +2673,26 @@
 			textscale .18
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .52 .57 .63 1
+		}
+		ETF_SETTING_SECTION(page_setup_system_memory, 272, "LOADING SCREEN")
+		ETF_SETTING_CHECKBOX(page_setup_system_memory, setup_sys_classicinit, 290, "cg_classicInit", "CLASSIC LOADING SCREEN", "Render the classic loading screen while map media initializes; takes effect on the next map load")
+		itemDef {
+			group page_setup_system_memory
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_memory }
+			rect 272 326 40 24
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_MLTEXT
+			special 11
+			decoration
+			text "CLASSIC LOADING SCREEN CHANGES TAKE EFFECT\nON THE NEXT MAP LOAD."
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
 		}
 
 		// SETUP PAGES

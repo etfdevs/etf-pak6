@@ -360,3 +360,31 @@ itemDef { \
 	mouseExit { setitemcolor NAME forecolor ETF_COLOR_TEXT 1 ; setitemcolor NAME backcolor .085 .105 .13 1 ; setitemcolor NAME bordercolor ETF_COLOR_BORDER_BRIGHT .65 ; } \
 	leaveFocus { setitemcolor NAME forecolor ETF_COLOR_TEXT 1 ; setitemcolor NAME backcolor .085 .105 .13 1 ; setitemcolor NAME bordercolor ETF_COLOR_BORDER_BRIGHT .65 ; } \
 }
+
+// Compact modal title-bar navigation button placed left of the Close button.
+#define IG_MODAL_NAV(NAME, XOFF, W, AX, LABEL, TIP, ACTION) \
+itemDef { \
+	name NAME \
+	rect XOFF -152 W 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text LABEL \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx AX \
+	textaligny 12.47 \
+	textscale .17 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor ETF_COLOR_TEXT 1 \
+	backcolor .085 .105 .13 1 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor ETF_COLOR_BORDER_BRIGHT .65 \
+	tooltip TIP \
+	noPulseOnFocus \
+	action { ACTION } \
+	onFocus { setitemcolor NAME forecolor ETF_COLOR_OFFWHITE 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseEnter { setitemcolor NAME forecolor ETF_COLOR_OFFWHITE 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseExit { setitemcolor NAME forecolor ETF_COLOR_TEXT 1 ; setitemcolor NAME backcolor .085 .105 .13 1 ; setitemcolor NAME bordercolor ETF_COLOR_BORDER_BRIGHT .65 ; } \
+	leaveFocus { setitemcolor NAME forecolor ETF_COLOR_TEXT 1 ; setitemcolor NAME backcolor .085 .105 .13 1 ; setitemcolor NAME bordercolor ETF_COLOR_BORDER_BRIGHT .65 ; } \
+}

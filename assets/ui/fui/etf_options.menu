@@ -290,30 +290,8 @@
 			leaveFocus { setitemcolor opt_flashaccessibility forecolor .82 .86 .90 1 ; setitemcolor opt_flashaccessibility backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
-			name "opt_killfeed"
-			rect -146 148 268 20
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "KILL FEED"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 13.47
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar "cg_killFeed"
-			tooltip "Show kills in the optional kill feed with icons and causes"
-			noPulseOnFocus
-			onFocus { setitemcolor opt_killfeed forecolor .93 .90 .84 1 ; setitemcolor opt_killfeed backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor opt_killfeed forecolor .93 .90 .84 1 ; setitemcolor opt_killfeed backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor opt_killfeed forecolor .82 .86 .90 1 ; setitemcolor opt_killfeed backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor opt_killfeed forecolor .82 .86 .90 1 ; setitemcolor opt_killfeed backcolor .055 .070 .090 .55 ; }
-		}
-		itemDef {
 			name "opt_altnapalm"
-			rect -146 172 268 20
+			rect -146 148 268 20
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -574,6 +552,9 @@
 		IG_MODAL_DIM
 		IG_MODAL_PANEL
 		IG_MODAL_TITLE("SETUP VIEW")
+		IG_MODAL_NAV(viewoptions_camera, 6, 76, 38, "CAMERA", "Field of view, viewmodel and gun position", openfromtab menu_cameraoptions)
+		IG_MODAL_NAV(viewoptions_bob, 88, 76, 38, "BOBBING", "Weapon, falling and running view motion", openfromtab menu_bobbingoptions)
+		IG_MODAL_NAV(viewoptions_chat, 179, 94, 47, "CHAT & KILL", "Chatbox filters and kill feed layout", openfromtab menu_chatfeedoptions)
 		IG_MODAL_CLOSE(viewoptions_close, close menu_viewoptions, "Close this screen")
 		IG_MODAL_CONTENT
 
@@ -1193,30 +1174,8 @@
 			leaveFocus { setitemcolor vopt_dynamic_lights forecolor .82 .86 .90 1 ; setitemcolor vopt_dynamic_lights backcolor .055 .070 .090 .55 ; }
 		}
 		itemDef {
-			name "vopt_use_single_chatbox"
-			rect 192 100 176 17
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			text "SINGLE CHATBOX"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 11.97
-			textscale 0.17
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.055 0.07 0.09 0.55
-			style WINDOW_STYLE_FILLED
-			cvar cg_mergemm2
-			tooltip "Put all chatmessages in one location"
-			noPulseOnFocus
-			onFocus { setitemcolor vopt_use_single_chatbox forecolor .93 .90 .84 1 ; setitemcolor vopt_use_single_chatbox backcolor .77 .23 .20 .24 ; }
-			mouseEnter { setitemcolor vopt_use_single_chatbox forecolor .93 .90 .84 1 ; setitemcolor vopt_use_single_chatbox backcolor .77 .23 .20 .24 ; }
-			mouseExit { setitemcolor vopt_use_single_chatbox forecolor .82 .86 .90 1 ; setitemcolor vopt_use_single_chatbox backcolor .055 .070 .090 .55 ; }
-			leaveFocus { setitemcolor vopt_use_single_chatbox forecolor .82 .86 .90 1 ; setitemcolor vopt_use_single_chatbox backcolor .055 .070 .090 .55 ; }
-		}
-		itemDef {
 			name "vopt_show_sentry_cam"
-			rect 192 118 176 17
+			rect 192 100 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1238,7 +1197,7 @@
 		}
 		itemDef {
 			name "vopt_draw_portal_skies"
-			rect 192 136 176 17
+			rect 192 118 176 17
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -1349,14 +1308,1058 @@
 			style WINDOW_STYLE_FILLED
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
-			cvarfloat "cg_sniperDotScale" 2 1 3
-			scale 10
-			tooltip "Size of the sniper dot"
+			cvarfloat "cg_sniperDotScale" 0.3 0.1 0.7
+			scale 1
+			tooltip "Size of the sniper dot (0.1 to 0.7)"
 			noPulseOnFocus
 			onFocus { setitemcolor vopt_sniperdot bordercolor .77 .23 .20 .80 ; }
 			mouseEnter { setitemcolor vopt_sniperdot bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor vopt_sniperdot bordercolor .28 .34 .40 .65 ; }
 			leaveFocus { setitemcolor vopt_sniperdot bordercolor .28 .34 .40 .65 ; }
+		}
+	}
+
+	menuDef {
+		name "menu_cameraoptions"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onESC { close menu_cameraoptions }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("SETUP CAMERA")
+		IG_MODAL_NAV(cam_back, 200, 52, 26, "BACK", "Back to View options", openfromtab menu_viewoptions)
+		IG_MODAL_CLOSE(menu_cameraoptions_close, close menu_cameraoptions, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "cam_fov_hdr"
+			rect -146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "FIELD OF VIEW"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "cam_gun_hdr"
+			rect 146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "GUN OFFSETS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "cam_fov"
+			rect -57 -94 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "FIELD OF VIEW"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_fov" 90 5 135
+			scale 1
+			tooltip "Horizontal field of view in degrees (5 to 135)"
+			noPulseOnFocus
+			onFocus { setitemcolor cam_fov bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor cam_fov bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor cam_fov bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor cam_fov bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "cam_zoomfov"
+			rect -57 -68 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "ZOOM FOV"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_zoomfov" 22.5 5 90
+			scale 1
+			tooltip "Field of view used while zoomed, in degrees"
+			noPulseOnFocus
+			onFocus { setitemcolor cam_zoomfov bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor cam_zoomfov bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor cam_zoomfov bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor cam_zoomfov bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "cam_aspect"
+			rect -146 -42 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "FOV ASPECT ADJUST"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_fovAspectAdjust
+			tooltip "Scale field of view for the current widescreen aspect ratio"
+			noPulseOnFocus
+			onFocus { setitemcolor cam_aspect forecolor .93 .90 .84 1 ; setitemcolor cam_aspect backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor cam_aspect forecolor .93 .90 .84 1 ; setitemcolor cam_aspect backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor cam_aspect forecolor .82 .86 .90 1 ; setitemcolor cam_aspect backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor cam_aspect forecolor .82 .86 .90 1 ; setitemcolor cam_aspect backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "cam_viewmodel_hdr"
+			rect -146 -10 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "VIEWMODEL"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "cam_viewmodel"
+			rect -146 10 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "VIEWMODEL FOV"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_fovViewmodel
+			tooltip "Apply a separate field of view to the first-person weapon model"
+			noPulseOnFocus
+			onFocus { setitemcolor cam_viewmodel forecolor .93 .90 .84 1 ; setitemcolor cam_viewmodel backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor cam_viewmodel forecolor .93 .90 .84 1 ; setitemcolor cam_viewmodel backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor cam_viewmodel forecolor .82 .86 .90 1 ; setitemcolor cam_viewmodel backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor cam_viewmodel forecolor .82 .86 .90 1 ; setitemcolor cam_viewmodel backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "cam_viewmodeladjust"
+			rect -146 34 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "VIEWMODEL ADJUST"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_fovViewmodelAdjust
+			tooltip "Lower the viewmodel as field of view increases"
+			noPulseOnFocus
+			onFocus { setitemcolor cam_viewmodeladjust forecolor .93 .90 .84 1 ; setitemcolor cam_viewmodeladjust backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor cam_viewmodeladjust forecolor .93 .90 .84 1 ; setitemcolor cam_viewmodeladjust backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor cam_viewmodeladjust forecolor .82 .86 .90 1 ; setitemcolor cam_viewmodeladjust backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor cam_viewmodeladjust forecolor .82 .86 .90 1 ; setitemcolor cam_viewmodeladjust backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "cam_gunpos"
+			rect -146 58 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "GUN POSITION"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar cg_drawGun
+			cvarFloatList { "HIDDEN" 0 "RIGHT" 1 "LEFT" 2 "CENTERED" 3 }
+			tooltip "Choose whether and where to draw the first-person weapon model"
+			noPulseOnFocus
+			onFocus { setitemcolor cam_gunpos forecolor 0.93 0.9 0.84 1 ; setitemcolor cam_gunpos backcolor 0.77 0.23 0.2 0.28 ; setitemcolor cam_gunpos bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor cam_gunpos forecolor 0.93 0.9 0.84 1 ; setitemcolor cam_gunpos backcolor 0.77 0.23 0.2 0.28 ; setitemcolor cam_gunpos bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor cam_gunpos forecolor 0.82 0.86 0.9 1 ; setitemcolor cam_gunpos backcolor 0.055 0.07 0.09 0.85 ; setitemcolor cam_gunpos bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor cam_gunpos forecolor 0.82 0.86 0.9 1 ; setitemcolor cam_gunpos backcolor 0.055 0.07 0.09 0.85 ; setitemcolor cam_gunpos bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "cam_gunx"
+			rect 203 -94 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "GUN X"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_gunX" 0 -8 8
+			scale 1
+			tooltip "Move the viewmodel forward or backward"
+			noPulseOnFocus
+			onFocus { setitemcolor cam_gunx bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor cam_gunx bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor cam_gunx bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor cam_gunx bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "cam_guny"
+			rect 203 -68 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "GUN Y"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_gunY" 0 -8 8
+			scale 1
+			tooltip "Move the viewmodel left or right"
+			noPulseOnFocus
+			onFocus { setitemcolor cam_guny bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor cam_guny bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor cam_guny bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor cam_guny bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "cam_gunz"
+			rect 203 -42 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "GUN Z"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_gunZ" 0 -8 8
+			scale 1
+			tooltip "Move the viewmodel up or down"
+			noPulseOnFocus
+			onFocus { setitemcolor cam_gunz bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor cam_gunz bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor cam_gunz bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor cam_gunz bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "cam_note"
+			rect 146 -10 268 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "0 LEAVES EACH GUN OFFSET CENTERED"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+	}
+
+	menuDef {
+		name "menu_bobbingoptions"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onESC { close menu_bobbingoptions }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("SETUP BOBBING")
+		IG_MODAL_NAV(bob_back, 200, 52, 26, "BACK", "Back to View options", openfromtab menu_viewoptions)
+		IG_MODAL_CLOSE(menu_bobbingoptions_close, close menu_bobbingoptions, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "bob_toggle_hdr"
+			rect -146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "BOBBING TOGGLES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "bob_weapon"
+			rect -146 -94 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "WEAPON BOBBING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_weaponBob
+			tooltip "Bob the first-person weapon while moving"
+			noPulseOnFocus
+			onFocus { setitemcolor bob_weapon forecolor .93 .90 .84 1 ; setitemcolor bob_weapon backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor bob_weapon forecolor .93 .90 .84 1 ; setitemcolor bob_weapon backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor bob_weapon forecolor .82 .86 .90 1 ; setitemcolor bob_weapon backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor bob_weapon forecolor .82 .86 .90 1 ; setitemcolor bob_weapon backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "bob_falling"
+			rect -146 -70 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "FALLING BOB"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_fallingBob
+			tooltip "Apply view bobbing while falling"
+			noPulseOnFocus
+			onFocus { setitemcolor bob_falling forecolor .93 .90 .84 1 ; setitemcolor bob_falling backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor bob_falling forecolor .93 .90 .84 1 ; setitemcolor bob_falling backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor bob_falling forecolor .82 .86 .90 1 ; setitemcolor bob_falling backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor bob_falling forecolor .82 .86 .90 1 ; setitemcolor bob_falling backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "bob_run_hdr"
+			rect -146 -34 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "RUNNING VIEW"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "bob_runpitch"
+			rect -57 -12 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "RUN PITCH"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_runpitch" 0.002 0 0.02
+			scale 1
+			tooltip "Vertical view sway while running"
+			noPulseOnFocus
+			onFocus { setitemcolor bob_runpitch bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor bob_runpitch bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor bob_runpitch bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor bob_runpitch bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bob_runroll"
+			rect -57 14 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "RUN ROLL"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_runroll" 0.005 0 0.02
+			scale 1
+			tooltip "View roll while running"
+			noPulseOnFocus
+			onFocus { setitemcolor bob_runroll bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor bob_runroll bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor bob_runroll bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor bob_runroll bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bob_amt_hdr"
+			rect 146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "BOB AMOUNTS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "bob_up"
+			rect 203 -94 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "BOB UP"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_bobup" 0.005 0 0.02
+			scale 1
+			tooltip "Vertical head bob while moving"
+			noPulseOnFocus
+			onFocus { setitemcolor bob_up bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor bob_up bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor bob_up bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor bob_up bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bob_pitch"
+			rect 203 -68 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "BOB PITCH"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_bobpitch" 0.002 0 0.02
+			scale 1
+			tooltip "Forward and back head bob while moving"
+			noPulseOnFocus
+			onFocus { setitemcolor bob_pitch bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor bob_pitch bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor bob_pitch bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor bob_pitch bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bob_roll"
+			rect 203 -42 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "BOB ROLL"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_bobroll" 0.002 0 0.02
+			scale 1
+			tooltip "Head roll while moving"
+			noPulseOnFocus
+			onFocus { setitemcolor bob_roll bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor bob_roll bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor bob_roll bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor bob_roll bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "bob_note"
+			rect 0 64 560 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "SET A SLIDER TO 0 TO DISABLE THAT BOBBING AXIS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+	}
+
+	menuDef {
+		name "menu_chatfeedoptions"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onESC { close menu_chatfeedoptions }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("SETUP CHAT & KILL")
+		IG_MODAL_NAV(chat_back, 200, 52, 26, "BACK", "Back to View options", openfromtab menu_viewoptions)
+		IG_MODAL_CLOSE(menu_chatfeedoptions_close, close menu_chatfeedoptions, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "chat_hdr"
+			rect -146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "CHAT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "chat_single"
+			rect -146 -94 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "SINGLE CHATBOX"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_mergemm2
+			tooltip "Put all chat messages in one location"
+			noPulseOnFocus
+			onFocus { setitemcolor chat_single forecolor .93 .90 .84 1 ; setitemcolor chat_single backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor chat_single forecolor .93 .90 .84 1 ; setitemcolor chat_single backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor chat_single forecolor .82 .86 .90 1 ; setitemcolor chat_single backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor chat_single forecolor .82 .86 .90 1 ; setitemcolor chat_single backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "chat_teamonly"
+			rect -146 -70 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "TEAM CHAT ONLY"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_teamChatsOnly
+			tooltip "Ignore all-chat messages; team chat stays visible"
+			noPulseOnFocus
+			onFocus { setitemcolor chat_teamonly forecolor .93 .90 .84 1 ; setitemcolor chat_teamonly backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor chat_teamonly forecolor .93 .90 .84 1 ; setitemcolor chat_teamonly backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor chat_teamonly forecolor .82 .86 .90 1 ; setitemcolor chat_teamonly backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor chat_teamonly forecolor .82 .86 .90 1 ; setitemcolor chat_teamonly backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "chat_system"
+			rect -146 -46 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "HIDE SYSTEM MESSAGES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_onlychats
+			tooltip "Hide game system messages from the chat box; they still appear in the console"
+			noPulseOnFocus
+			onFocus { setitemcolor chat_system forecolor .93 .90 .84 1 ; setitemcolor chat_system backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor chat_system forecolor .93 .90 .84 1 ; setitemcolor chat_system backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor chat_system forecolor .82 .86 .90 1 ; setitemcolor chat_system backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor chat_system forecolor .82 .86 .90 1 ; setitemcolor chat_system backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "feed_hdr"
+			rect 146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "KILL FEED"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "feed_enable"
+			rect 146 -94 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "KILL FEED"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_killFeed
+			tooltip "Show kills in the optional kill feed with icons and causes"
+			noPulseOnFocus
+			onFocus { setitemcolor feed_enable forecolor .93 .90 .84 1 ; setitemcolor feed_enable backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor feed_enable forecolor .93 .90 .84 1 ; setitemcolor feed_enable backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor feed_enable forecolor .82 .86 .90 1 ; setitemcolor feed_enable backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor feed_enable forecolor .82 .86 .90 1 ; setitemcolor feed_enable backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "feed_x"
+			rect 203 -64 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "KILL FEED X"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_killFeedX" 640 0 640
+			scale 1
+			tooltip "Horizontal kill feed anchor in 640x480 screen units"
+			noPulseOnFocus
+			onFocus { setitemcolor feed_x bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor feed_x bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor feed_x bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor feed_x bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "feed_y"
+			rect 203 -38 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "KILL FEED Y"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_killFeedY" 125 0 480
+			scale 1
+			tooltip "Vertical kill feed anchor in screen units"
+			noPulseOnFocus
+			onFocus { setitemcolor feed_y bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor feed_y bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor feed_y bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor feed_y bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "feed_scale"
+			rect 203 -12 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "KILL FEED SCALE"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_killFeedScale" 0.18 0.1 0.5
+			scale 1
+			tooltip "Text and icon size of the kill feed (0.10 to 0.50)"
+			noPulseOnFocus
+			onFocus { setitemcolor feed_scale bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor feed_scale bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor feed_scale bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor feed_scale bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "feed_note"
+			rect 0 64 560 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "KILL FEED POSITION USES 640x480 SCREEN UNITS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+	}
+
+	menuDef {
+		name "menu_networkoptions"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onESC { close menu_networkoptions }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("SETUP NETWORK")
+		IG_MODAL_NAV(net_back, 200, 52, 26, "BACK", "Back to System options", openfromtab menu_system)
+		IG_MODAL_CLOSE(menu_networkoptions_close, close menu_networkoptions, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "net_move_hdr"
+			rect -146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "MOVEMENT & PREDICTION"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "net_pmovesmooth"
+			rect -146 -94 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "SMOOTH MOVEMENT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_pmovesmooth
+			tooltip "Interpolate movement between fixed pmove frames"
+			noPulseOnFocus
+			onFocus { setitemcolor net_pmovesmooth forecolor .93 .90 .84 1 ; setitemcolor net_pmovesmooth backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor net_pmovesmooth forecolor .93 .90 .84 1 ; setitemcolor net_pmovesmooth backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor net_pmovesmooth forecolor .82 .86 .90 1 ; setitemcolor net_pmovesmooth backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor net_pmovesmooth forecolor .82 .86 .90 1 ; setitemcolor net_pmovesmooth backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "net_optimize"
+			rect -146 -70 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "OPTIMIZED PREDICTION"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_optimizePrediction
+			tooltip "Reuse valid predicted movement states for better performance"
+			noPulseOnFocus
+			onFocus { setitemcolor net_optimize forecolor .93 .90 .84 1 ; setitemcolor net_optimize backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor net_optimize forecolor .93 .90 .84 1 ; setitemcolor net_optimize backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor net_optimize forecolor .82 .86 .90 1 ; setitemcolor net_optimize backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor net_optimize forecolor .82 .86 .90 1 ; setitemcolor net_optimize backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "net_predictitems"
+			rect -146 -46 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "PREDICT ITEM PICKUPS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_predictItems
+			tooltip "Predict item pickups client-side to reduce delay"
+			noPulseOnFocus
+			onFocus { setitemcolor net_predictitems forecolor .93 .90 .84 1 ; setitemcolor net_predictitems backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor net_predictitems forecolor .93 .90 .84 1 ; setitemcolor net_predictitems backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor net_predictitems forecolor .82 .86 .90 1 ; setitemcolor net_predictitems backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor net_predictitems forecolor .82 .86 .90 1 ; setitemcolor net_predictitems backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "net_unlagged"
+			rect -146 -22 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "UNLAGGED (ANTILAG)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_unlagged
+			tooltip "Use server-side antilag so shots register on historical positions"
+			noPulseOnFocus
+			onFocus { setitemcolor net_unlagged forecolor .93 .90 .84 1 ; setitemcolor net_unlagged backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor net_unlagged forecolor .93 .90 .84 1 ; setitemcolor net_unlagged backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor net_unlagged forecolor .82 .86 .90 1 ; setitemcolor net_unlagged backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor net_unlagged forecolor .82 .86 .90 1 ; setitemcolor net_unlagged backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "net_move_note"
+			rect -146 16 268 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "PREDICTION SETTINGS AFFECT CLIENT RESPONSIVENESS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+		itemDef {
+			name "net_time_hdr"
+			rect 146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "TIMING & LATENCY"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "net_cmdtime"
+			rect 203 -94 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "COMMAND TIME NUDGE"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_cmdTimeNudge" 0 0 999
+			scale 1
+			tooltip "Milliseconds added to outgoing command timing"
+			noPulseOnFocus
+			onFocus { setitemcolor net_cmdtime bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor net_cmdtime bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor net_cmdtime bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor net_cmdtime bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "net_timenudge"
+			rect 203 -68 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "CLIENT TIME NUDGE"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cl_timeNudge" 0 -50 50
+			scale 1
+			tooltip "Milliseconds added to client timing (-50 to 50)"
+			noPulseOnFocus
+			onFocus { setitemcolor net_timenudge bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor net_timenudge bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor net_timenudge bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor net_timenudge bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "net_projectile"
+			rect 203 -42 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "PROJECTILE NUDGE"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_projectileNudge" 0 0 100
+			scale 1
+			tooltip "Milliseconds of extra visual extrapolation for other players projectiles"
+			noPulseOnFocus
+			onFocus { setitemcolor net_projectile bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor net_projectile bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor net_projectile bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor net_projectile bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "net_packetdelay"
+			rect 203 -16 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "PACKET DELAY"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "cg_packetdelay" 0 0 200
+			scale 1
+			tooltip "Artificially delay outgoing network packets; 0 is normal"
+			noPulseOnFocus
+			onFocus { setitemcolor net_packetdelay bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor net_packetdelay bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor net_packetdelay bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor net_packetdelay bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "net_note1"
+			rect 0 56 560 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "0 MS DISABLES EACH TIMING ADJUSTMENT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+		itemDef {
+			name "net_note2"
+			rect 0 72 560 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "ADVANCED SETTINGS AFFECT RESPONSIVENESS AND NETWORK BEHAVIOR"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
 		}
 	}
 
@@ -1567,6 +2570,7 @@
 		IG_MODAL_DIM
 		IG_MODAL_PANEL
 		IG_MODAL_TITLE("SETUP SYSTEM")
+		IG_MODAL_NAV(system_network, 179, 94, 47, "NETWORK", "Movement prediction and network timing", openfromtab menu_networkoptions)
 		IG_MODAL_CLOSE(system_close, close menu_system, "Close this screen")
 		IG_MODAL_CONTENT
 
@@ -2281,6 +3285,28 @@
 			mouseEnter { setitemcolor sys_memory bordercolor .77 .23 .20 .80 ; }
 			mouseExit { setitemcolor sys_memory bordercolor .28 .34 .40 .65 ; }
 			leaveFocus { setitemcolor sys_memory bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "sys_classicinit"
+			rect 148 196 264 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "CLASSIC LOADING SCREEN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar cg_classicInit
+			tooltip "Render the classic loading screen while map media initializes; takes effect on the next map load"
+			noPulseOnFocus
+			onFocus { setitemcolor sys_classicinit forecolor .93 .90 .84 1 ; setitemcolor sys_classicinit backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor sys_classicinit forecolor .93 .90 .84 1 ; setitemcolor sys_classicinit backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor sys_classicinit forecolor .82 .86 .90 1 ; setitemcolor sys_classicinit backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor sys_classicinit forecolor .82 .86 .90 1 ; setitemcolor sys_classicinit backcolor .055 .070 .090 .55 ; }
 		}
 	}
 
