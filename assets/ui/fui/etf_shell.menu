@@ -1422,12 +1422,12 @@
 		// SETUP
 		// ----------------------------------------------------------------
 		// Every Setup page keeps the shared rail visible.
-		ETF_NAV_BAR(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, 202)
-		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, setup_nav_play, 176, "PLAY", .56, .61, .67, 0, shellgoto page_play play_nav_play)
-		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, setup_nav_setup, 202, "SETUP", .93, .90, .84, .14, shellgoto page_setup setup_nav_setup)
-		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, setup_nav_extras, 228, "EXTRAS", .56, .61, .67, 0, shellgoto page_extras extras_nav_extras)
-		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, setup_nav_help, 254, "HELP", .56, .61, .67, 0, shellgoto page_help help_nav_help)
-		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory, setup_nav_quit, 280, "QUIT", .78, .41, .37, 0, open etf_quit)
+		ETF_NAV_BAR(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_class page_setup_controls_gestures page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory page_setup_system_ete page_setup_system_ete_display page_setup_system_ete_textures page_setup_system_ete_effects page_setup_system_ete_perf, 202)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_class page_setup_controls_gestures page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory page_setup_system_ete page_setup_system_ete_display page_setup_system_ete_textures page_setup_system_ete_effects page_setup_system_ete_perf, setup_nav_play, 176, "PLAY", .56, .61, .67, 0, shellgoto page_play play_nav_play)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_class page_setup_controls_gestures page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory page_setup_system_ete page_setup_system_ete_display page_setup_system_ete_textures page_setup_system_ete_effects page_setup_system_ete_perf, setup_nav_setup, 202, "SETUP", .93, .90, .84, .14, shellgoto page_setup setup_nav_setup)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_class page_setup_controls_gestures page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory page_setup_system_ete page_setup_system_ete_display page_setup_system_ete_textures page_setup_system_ete_effects page_setup_system_ete_perf, setup_nav_extras, 228, "EXTRAS", .56, .61, .67, 0, shellgoto page_extras extras_nav_extras)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_class page_setup_controls_gestures page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory page_setup_system_ete page_setup_system_ete_display page_setup_system_ete_textures page_setup_system_ete_effects page_setup_system_ete_perf, setup_nav_help, 254, "HELP", .56, .61, .67, 0, shellgoto page_help help_nav_help)
+		ETF_NAV(rail_setup, page_setup page_setup_game page_setup_view page_setup_view_crosshair page_setup_view_hud page_setup_view_effects page_setup_view_selecthud page_setup_view_chat page_setup_view_camera page_setup_view_bob page_setup_controls page_setup_controls_mouse page_setup_controls_move page_setup_controls_shoot page_setup_controls_class page_setup_controls_gestures page_setup_controls_misc page_setup_controls_coms page_setup_classes page_setup_class_recon page_setup_class_sniper page_setup_class_soldier page_setup_class_grenadier page_setup_class_paramedic page_setup_class_minigunner page_setup_class_flametrooper page_setup_class_agent page_setup_class_engineer page_setup_class_civilian page_setup_fortress page_setup_fortress_extra page_setup_system page_setup_system_display page_setup_system_sound page_setup_system_network page_setup_system_network_advanced page_setup_system_memory page_setup_system_ete page_setup_system_ete_display page_setup_system_ete_textures page_setup_system_ete_effects page_setup_system_ete_perf, setup_nav_quit, 280, "QUIT", .78, .41, .37, 0, open etf_quit)
 
 		// Setup landing page
 		ETF_PAGE_PANEL(page_setup)
@@ -1895,7 +1895,11 @@
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_flares, 272, 176, 150, left, "cg_flares", "DRAW FLARES", "Draw sun flares; disable to increase FPS")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_fastsky, 272, 202, 150, left, "r_fastSky", "LOW QUALITY SKY", "Reduces sky quality to gain FPS")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_simple, 44, 98, 150, right, "cg_simpleItems", "SIMPLE ITEMS", "Replace some models with 2D sprites to save FPS")
+#ifdef ETE
+		ETF_SETTING_MULTI_AT(page_setup_view_effects, setup_view_fx_dynlight, 44, 124, 150, right, "r_dynamiclight", "DYNAMIC LIGHTS", { "OFF" 0 "SINGLE" 1 "MULTI" 2 }, "Dynamic lighting: off, legacy single pass, or legacy multi pass")
+#else
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_dynlight, 44, 124, 150, right, "r_dynamiclight", "DYNAMIC LIGHTS", "Enable dynamic lighting")
+#endif
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_dotcolor, 44, 150, 150, right, "cg_sniperDotColors", "SNIPER DOT COLORS", "Colour sniper dots with team colours")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_dotpredict, 44, 176, 150, right, "cg_sniperHistoricalSight", "SNIPER DOT PREDICTION", "Use historical data for sniper dot prediction")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_skies, 44, 202, 150, right, "cg_drawSkyPortal", "DRAW PORTAL SKIES", "Render portal skyboxes")
@@ -2062,13 +2066,15 @@
 		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_mouse, 104, "MOUSE & SENSITIVITY", "Sensitivity, invert mouse and smoothing", shellpush page_setup_controls_mouse setup_controls_sensitivity)
 		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_move, 146, "MOVEMENT", "Forward, back, strafe, jump, crouch and walk", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_MOVE ; shellpush page_setup_controls_move setup_bind_move_list)
 		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_shoot, 188, "ATTACKING", "Fire, weapon slots, reload and grenades", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_SHOOT ; shellpush page_setup_controls_shoot setup_bind_shoot_list)
-		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_misc, 230, "MISCELLANEOUS", "Class, team, zoom, flag and screenshot binds", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_MISC ; shellpush page_setup_controls_misc setup_bind_misc_list)
-		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_coms, 272, "COMMUNICATIONS", "Radio commands, medic and engineer calls", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_COMS ; shellpush page_setup_controls_coms setup_bind_coms_list)
+		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_class, 230, "CLASS ABILITIES", "Build, destroy, charge, disguise and class actions", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_CLASS ; shellpush page_setup_controls_class setup_bind_class_list)
+		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_gestures, 272, "GESTURES", "Taunt, beacon, look, stop, point, yes and no", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_GESTURES ; shellpush page_setup_controls_gestures setup_bind_gestures_list)
+		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_coms, 314, "COMMUNICATIONS", "Radio commands, medic, engineer and target chat", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_COMS ; shellpush page_setup_controls_coms setup_bind_coms_list)
+		ETF_SETUP_HUB_ROW(page_setup_controls, setup_controls_misc, 356, "INTERFACE & MISC", "Class, team, zoom, flag, interface and screenshot binds", uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_MISC ; shellpush page_setup_controls_misc setup_bind_misc_list)
 		itemDef {
 			group page_setup_controls
 			cvarTest "ui_shell_page"
 			showCvar { page_setup_controls }
-			rect 272 336 40 12
+			rect 272 398 40 12
 			layout stretch top
 			visible MENU_TRUE
 			decoration
@@ -2108,8 +2114,10 @@
 		// Setup / Controls / Bindings
 		ETF_BIND_PAGE(page_setup_controls_move, setup_bind_move_back, setup_bind_move_list, setup_bind_move_clear, "MOVEMENT BINDINGS", FEEDER_BIND_MOVE, BINDING_TABLE_MOVE)
 		ETF_BIND_PAGE(page_setup_controls_shoot, setup_bind_shoot_back, setup_bind_shoot_list, setup_bind_shoot_clear, "ATTACKING BINDINGS", FEEDER_BIND_SHOOT, BINDING_TABLE_SHOOT)
-		ETF_BIND_PAGE(page_setup_controls_misc, setup_bind_misc_back, setup_bind_misc_list, setup_bind_misc_clear, "MISCELLANEOUS BINDINGS", FEEDER_BIND_MISC, BINDING_TABLE_MISC)
+		ETF_BIND_PAGE(page_setup_controls_class, setup_bind_class_back, setup_bind_class_list, setup_bind_class_clear, "CLASS ABILITY BINDINGS", FEEDER_BIND_CLASS, BINDING_TABLE_CLASS)
+		ETF_BIND_PAGE(page_setup_controls_gestures, setup_bind_gestures_back, setup_bind_gestures_list, setup_bind_gestures_clear, "GESTURE BINDINGS", FEEDER_BIND_GESTURES, BINDING_TABLE_GESTURES)
 		ETF_BIND_PAGE(page_setup_controls_coms, setup_bind_coms_back, setup_bind_coms_list, setup_bind_coms_clear, "COMMUNICATIONS BINDINGS", FEEDER_BIND_COMS, BINDING_TABLE_COMS)
+		ETF_BIND_PAGE(page_setup_controls_misc, setup_bind_misc_back, setup_bind_misc_list, setup_bind_misc_clear, "INTERFACE & MISC BINDINGS", FEEDER_BIND_MISC, BINDING_TABLE_MISC)
 
 		// Setup / Class options landing
 		ETF_PAGE_PANEL(page_setup_classes)
@@ -2235,6 +2243,9 @@
 		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_sound, 152, "SOUND", "Effects, music, sound quality and radio comms", shellpush page_setup_system_sound setup_sound_volume)
 		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_network, 194, "NETWORK", "Connection preset, network rates, prediction and timing", shellpush page_setup_system_network setup_net_preset)
 		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_memory, 236, "MEMORY & PERFORMANCE", "Hunk memory and loading screen options", uiScript ETFreadSystemSettings ; shellpush page_setup_system_memory setup_sys_hunk)
+#ifdef ETE
+		ETF_SETUP_HUB_ROW(page_setup_system, setup_system_ete, 278, "ETE VIDEO & EFFECTS", "Renderer, window, textures, effects and capture", uiScript ETFreadSystemSettings ; shellpush page_setup_system_ete setup_ete_display)
+#endif
 
 		// Setup / System / Display & Graphics
 		ETF_PAGE_PANEL(page_setup_system_display)
@@ -2256,7 +2267,7 @@
 			visible MENU_TRUE
 			type ITEM_TYPE_MULTI
 			cvar "ui_r_textureMode"
-			text "TEXTURE FILTER"
+			text "TEXTURE MODE"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 4
 			textaligny 15
@@ -2265,8 +2276,12 @@
 			forecolor .82 .86 .90 1
 			backcolor .055 .070 .090 .55
 			style WINDOW_STYLE_FILLED
+#ifdef ETE
+			cvarStrList { "NEAREST"; "GL_NEAREST"; "LINEAR"; "GL_LINEAR"; "NEAR MIP"; "GL_NEAREST_MIPMAP_NEAREST"; "LINEAR MIP"; "GL_LINEAR_MIPMAP_NEAREST"; "NEAR TRI"; "GL_NEAREST_MIPMAP_LINEAR"; "TRILINEAR"; "GL_LINEAR_MIPMAP_LINEAR" }
+#else
 			cvarStrList { "BILINEAR"; "GL_LINEAR_MIPMAP_NEAREST"; "TRILINEAR"; "GL_LINEAR_MIPMAP_LINEAR" }
-			tooltip "Choose bilinear or trilinear texture filtering"
+#endif
+			tooltip "Choose a texture filtering mode (nearest, linear, mipmap or trilinear)"
 			onFocus { setitemcolor setup_sys_texturemode backcolor .77 .23 .20 .24 ; }
 			mouseEnter { setitemcolor setup_sys_texturemode backcolor .77 .23 .20 .24 ; }
 			mouseExit { setitemcolor setup_sys_texturemode backcolor .055 .070 .090 .55 ; }
@@ -2694,6 +2709,235 @@
 			textstyle ITEM_TEXTSTYLE_NORMAL
 			forecolor .38 .43 .49 1
 		}
+
+#ifdef ETE
+		// Setup / System / ETe Video & Effects hub
+		ETF_PAGE_PANEL(page_setup_system_ete)
+		ETF_PAGE_HEADING(page_setup_system_ete, "ETE VIDEO & EFFECTS", "MODERN RENDERER, WINDOW, TEXTURE, EFFECT AND CAPTURE OPTIONS")
+		ETF_PAGE_BACK(page_setup_system_ete, setup_ete_back, shellback)
+		ETF_SETUP_HUB_ROW(page_setup_system_ete, setup_ete_display, 110, "WINDOW & DISPLAY", "Renderer, borderless window, fullscreen resolution, aspect, refresh and buffers", shellpush page_setup_system_ete_display setup_ete_renderer)
+		ETF_SETUP_HUB_ROW(page_setup_system_ete, setup_ete_textures, 152, "TEXTURES & ANTI-ALIASING", "Framebuffer objects, detail textures, anisotropy, MSAA, supersampling and VBO", shellpush page_setup_system_ete_textures setup_ete_fbo)
+		ETF_SETUP_HUB_ROW(page_setup_system_ete, setup_ete_effects, 194, "EFFECTS & RENDERING", "Dynamic light quality, shadows, bloom, HDR and greyscale", shellpush page_setup_system_ete_effects setup_ete_dlightmode)
+		ETF_SETUP_HUB_ROW(page_setup_system_ete, setup_ete_perf, 236, "PERFORMANCE & CAPTURE", "Render scaling and AVI/JPEG capture quality", shellpush page_setup_system_ete_perf setup_ete_renderscale)
+				itemDef {
+			group page_setup_system_ete
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_ete }
+			rect 272 304 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "ETE-ONLY OPTIONS; APPLY SAVES STAGED VIDEO SETTINGS AND RESTARTS THE VIDEO SYSTEM"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / System / ETe Window & Display
+		ETF_PAGE_PANEL(page_setup_system_ete_display)
+		ETF_PAGE_HEADING(page_setup_system_ete_display, "WINDOW & DISPLAY", "ETE RENDERER, WINDOW MODE AND BUFFER FORMATS")
+		ETF_PAGE_BACK(page_setup_system_ete_display, setup_ete_display_back, shellback)
+		ETF_SETTING_MULTI_STR(page_setup_system_ete_display, setup_ete_renderer, 114, "ui_cl_renderer", "RENDERER", { "OPENGL"; "opengl"; "VULKAN"; "vulkan" }, "Renderer used by ETe; Vulkan is experimental and requires a video restart")
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_display, setup_ete_noborder, 140, "ui_r_noborder", "BORDERLESS WINDOW", "Remove window borders and title bar in windowed mode; requires a video restart")
+		ETF_SETTING_MULTI_STR(page_setup_system_ete_display, setup_ete_modefullscreen, 166, "ui_r_modeFullscreen", "FULLSCREEN RESOLUTION", { "USE WINDOW RESOLUTION"; ""; "DESKTOP"; "-2"; "CUSTOM"; "-1"; "320x240"; "0"; "400x300"; "1"; "512x384"; "2"; "640x480"; "3"; "800x600"; "4"; "960x720"; "5"; "1024x768"; "6"; "1152x864"; "7"; "1280x1024"; "8"; "1600x1200"; "9"; "2048x1536"; "10"; "856x480"; "11"; "1280x960"; "12"; "1280x720"; "13"; "1280x800"; "14"; "1366x768"; "15"; "1440x900"; "16"; "1600x900"; "17"; "1680x1050"; "18"; "1920x1080"; "19"; "1920x1200"; "20"; "2560x1080"; "21"; "3440x1440"; "22"; "3840x2160"; "23"; "4096x2160"; "24" }, "Resolution used in fullscreen mode; use window resolution to share VIDEO MODE")
+		ETF_SETTING_SLIDER(page_setup_system_ete_display, setup_ete_customaspect, 192, "ui_r_customaspect", 1, .5, 2, 1, "CUSTOM ASPECT", "Custom screen aspect ratio when using CUSTOM resolution")
+		itemDef {
+			group page_setup_system_ete_display
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_ete_display }
+			name "setup_ete_refresh"
+			rect 272 218 40 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 4
+			maxPaintChars 4
+			cvar "ui_r_displayRefresh"
+			text "REFRESH RATE (0 = AUTO)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Override monitor refresh rate in fullscreen mode; 0 uses the current refresh rate"
+			onFocus { setitemcolor setup_ete_refresh bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor setup_ete_refresh bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor setup_ete_refresh bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor setup_ete_refresh bordercolor .28 .34 .40 .65 ; }
+		}
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_display, setup_ete_vsync, 244, "ui_r_swapInterval", "V-SYNC", "Sync buffer swaps to the monitor refresh rate")
+		ETF_SETTING_MULTI(page_setup_system_ete_display, setup_ete_stencilbits, 270, "ui_r_stencilbits", "STENCIL BUFFER", { "NONE" 0 "4 BIT" 4 "8 BIT (RECOMMENDED)" 8 }, "Stencil buffer size; requires a video restart")
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_display, setup_ete_dither, 296, "ui_r_dither", "DITHERING (VULKAN)", "Enable ordered dithering in Vulkan; requires framebuffer objects")
+		ETF_SETTING_MULTI(page_setup_system_ete_display, setup_ete_presentbits, 322, "ui_r_presentBits", "PRESENT COLOR BITS", { "16 BIT" 16 "24 BIT" 24 "30 BIT" 30 }, "Color depth used for Vulkan presentation surfaces; requires framebuffer objects")
+		ETF_SETUP_LINK(page_setup_system_ete_display, setup_ete_display_apply, 350, "APPLY & RESTART VIDEO", uiScript ETFapplySystemSettings ; exec vid_restart)
+		ETF_SETUP_LINK(page_setup_system_ete_display, setup_ete_display_revert, 378, "REVERT CHANGES", uiScript ETFreadSystemSettings)
+		itemDef {
+			group page_setup_system_ete_display
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_ete_display }
+			rect 272 406 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "DISPLAY CHANGES REQUIRE A VIDEO RESTART; BORDERLESS USES WINDOW MODE RESOLUTION"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / System / ETe Textures & Anti-Aliasing
+		ETF_PAGE_PANEL(page_setup_system_ete_textures)
+		ETF_PAGE_HEADING(page_setup_system_ete_textures, "TEXTURES & ANTI-ALIASING", "ETE TEXTURE DETAIL, FILTERING AND MULTISAMPLING")
+		ETF_PAGE_BACK(page_setup_system_ete_textures, setup_ete_textures_back, shellback)
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_textures, setup_ete_fbo, 114, "ui_r_fbo", "FRAMEBUFFER OBJECTS", "Enable framebuffer objects; required for bloom, HDR, greyscale, MSAA and supersampling")
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_textures, setup_ete_detailtextures, 140, "ui_r_detailtextures", "DETAIL TEXTURES", "Enable detail textures")
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_textures, setup_ete_aniso, 166, "ui_r_ext_texture_filter_anisotropic", "ANISOTROPIC FILTERING", "Allow anisotropic texture filtering; requires a video restart")
+		ETF_SETTING_MULTI(page_setup_system_ete_textures, setup_ete_anisolevel, 192, "ui_r_ext_max_anisotropy", "ANISOTROPY LEVEL", { "1X" 1 "2X" 2 "4X" 4 "8X" 8 "16X" 16 }, "Maximum anisotropic filtering level")
+		ETF_SETTING_MULTI(page_setup_system_ete_textures, setup_ete_msaa, 218, "ui_r_ext_multisample", "ANTI-ALIASING (MSAA)", { "OFF" 0 "2X" 2 "4X" 4 "6X" 6 "8X" 8 "16X" 16 }, "Multisample anti-aliasing; requires framebuffer objects")
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_textures, setup_ete_ssaa, 244, "ui_r_ext_supersample", "SUPERSAMPLING", "Super-sample anti-aliasing; requires framebuffer objects and a video restart")
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_textures, setup_ete_vbo, 270, "ui_r_vbo", "VERTEX BUFFER OBJECTS", "Cache static map geometry in VBOs for better performance; may use extra hunk memory")
+		ETF_SETUP_LINK(page_setup_system_ete_textures, setup_ete_textures_apply, 304, "APPLY & RESTART VIDEO", uiScript ETFapplySystemSettings ; exec vid_restart)
+		ETF_SETUP_LINK(page_setup_system_ete_textures, setup_ete_textures_revert, 332, "REVERT CHANGES", uiScript ETFreadSystemSettings)
+		itemDef {
+			group page_setup_system_ete_textures
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_ete_textures }
+			rect 272 360 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "SOME TEXTURE OPTIONS REQUIRE A VIDEO RESTART; FULL TEXTURE FILTERING IS ON DISPLAY & GRAPHICS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / System / ETe Effects & Rendering
+		ETF_PAGE_PANEL(page_setup_system_ete_effects)
+		ETF_PAGE_HEADING(page_setup_system_ete_effects, "EFFECTS & RENDERING", "LIGHTING, SHADOWS AND POST-PROCESSING")
+		ETF_PAGE_BACK(page_setup_system_ete_effects, setup_ete_effects_back, shellback)
+		ETF_SETTING_MULTI(page_setup_system_ete_effects, setup_ete_dlightmode, 114, "ui_r_dlightMode", "DYNAMIC LIGHT QUALITY", { "VET FAKE (FAST)" 0 "PER-PIXEL WORLD" 1 "PER-PIXEL ALL" 2 }, "Dynamic light shading quality: VET fake, per-pixel world geometry, or per-pixel all models")
+		ETF_SETTING_MULTI(page_setup_system_ete_effects, setup_ete_shadows, 140, "ui_cg_shadows", "SHADOWS", { "OFF" 0 "BLOB" 1 "STENCIL" 2 "PROJECTION" 3 "PROJECTION ALL" 4 }, "Shadow rendering mode")
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_effects, setup_ete_bloom, 166, "ui_r_bloom", "BLOOM", "Enable bloom post-processing; requires framebuffer objects")
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_effects, setup_ete_hdr, 192, "ui_r_hdr", "HDR FRAMEBUFFER", "Use a high dynamic range framebuffer in OpenGL; requires framebuffer objects")
+		ETF_SETTING_CHECKBOX(page_setup_system_ete_effects, setup_ete_greyscale, 218, "ui_r_greyscale", "GREYSCALE", "Desaturate the rendered frame; requires framebuffer objects")
+		ETF_SETUP_LINK(page_setup_system_ete_effects, setup_ete_effects_apply, 252, "APPLY & RESTART VIDEO", uiScript ETFapplySystemSettings ; exec vid_restart)
+		ETF_SETUP_LINK(page_setup_system_ete_effects, setup_ete_effects_revert, 280, "REVERT CHANGES", uiScript ETFreadSystemSettings)
+		itemDef {
+			group page_setup_system_ete_effects
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_ete_effects }
+			rect 272 308 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "BLOOM, HDR AND GREYSCALE REQUIRE FRAMEBUFFER OBJECTS; DYNAMIC LIGHTING MODE IS ON EFFECTS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+
+		// Setup / System / ETe Performance & Capture
+		ETF_PAGE_PANEL(page_setup_system_ete_perf)
+		ETF_PAGE_HEADING(page_setup_system_ete_perf, "PERFORMANCE & CAPTURE", "RENDER SCALING AND CAPTURE QUALITY")
+		ETF_PAGE_BACK(page_setup_system_ete_perf, setup_ete_perf_back, shellback)
+		ETF_SETTING_MULTI(page_setup_system_ete_perf, setup_ete_renderscale, 114, "ui_r_renderScale", "RENDER SCALE", { "OFF" 0 "NEAREST STRETCH" 1 "NEAREST ASPECT" 2 "LINEAR STRETCH" 3 "LINEAR ASPECT" 4 }, "Render at a custom resolution and scale to the screen; requires framebuffer objects and a video restart")
+		itemDef {
+			group page_setup_system_ete_perf
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_ete_perf }
+			name "setup_ete_renderwidth"
+			rect 272 140 40 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 4
+			maxPaintChars 4
+			cvar "ui_r_renderWidth"
+			text "RENDER WIDTH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Render width used when RENDER SCALE is enabled"
+			onFocus { setitemcolor setup_ete_renderwidth bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor setup_ete_renderwidth bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor setup_ete_renderwidth bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor setup_ete_renderwidth bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			group page_setup_system_ete_perf
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_ete_perf }
+			name "setup_ete_renderheight"
+			rect 272 166 40 20
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 4
+			maxPaintChars 4
+			cvar "ui_r_renderHeight"
+			text "RENDER HEIGHT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 14
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			backcolor .055 .070 .090 .55
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .28 .34 .40 .65
+			tooltip "Render height used when RENDER SCALE is enabled"
+			onFocus { setitemcolor setup_ete_renderheight bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor setup_ete_renderheight bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor setup_ete_renderheight bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor setup_ete_renderheight bordercolor .28 .34 .40 .65 ; }
+		}
+		ETF_SETTING_SLIDER(page_setup_system_ete_perf, setup_ete_aviquality, 192, "ui_r_aviMotionJpegQuality", 90, 0, 100, 1, "AVI JPEG QUALITY", "JPEG quality for AVI video capture (0 to 100)")
+		ETF_SETTING_SLIDER(page_setup_system_ete_perf, setup_ete_jpegquality, 220, "ui_r_screenshotJpegQuality", 90, 0, 100, 1, "SCREENSHOT JPEG QUALITY", "JPEG quality for JPEG screenshots (0 to 100)")
+		ETF_SETUP_LINK(page_setup_system_ete_perf, setup_ete_perf_apply, 252, "APPLY & RESTART VIDEO", uiScript ETFapplySystemSettings ; exec vid_restart)
+		ETF_SETUP_LINK(page_setup_system_ete_perf, setup_ete_perf_revert, 280, "REVERT CHANGES", uiScript ETFreadSystemSettings)
+		itemDef {
+			group page_setup_system_ete_perf
+			cvarTest "ui_shell_page"
+			showCvar { page_setup_system_ete_perf }
+			rect 272 308 40 12
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "RENDER SCALING REQUIRES FRAMEBUFFER OBJECTS AND A VIDEO RESTART"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .17
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+#endif
 
 		// SETUP PAGES
 

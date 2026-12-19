@@ -1151,6 +1151,31 @@
 			mouseExit { setitemcolor vopt_identify_targets forecolor .82 .86 .90 1 ; setitemcolor vopt_identify_targets backcolor .055 .070 .090 .55 ; }
 			leaveFocus { setitemcolor vopt_identify_targets forecolor .82 .86 .90 1 ; setitemcolor vopt_identify_targets backcolor .055 .070 .090 .55 ; }
 		}
+#ifdef ETE
+		itemDef {
+			name "vopt_dynamic_lights"
+			rect 192 82 176 17
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "DYNAMIC LIGHTS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 11.97
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar "r_dynamiclight"
+			cvarFloatList { "OFF" 0 "SINGLE" 1 "MULTI" 2 }
+			tooltip "Dynamic lighting: off, legacy single pass, or legacy multi pass"
+			noPulseOnFocus
+			onFocus { setitemcolor vopt_dynamic_lights forecolor .93 .90 .84 1 ; setitemcolor vopt_dynamic_lights backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor vopt_dynamic_lights forecolor .93 .90 .84 1 ; setitemcolor vopt_dynamic_lights backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor vopt_dynamic_lights forecolor .82 .86 .90 1 ; setitemcolor vopt_dynamic_lights backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor vopt_dynamic_lights forecolor .82 .86 .90 1 ; setitemcolor vopt_dynamic_lights backcolor .055 .070 .090 .55 ; }
+		}
+#else
 		itemDef {
 			name "vopt_dynamic_lights"
 			rect 192 82 176 17
@@ -1173,6 +1198,7 @@
 			mouseExit { setitemcolor vopt_dynamic_lights forecolor .82 .86 .90 1 ; setitemcolor vopt_dynamic_lights backcolor .055 .070 .090 .55 ; }
 			leaveFocus { setitemcolor vopt_dynamic_lights forecolor .82 .86 .90 1 ; setitemcolor vopt_dynamic_lights backcolor .055 .070 .090 .55 ; }
 		}
+#endif
 		itemDef {
 			name "vopt_show_sentry_cam"
 			rect 192 100 176 17
@@ -2363,7 +2389,7 @@
 		}
 	}
 
-	menuDef {
+menuDef {
 		name "menu_controls"
 		visible MENU_FALSE
 		fullscreen MENU_FALSE
@@ -2386,7 +2412,6 @@
 		IG_MODAL_TITLE("SETUP CONTROLS")
 		IG_MODAL_CLOSE(controls_close, close menu_controls, "Close this screen")
 		IG_MODAL_CONTENT
-
 		itemDef {
 			name "ctrl_move_hdr"
 			rect -145 -118 270 12
@@ -2402,7 +2427,7 @@
 		}
 		itemDef {
 			name "movebindingFeeder"
-			rect -145 -53 270 110
+			rect -145 -70 270 78
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_LISTBOX
@@ -2425,45 +2450,8 @@
 			doubleclick { uiScript grabFeedKey FEEDER_BIND_MOVE }
 		}
 		itemDef {
-			name "ctrl_misc_hdr"
-			rect -145 18 270 12
-			layout center middle
-			visible MENU_TRUE
-			text "MISCELLANEOUS"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 2
-			textaligny 9.47
-			textscale 0.17
-			forecolor 0.52 0.57 0.63 1
-			decoration
-		}
-		itemDef {
-			name "miscbindingFeeder"
-			rect -145 88 270 120
-			layout center middle
-			visible MENU_TRUE
-			type ITEM_TYPE_LISTBOX
-			textalign ITEM_ALIGN_LEFT
-			textalignx 0
-			textaligny -4.33
-			textscale 0.18
-			forecolor 0.82 0.86 0.9 1
-			backcolor 0.025 0.033 0.044 0.85
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor 0.2 0.26 0.32 0.55
-			outlinecolor 0 0 0 0
-			feeder FEEDER_BIND_MISC
-			elementheight 16
-			elementtype LISTBOX_MULTI_CONTROLS
-			columns 3 2 112 20 118 64 10 184 64 10
-			mouseEnter { setitemcolor miscbindingFeeder outlinecolor 1 1 1 .4 ; uiScript setBindingFeederMode BINDING_TABLE_MISC }
-			mouseExit { setitemcolor miscbindingFeeder outlinecolor 0 0 0 0 }
-			doubleclick { uiScript grabFeedKey FEEDER_BIND_MISC }
-		}
-		itemDef {
-			name "ctrl_attack_hdr"
-			rect 145 -118 270 12
+			name "ctrl_shoot_hdr"
+			rect -145 -17 270 12
 			layout center middle
 			visible MENU_TRUE
 			text "ATTACKING"
@@ -2475,8 +2463,8 @@
 			decoration
 		}
 		itemDef {
-			name "lookbindingFeeder"
-			rect 145 -29 270 158
+			name "shootbindingFeeder"
+			rect -145 31 270 78
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_LISTBOX
@@ -2494,13 +2482,87 @@
 			elementheight 16
 			elementtype LISTBOX_MULTI_CONTROLS
 			columns 3 2 112 20 118 64 10 184 64 10
-			mouseEnter { setitemcolor lookbindingFeeder outlinecolor 1 1 1 .4 ; uiScript setBindingFeederMode BINDING_TABLE_SHOOT }
-			mouseExit { setitemcolor lookbindingFeeder outlinecolor 0 0 0 0 }
+			mouseEnter { setitemcolor shootbindingFeeder outlinecolor 1 1 1 .4 ; uiScript setBindingFeederMode BINDING_TABLE_SHOOT }
+			mouseExit { setitemcolor shootbindingFeeder outlinecolor 0 0 0 0 }
 			doubleclick { uiScript grabFeedKey FEEDER_BIND_SHOOT }
 		}
 		itemDef {
+			name "ctrl_class_hdr"
+			rect -145 84 270 12
+			layout center middle
+			visible MENU_TRUE
+			text "CLASS ABILITIES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "classbindingFeeder"
+			rect -145 132 270 78
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -4.33
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0 0 0 0
+			feeder FEEDER_BIND_CLASS
+			elementheight 16
+			elementtype LISTBOX_MULTI_CONTROLS
+			columns 3 2 112 20 118 64 10 184 64 10
+			mouseEnter { setitemcolor classbindingFeeder outlinecolor 1 1 1 .4 ; uiScript setBindingFeederMode BINDING_TABLE_CLASS }
+			mouseExit { setitemcolor classbindingFeeder outlinecolor 0 0 0 0 }
+			doubleclick { uiScript grabFeedKey FEEDER_BIND_CLASS }
+		}
+		itemDef {
+			name "ctrl_gesture_hdr"
+			rect 145 -118 270 12
+			layout center middle
+			visible MENU_TRUE
+			text "GESTURES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "gesturebindingFeeder"
+			rect 145 -70 270 78
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -4.33
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0 0 0 0
+			feeder FEEDER_BIND_GESTURES
+			elementheight 16
+			elementtype LISTBOX_MULTI_CONTROLS
+			columns 3 2 112 20 118 64 10 184 64 10
+			mouseEnter { setitemcolor gesturebindingFeeder outlinecolor 1 1 1 .4 ; uiScript setBindingFeederMode BINDING_TABLE_GESTURES }
+			mouseExit { setitemcolor gesturebindingFeeder outlinecolor 0 0 0 0 }
+			doubleclick { uiScript grabFeedKey FEEDER_BIND_GESTURES }
+		}
+		itemDef {
 			name "ctrl_coms_hdr"
-			rect 145 66 270 12
+			rect 145 -17 270 12
 			layout center middle
 			visible MENU_TRUE
 			text "COMMUNICATIONS"
@@ -2513,7 +2575,7 @@
 		}
 		itemDef {
 			name "comsbindingFeeder"
-			rect 145 112 270 72
+			rect 145 31 270 78
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_LISTBOX
@@ -2536,8 +2598,45 @@
 			doubleclick { uiScript grabFeedKey FEEDER_BIND_COMS }
 		}
 		itemDef {
+			name "ctrl_misc_hdr"
+			rect 145 84 270 12
+			layout center middle
+			visible MENU_TRUE
+			text "INTERFACE & MISC"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "miscbindingFeeder"
+			rect 145 132 270 78
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_LISTBOX
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny -4.33
+			textscale 0.18
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.025 0.033 0.044 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			outlinecolor 0 0 0 0
+			feeder FEEDER_BIND_MISC
+			elementheight 16
+			elementtype LISTBOX_MULTI_CONTROLS
+			columns 3 2 112 20 118 64 10 184 64 10
+			mouseEnter { setitemcolor miscbindingFeeder outlinecolor 1 1 1 .4 ; uiScript setBindingFeederMode BINDING_TABLE_MISC }
+			mouseExit { setitemcolor miscbindingFeeder outlinecolor 0 0 0 0 }
+			doubleclick { uiScript grabFeedKey FEEDER_BIND_MISC }
+		}
+		itemDef {
 			name "ctrl_status"
-			rect 0 168 560 20
+			rect 0 190 560 20
 			layout center middle
 			visible MENU_TRUE
 			textalign ITEM_ALIGN_LEFT
@@ -2571,6 +2670,9 @@
 		IG_MODAL_PANEL
 		IG_MODAL_TITLE("SETUP SYSTEM")
 		IG_MODAL_NAV(system_network, 179, 94, 47, "NETWORK", "Movement prediction and network timing", openfromtab menu_networkoptions)
+#ifdef ETE
+		IG_MODAL_NAV(system_etevideo, 79, 94, 47, "ETE VIDEO", "Modern ETe renderer, texture, effect and capture options", openfromtab menu_etevideooptions)
+#endif
 		IG_MODAL_CLOSE(system_close, close menu_system, "Close this screen")
 		IG_MODAL_CONTENT
 
@@ -2806,8 +2908,12 @@
 			border WINDOW_BORDER_FULL
 			bordercolor 0.2 0.26 0.32 0.55
 			cvar ui_r_textureMode
+#ifdef ETE
+			cvarStrList { "Nearest"; "GL_NEAREST"; "Bilinear"; "GL_LINEAR"; "Nearest mipmap"; "GL_NEAREST_MIPMAP_NEAREST"; "Bilinear mipmap"; "GL_LINEAR_MIPMAP_NEAREST"; "Trilinear nearest mip"; "GL_NEAREST_MIPMAP_LINEAR"; "Trilinear"; "GL_LINEAR_MIPMAP_LINEAR" }
+#else
 			cvarStrList { "Bilinear"; "GL_LINEAR_MIPMAP_NEAREST"; "Trilinear"; "GL_LINEAR_MIPMAP_LINEAR" }
-			tooltip "Trilinear textures look sharper but at the expense of some performance"
+#endif
+			tooltip "Choose a texture filtering mode"
 			noPulseOnFocus
 			onFocus { setitemcolor sys_ui_r_texturemode forecolor 0.93 0.9 0.84 1 ; setitemcolor sys_ui_r_texturemode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor sys_ui_r_texturemode bordercolor 0.77 0.23 0.2 0.75 ; }
 			mouseEnter { setitemcolor sys_ui_r_texturemode forecolor 0.93 0.9 0.84 1 ; setitemcolor sys_ui_r_texturemode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor sys_ui_r_texturemode bordercolor 0.77 0.23 0.2 0.75 ; }
@@ -3309,6 +3415,1366 @@
 			leaveFocus { setitemcolor sys_classicinit forecolor .82 .86 .90 1 ; setitemcolor sys_classicinit backcolor .055 .070 .090 .55 ; }
 		}
 	}
+
+#ifdef ETE
+	menuDef {
+		name "menu_etevideooptions"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onESC { close menu_etevideooptions }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("ETE VIDEO")
+		IG_MODAL_CLOSE(menu_etevideooptions_close, close menu_etevideooptions, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "etev_hub_hdr"
+			rect 0 -118 520 12
+			layout center middle
+			visible MENU_TRUE
+			text "ETE VIDEO SETTINGS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "etev_hub_display"
+			rect 0 -94 520 44
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "WINDOW & DISPLAY"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 16
+			textaligny 22
+			textscale 0.21
+			forecolor 0.93 0.90 0.84 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Renderer, window mode, fullscreen resolution and buffer formats"
+			noPulseOnFocus
+			action { openfromtab menu_etevideo_window }
+			onFocus { setitemcolor etev_hub_display forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_display backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_hub_display bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_hub_display forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_display backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_hub_display bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_hub_display forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_display backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_hub_display bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_hub_display forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_display backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_hub_display bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			rect 0 -94 520 44
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "Renderer, borderless window, fullscreen resolution, aspect, refresh and buffers"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 16
+			textaligny 36
+			textscale 0.15
+			forecolor 0.52 0.57 0.63 1
+		}
+		itemDef {
+			name "etev_hub_textures"
+			rect 0 -46 520 44
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "TEXTURES & ANTI-ALIASING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 16
+			textaligny 22
+			textscale 0.21
+			forecolor 0.93 0.90 0.84 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Texture detail, anisotropic filtering, anti-aliasing and VBO"
+			noPulseOnFocus
+			action { openfromtab menu_etevideo_textures }
+			onFocus { setitemcolor etev_hub_textures forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_textures backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_hub_textures bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_hub_textures forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_textures backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_hub_textures bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_hub_textures forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_textures backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_hub_textures bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_hub_textures forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_textures backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_hub_textures bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			rect 0 -46 520 44
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "Framebuffer objects, detail textures, anisotropy, MSAA, supersampling and VBO"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 16
+			textaligny 36
+			textscale 0.15
+			forecolor 0.52 0.57 0.63 1
+		}
+		itemDef {
+			name "etev_hub_effects"
+			rect 0 2 520 44
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "EFFECTS & RENDERING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 16
+			textaligny 22
+			textscale 0.21
+			forecolor 0.93 0.90 0.84 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Lighting quality, shadows and post-processing effects"
+			noPulseOnFocus
+			action { openfromtab menu_etevideo_effects }
+			onFocus { setitemcolor etev_hub_effects forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_effects backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_hub_effects bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_hub_effects forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_effects backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_hub_effects bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_hub_effects forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_effects backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_hub_effects bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_hub_effects forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_effects backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_hub_effects bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			rect 0 2 520 44
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "Dynamic light quality, shadows, bloom, HDR and greyscale"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 16
+			textaligny 36
+			textscale 0.15
+			forecolor 0.52 0.57 0.63 1
+		}
+		itemDef {
+			name "etev_hub_perf"
+			rect 0 50 520 44
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "PERFORMANCE & CAPTURE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 16
+			textaligny 22
+			textscale 0.21
+			forecolor 0.93 0.90 0.84 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			tooltip "Render scaling and capture quality"
+			noPulseOnFocus
+			action { openfromtab menu_etevideo_perf }
+			onFocus { setitemcolor etev_hub_perf forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_perf backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_hub_perf bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_hub_perf forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_perf backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_hub_perf bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_hub_perf forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_perf backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_hub_perf bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_hub_perf forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_hub_perf backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_hub_perf bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			rect 0 50 520 44
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "Render scaling and AVI/JPEG capture quality"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 16
+			textaligny 36
+			textscale 0.15
+			forecolor 0.52 0.57 0.63 1
+		}
+		itemDef {
+			name "etev_hub_note"
+			rect 0 110 520 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "APPLY & RESTART VIDEO SAVES ALL STAGED VIDEO SETTINGS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+	}
+
+	menuDef {
+		name "menu_etevideo_window"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onESC { close menu_etevideo_window }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("ETE WINDOW & DISPLAY")
+		IG_MODAL_NAV(menu_etevideo_window_back, 200, 52, 26, "BACK", "Back to ETE video options", openfromtab menu_etevideooptions)
+		IG_MODAL_CLOSE(menu_etevideo_window_close, close menu_etevideo_window, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "etev_win_left_hdr"
+			rect -146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "RENDERER & WINDOW"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "etev_win_right_hdr"
+			rect 146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "BUFFERS & PRESENTATION"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "etev_renderer"
+			rect -146 -94 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "RENDERER"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_cl_renderer
+			cvarStrList { "OPENGL"; "opengl"; "VULKAN"; "vulkan" }
+			tooltip "Renderer used by ETe; Vulkan is experimental and requires a video restart"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_renderer forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_renderer backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_renderer bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_renderer forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_renderer backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_renderer bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_renderer forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_renderer backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_renderer bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_renderer forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_renderer backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_renderer bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_noborder"
+			rect -146 -68 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "BORDERLESS WINDOW"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_noborder
+			tooltip "Remove window borders and title bar in windowed mode; requires a video restart"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_noborder forecolor .93 .90 .84 1 ; setitemcolor etev_noborder backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_noborder forecolor .93 .90 .84 1 ; setitemcolor etev_noborder backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_noborder forecolor .82 .86 .90 1 ; setitemcolor etev_noborder backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_noborder forecolor .82 .86 .90 1 ; setitemcolor etev_noborder backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_modefullscreen"
+			rect -146 -42 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "FULLSCREEN RESOLUTION"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_modeFullscreen
+			cvarStrList { "USE WINDOW RESOLUTION"; ""; "DESKTOP"; "-2"; "CUSTOM"; "-1"; "320x240"; "0"; "400x300"; "1"; "512x384"; "2"; "640x480"; "3"; "800x600"; "4"; "960x720"; "5"; "1024x768"; "6"; "1152x864"; "7"; "1280x1024"; "8"; "1600x1200"; "9"; "2048x1536"; "10"; "856x480"; "11"; "1280x960"; "12"; "1280x720"; "13"; "1280x800"; "14"; "1366x768"; "15"; "1440x900"; "16"; "1600x900"; "17"; "1680x1050"; "18"; "1920x1080"; "19"; "1920x1200"; "20"; "2560x1080"; "21"; "3440x1440"; "22"; "3840x2160"; "23"; "4096x2160"; "24" }
+			tooltip "Resolution used in fullscreen mode; use window resolution to share VIDEO MODE"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_modefullscreen forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_modefullscreen backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_modefullscreen bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_modefullscreen forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_modefullscreen backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_modefullscreen bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_modefullscreen forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_modefullscreen backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_modefullscreen bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_modefullscreen forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_modefullscreen backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_modefullscreen bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_customaspect"
+			rect -57 -16 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "CUSTOM ASPECT"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "ui_r_customaspect" 1 0.5 2
+			scale 1
+			tooltip "Custom screen aspect ratio when using CUSTOM resolution"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_customaspect bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor etev_customaspect bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor etev_customaspect bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor etev_customaspect bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "etev_refresh"
+			rect -146 10 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 4
+			maxPaintChars 4
+			text "REFRESH RATE (0 = AUTO)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_displayRefresh
+			tooltip "Override monitor refresh rate in fullscreen mode; 0 uses the current refresh rate"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_refresh forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_refresh backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_refresh bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_refresh forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_refresh backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_refresh bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_refresh forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_refresh backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_refresh bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_refresh forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_refresh backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_refresh bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_vsync"
+			rect -146 36 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "V-SYNC"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_swapInterval
+			tooltip "Sync buffer swaps to the monitor refresh rate"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_vsync forecolor .93 .90 .84 1 ; setitemcolor etev_vsync backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_vsync forecolor .93 .90 .84 1 ; setitemcolor etev_vsync backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_vsync forecolor .82 .86 .90 1 ; setitemcolor etev_vsync backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_vsync forecolor .82 .86 .90 1 ; setitemcolor etev_vsync backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_stencilbits"
+			rect 146 -94 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "STENCIL BUFFER"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_stencilbits
+			cvarFloatList { "NONE" 0 "4 BIT" 4 "8 BIT (RECOMMENDED)" 8 }
+			tooltip "Stencil buffer size; requires a video restart"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_stencilbits forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_stencilbits backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_stencilbits bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_stencilbits forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_stencilbits backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_stencilbits bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_stencilbits forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_stencilbits backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_stencilbits bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_stencilbits forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_stencilbits backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_stencilbits bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_dither"
+			rect 146 -68 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "DITHERING (VULKAN)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_dither
+			tooltip "Enable ordered dithering in Vulkan; requires framebuffer objects"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_dither forecolor .93 .90 .84 1 ; setitemcolor etev_dither backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_dither forecolor .93 .90 .84 1 ; setitemcolor etev_dither backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_dither forecolor .82 .86 .90 1 ; setitemcolor etev_dither backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_dither forecolor .82 .86 .90 1 ; setitemcolor etev_dither backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_presentbits"
+			rect 146 -42 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "PRESENT COLOR BITS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_presentBits
+			cvarFloatList { "16 BIT" 16 "24 BIT" 24 "30 BIT" 30 }
+			tooltip "Color depth used for Vulkan presentation surfaces; requires framebuffer objects"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_presentbits forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_presentbits backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_presentbits bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_presentbits forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_presentbits backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_presentbits bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_presentbits forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_presentbits backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_presentbits bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_presentbits forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_presentbits backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_presentbits bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_win_note1"
+			rect 146 -8 268 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "DISPLAY CHANGES APPLY AFTER VIDEO RESTART"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+		itemDef {
+			name "etev_win_note2"
+			rect 146 10 268 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "BORDERLESS USES WINDOW MODE RESOLUTION"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+		itemDef {
+			name "etev_win_apply"
+			rect -95 92 170 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "APPLY & RESTART VIDEO"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 85
+			textaligny 15.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			noPulseOnFocus
+			action { uiScript ETFapplySystemSettings ; exec vid_restart }
+			onFocus { setitemcolor etev_win_apply forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_win_apply backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_win_apply bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_win_apply forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_win_apply backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_win_apply bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_win_apply forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_win_apply backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_win_apply bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_win_apply forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_win_apply backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_win_apply bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_win_revert"
+			rect 95 92 170 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "REVERT CHANGES"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 85
+			textaligny 15.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			noPulseOnFocus
+			action { uiScript ETFreadSystemSettings }
+			onFocus { setitemcolor etev_win_revert forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_win_revert backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_win_revert bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_win_revert forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_win_revert backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_win_revert bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_win_revert forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_win_revert backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_win_revert bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_win_revert forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_win_revert backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_win_revert bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_win_apply_note"
+			rect 0 134 560 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "APPLY SAVES ALL STAGED VIDEO SETTINGS AND RESTARTS THE VIDEO SYSTEM"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+	}
+
+	menuDef {
+		name "menu_etevideo_textures"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onESC { close menu_etevideo_textures }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("ETE TEXTURES & ANTI-ALIASING")
+		IG_MODAL_NAV(menu_etevideo_textures_back, 200, 52, 26, "BACK", "Back to ETE video options", openfromtab menu_etevideooptions)
+		IG_MODAL_CLOSE(menu_etevideo_textures_close, close menu_etevideo_textures, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "etev_tex_left_hdr"
+			rect -146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "FRAMEBUFFER & TEXTURES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "etev_tex_right_hdr"
+			rect 146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "FILTERING & ANTI-ALIASING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "etev_fbo"
+			rect -146 -94 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "FRAMEBUFFER OBJECTS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_fbo
+			tooltip "Enable framebuffer objects; required for bloom, HDR, greyscale, MSAA and supersampling"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_fbo forecolor .93 .90 .84 1 ; setitemcolor etev_fbo backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_fbo forecolor .93 .90 .84 1 ; setitemcolor etev_fbo backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_fbo forecolor .82 .86 .90 1 ; setitemcolor etev_fbo backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_fbo forecolor .82 .86 .90 1 ; setitemcolor etev_fbo backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_detailtextures"
+			rect -146 -70 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "DETAIL TEXTURES"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_detailtextures
+			tooltip "Enable detail textures"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_detailtextures forecolor .93 .90 .84 1 ; setitemcolor etev_detailtextures backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_detailtextures forecolor .93 .90 .84 1 ; setitemcolor etev_detailtextures backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_detailtextures forecolor .82 .86 .90 1 ; setitemcolor etev_detailtextures backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_detailtextures forecolor .82 .86 .90 1 ; setitemcolor etev_detailtextures backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_vbo"
+			rect -146 -46 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "VERTEX BUFFER OBJECTS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_vbo
+			tooltip "Cache static map geometry in VBOs for better performance; may use extra hunk memory"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_vbo forecolor .93 .90 .84 1 ; setitemcolor etev_vbo backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_vbo forecolor .93 .90 .84 1 ; setitemcolor etev_vbo backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_vbo forecolor .82 .86 .90 1 ; setitemcolor etev_vbo backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_vbo forecolor .82 .86 .90 1 ; setitemcolor etev_vbo backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_tex_note1"
+			rect -146 -8 268 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "FBO ENABLES BLOOM, HDR AND ANTI-ALIASING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+		itemDef {
+			name "etev_aniso"
+			rect 146 -94 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "ANISOTROPIC FILTERING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_ext_texture_filter_anisotropic
+			tooltip "Allow anisotropic texture filtering; requires a video restart"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_aniso forecolor .93 .90 .84 1 ; setitemcolor etev_aniso backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_aniso forecolor .93 .90 .84 1 ; setitemcolor etev_aniso backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_aniso forecolor .82 .86 .90 1 ; setitemcolor etev_aniso backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_aniso forecolor .82 .86 .90 1 ; setitemcolor etev_aniso backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_anisolevel"
+			rect 146 -68 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "ANISOTROPY LEVEL"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_ext_max_anisotropy
+			cvarFloatList { "1X" 1 "2X" 2 "4X" 4 "8X" 8 "16X" 16 }
+			tooltip "Maximum anisotropic filtering level"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_anisolevel forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_anisolevel backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_anisolevel bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_anisolevel forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_anisolevel backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_anisolevel bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_anisolevel forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_anisolevel backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_anisolevel bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_anisolevel forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_anisolevel backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_anisolevel bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_msaa"
+			rect 146 -42 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "ANTI-ALIASING (MSAA)"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_ext_multisample
+			cvarFloatList { "OFF" 0 "2X" 2 "4X" 4 "6X" 6 "8X" 8 "16X" 16 }
+			tooltip "Multisample anti-aliasing; requires framebuffer objects"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_msaa forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_msaa backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_msaa bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_msaa forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_msaa backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_msaa bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_msaa forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_msaa backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_msaa bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_msaa forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_msaa backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_msaa bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_ssaa"
+			rect 146 -16 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "SUPERSAMPLING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_ext_supersample
+			tooltip "Super-sample anti-aliasing; requires framebuffer objects and a video restart"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_ssaa forecolor .93 .90 .84 1 ; setitemcolor etev_ssaa backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_ssaa forecolor .93 .90 .84 1 ; setitemcolor etev_ssaa backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_ssaa forecolor .82 .86 .90 1 ; setitemcolor etev_ssaa backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_ssaa forecolor .82 .86 .90 1 ; setitemcolor etev_ssaa backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_tex_note2"
+			rect 146 14 268 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "SOME TEXTURE OPTIONS REQUIRE A VIDEO RESTART"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+		itemDef {
+			name "etev_tex_apply"
+			rect -95 92 170 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "APPLY & RESTART VIDEO"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 85
+			textaligny 15.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			noPulseOnFocus
+			action { uiScript ETFapplySystemSettings ; exec vid_restart }
+			onFocus { setitemcolor etev_tex_apply forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_tex_apply backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_tex_apply bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_tex_apply forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_tex_apply backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_tex_apply bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_tex_apply forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_tex_apply backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_tex_apply bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_tex_apply forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_tex_apply backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_tex_apply bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_tex_revert"
+			rect 95 92 170 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "REVERT CHANGES"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 85
+			textaligny 15.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			noPulseOnFocus
+			action { uiScript ETFreadSystemSettings }
+			onFocus { setitemcolor etev_tex_revert forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_tex_revert backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_tex_revert bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_tex_revert forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_tex_revert backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_tex_revert bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_tex_revert forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_tex_revert backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_tex_revert bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_tex_revert forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_tex_revert backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_tex_revert bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_tex_apply_note"
+			rect 0 134 560 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "APPLY SAVES ALL STAGED VIDEO SETTINGS AND RESTARTS THE VIDEO SYSTEM"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+	}
+
+	menuDef {
+		name "menu_etevideo_effects"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onESC { close menu_etevideo_effects }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("ETE EFFECTS & RENDERING")
+		IG_MODAL_NAV(menu_etevideo_effects_back, 200, 52, 26, "BACK", "Back to ETE video options", openfromtab menu_etevideooptions)
+		IG_MODAL_CLOSE(menu_etevideo_effects_close, close menu_etevideo_effects, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "etev_fx_left_hdr"
+			rect -146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "LIGHTING & SHADOWS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "etev_fx_right_hdr"
+			rect 146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "POST-PROCESSING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "etev_dlightmode"
+			rect -146 -94 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "DYNAMIC LIGHT QUALITY"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_dlightMode
+			cvarFloatList { "VET FAKE (FAST)" 0 "PER-PIXEL WORLD" 1 "PER-PIXEL ALL" 2 }
+			tooltip "Dynamic light shading quality: VET fake, per-pixel world geometry, or per-pixel all models"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_dlightmode forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_dlightmode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_dlightmode bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_dlightmode forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_dlightmode backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_dlightmode bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_dlightmode forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_dlightmode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_dlightmode bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_dlightmode forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_dlightmode backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_dlightmode bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_shadows"
+			rect -146 -68 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "SHADOWS"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_cg_shadows
+			cvarFloatList { "OFF" 0 "BLOB" 1 "STENCIL" 2 "PROJECTION" 3 "PROJECTION ALL" 4 }
+			tooltip "Shadow rendering mode"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_shadows forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_shadows backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_shadows bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_shadows forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_shadows backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_shadows bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_shadows forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_shadows backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_shadows bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_shadows forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_shadows backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_shadows bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_greyscale"
+			rect -146 -42 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "GREYSCALE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_greyscale
+			tooltip "Desaturate the rendered frame; requires framebuffer objects"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_greyscale forecolor .93 .90 .84 1 ; setitemcolor etev_greyscale backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_greyscale forecolor .93 .90 .84 1 ; setitemcolor etev_greyscale backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_greyscale forecolor .82 .86 .90 1 ; setitemcolor etev_greyscale backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_greyscale forecolor .82 .86 .90 1 ; setitemcolor etev_greyscale backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_bloom"
+			rect 146 -94 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "BLOOM"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_bloom
+			tooltip "Enable bloom post-processing; requires framebuffer objects"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_bloom forecolor .93 .90 .84 1 ; setitemcolor etev_bloom backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_bloom forecolor .93 .90 .84 1 ; setitemcolor etev_bloom backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_bloom forecolor .82 .86 .90 1 ; setitemcolor etev_bloom backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_bloom forecolor .82 .86 .90 1 ; setitemcolor etev_bloom backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_hdr"
+			rect 146 -70 268 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_CHECKBOX
+			text "HDR FRAMEBUFFER"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.55
+			style WINDOW_STYLE_FILLED
+			cvar ui_r_hdr
+			tooltip "Use a high dynamic range framebuffer in OpenGL; requires framebuffer objects"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_hdr forecolor .93 .90 .84 1 ; setitemcolor etev_hdr backcolor .77 .23 .20 .24 ; }
+			mouseEnter { setitemcolor etev_hdr forecolor .93 .90 .84 1 ; setitemcolor etev_hdr backcolor .77 .23 .20 .24 ; }
+			mouseExit { setitemcolor etev_hdr forecolor .82 .86 .90 1 ; setitemcolor etev_hdr backcolor .055 .070 .090 .55 ; }
+			leaveFocus { setitemcolor etev_hdr forecolor .82 .86 .90 1 ; setitemcolor etev_hdr backcolor .055 .070 .090 .55 ; }
+		}
+		itemDef {
+			name "etev_fx_note"
+			rect 146 -36 268 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "BLOOM, HDR AND GREYSCALE REQUIRE FBO"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+		itemDef {
+			name "etev_fx_note2"
+			rect 146 -18 268 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "DYNAMIC LIGHTING MODE IS ON THE VIEW SCREEN"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+		itemDef {
+			name "etev_fx_apply"
+			rect -95 92 170 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "APPLY & RESTART VIDEO"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 85
+			textaligny 15.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			noPulseOnFocus
+			action { uiScript ETFapplySystemSettings ; exec vid_restart }
+			onFocus { setitemcolor etev_fx_apply forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_fx_apply backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_fx_apply bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_fx_apply forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_fx_apply backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_fx_apply bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_fx_apply forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_fx_apply backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_fx_apply bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_fx_apply forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_fx_apply backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_fx_apply bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_fx_revert"
+			rect 95 92 170 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "REVERT CHANGES"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 85
+			textaligny 15.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			noPulseOnFocus
+			action { uiScript ETFreadSystemSettings }
+			onFocus { setitemcolor etev_fx_revert forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_fx_revert backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_fx_revert bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_fx_revert forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_fx_revert backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_fx_revert bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_fx_revert forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_fx_revert backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_fx_revert bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_fx_revert forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_fx_revert backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_fx_revert bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_fx_apply_note"
+			rect 0 134 560 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "APPLY SAVES ALL STAGED VIDEO SETTINGS AND RESTARTS THE VIDEO SYSTEM"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+	}
+
+	menuDef {
+		name "menu_etevideo_perf"
+		visible MENU_FALSE
+		fullscreen MENU_FALSE
+		rect 0 0 640 480
+		focusColor .77 .23 .20 1
+		disableColor .45 .48 .52 1
+		keepOpenOnFocusLost
+
+		font "fonts/veramobd" 26
+		smallFont "fonts/veramobd" 20
+		bigFont "fonts/veramobd" 32
+
+		onESC { close menu_etevideo_perf }
+		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+
+		IG_MODAL_DIM
+		IG_MODAL_PANEL
+		IG_MODAL_TITLE("ETE PERFORMANCE & CAPTURE")
+		IG_MODAL_NAV(menu_etevideo_perf_back, 200, 52, 26, "BACK", "Back to ETE video options", openfromtab menu_etevideooptions)
+		IG_MODAL_CLOSE(menu_etevideo_perf_close, close menu_etevideo_perf, "Close this screen")
+		IG_MODAL_CONTENT
+
+		itemDef {
+			name "etev_perf_left_hdr"
+			rect -146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "RENDER SCALING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "etev_perf_right_hdr"
+			rect 146 -118 268 12
+			layout center middle
+			visible MENU_TRUE
+			text "CAPTURE QUALITY"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.52 0.57 0.63 1
+			decoration
+		}
+		itemDef {
+			name "etev_renderscale"
+			rect -146 -94 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_MULTI
+			text "RENDER SCALE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_renderScale
+			cvarFloatList { "OFF" 0 "NEAREST STRETCH" 1 "NEAREST ASPECT" 2 "LINEAR STRETCH" 3 "LINEAR ASPECT" 4 }
+			tooltip "Render at a custom resolution and scale to the screen; requires framebuffer objects and a video restart"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_renderscale forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_renderscale backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_renderscale bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_renderscale forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_renderscale backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_renderscale bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_renderscale forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_renderscale backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_renderscale bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_renderscale forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_renderscale backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_renderscale bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_renderwidth"
+			rect -146 -68 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 4
+			maxPaintChars 4
+			text "RENDER WIDTH"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_renderWidth
+			tooltip "Render width used when RENDER SCALE is enabled"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_renderwidth forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_renderwidth backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_renderwidth bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_renderwidth forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_renderwidth backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_renderwidth bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_renderwidth forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_renderwidth backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_renderwidth bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_renderwidth forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_renderwidth backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_renderwidth bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_renderheight"
+			rect -146 -42 268 22
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_NUMERICFIELD
+			maxchars 4
+			maxPaintChars 4
+			text "RENDER HEIGHT"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 6
+			textaligny 13.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvar ui_r_renderHeight
+			tooltip "Render height used when RENDER SCALE is enabled"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_renderheight forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_renderheight backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_renderheight bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_renderheight forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_renderheight backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_renderheight bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_renderheight forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_renderheight backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_renderheight bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_renderheight forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_renderheight backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_renderheight bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_aviquality"
+			rect 203 -94 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "AVI JPEG QUALITY"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "ui_r_aviMotionJpegQuality" 90 0 100
+			scale 1
+			tooltip "JPEG quality for AVI video capture (0 to 100)"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_aviquality bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor etev_aviquality bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor etev_aviquality bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor etev_aviquality bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "etev_jpegquality"
+			rect 203 -68 146 20
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_SLIDER
+			text "SCREENSHOT JPEG QUALITY"
+			textalign ITEM_ALIGN_RIGHT
+			textalignx 0
+			textaligny 12.47
+			textscale 0.17
+			forecolor 0.72 0.76 0.8 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			cvarfloat "ui_r_screenshotJpegQuality" 90 0 100
+			scale 1
+			tooltip "JPEG quality for JPEG screenshots (0 to 100)"
+			noPulseOnFocus
+			onFocus { setitemcolor etev_jpegquality bordercolor .77 .23 .20 .80 ; }
+			mouseEnter { setitemcolor etev_jpegquality bordercolor .77 .23 .20 .80 ; }
+			mouseExit { setitemcolor etev_jpegquality bordercolor .28 .34 .40 .65 ; }
+			leaveFocus { setitemcolor etev_jpegquality bordercolor .28 .34 .40 .65 ; }
+		}
+		itemDef {
+			name "etev_perf_note1"
+			rect -146 16 268 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "REQUIRES FBO AND A VIDEO RESTART"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+		itemDef {
+			name "etev_perf_note2"
+			rect 146 -34 268 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "0-100; USED FOR AVI AND JPEG CAPTURE"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+		itemDef {
+			name "etev_perf_apply"
+			rect -95 92 170 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "APPLY & RESTART VIDEO"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 85
+			textaligny 15.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			noPulseOnFocus
+			action { uiScript ETFapplySystemSettings ; exec vid_restart }
+			onFocus { setitemcolor etev_perf_apply forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_perf_apply backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_perf_apply bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_perf_apply forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_perf_apply backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_perf_apply bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_perf_apply forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_perf_apply backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_perf_apply bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_perf_apply forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_perf_apply backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_perf_apply bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_perf_revert"
+			rect 95 92 170 26
+			layout center middle
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text "REVERT CHANGES"
+			textalign ITEM_ALIGN_CENTER
+			textalignx 85
+			textaligny 15.47
+			textscale 0.17
+			forecolor 0.82 0.86 0.9 1
+			backcolor 0.055 0.07 0.09 0.85
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor 0.2 0.26 0.32 0.55
+			noPulseOnFocus
+			action { uiScript ETFreadSystemSettings }
+			onFocus { setitemcolor etev_perf_revert forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_perf_revert backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_perf_revert bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseEnter { setitemcolor etev_perf_revert forecolor 0.93 0.9 0.84 1 ; setitemcolor etev_perf_revert backcolor 0.77 0.23 0.2 0.28 ; setitemcolor etev_perf_revert bordercolor 0.77 0.23 0.2 0.75 ; }
+			mouseExit { setitemcolor etev_perf_revert forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_perf_revert backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_perf_revert bordercolor 0.2 0.26 0.32 0.55 ; }
+			leaveFocus { setitemcolor etev_perf_revert forecolor 0.82 0.86 0.9 1 ; setitemcolor etev_perf_revert backcolor 0.055 0.07 0.09 0.85 ; setitemcolor etev_perf_revert bordercolor 0.2 0.26 0.32 0.55 ; }
+		}
+		itemDef {
+			name "etev_perf_apply_note"
+			rect 0 134 560 14
+			layout center middle
+			visible MENU_TRUE
+			decoration
+			text "APPLY SAVES ALL STAGED VIDEO SETTINGS AND RESTARTS THE VIDEO SYSTEM"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 9.47
+			textscale 0.17
+			forecolor 0.38 0.43 0.49 1
+		}
+	}
+#endif
 
 	menuDef {
 		name "menu_selecthud"
@@ -3976,7 +5442,7 @@
 			decoration
 		}
 	}
-	menuDef {
+menuDef {
 		name "menu_classes"
 		visible MENU_FALSE
 		fullscreen MENU_FALSE
@@ -4291,5 +5757,6 @@
 
 
 	}
+
 
 }
