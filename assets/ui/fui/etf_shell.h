@@ -191,6 +191,33 @@ itemDef { \
 	leaveFocus { setitemcolor NAME forecolor .80 .84 .88 1 ; setitemcolor NAME backcolor .070 .088 .110 .70 ; setitemcolor NAME bordercolor .20 .26 .32 .55 ; } \
 }
 
+// Clickable text link row: opens URL in the default browser via the UI script.
+#define ETF_LINK_TEXT(PAGE, NAME, Y, LABEL, URL) \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	name NAME \
+	rect 272 Y 40 22 \
+	layout stretch top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_LINK \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 2 \
+	textaligny 16 \
+	textscale .24 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .58 .74 .88 1 \
+	tooltip "Open in your browser" \
+	noPulseOnFocus \
+	action { uiScript openURL URL } \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; } \
+	mouseExit { setitemcolor NAME forecolor .58 .74 .88 1 ; } \
+	leaveFocus { setitemcolor NAME forecolor .58 .74 .88 1 ; } \
+}
+
 // Compact action button for dense subpages.
 #define ETF_BAR_BUTTON(PAGE, NAME, X, Y, W, ALIGNX, LABEL, TIP, ACTION) \
 itemDef { \

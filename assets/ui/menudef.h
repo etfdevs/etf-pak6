@@ -15,6 +15,7 @@
 #define ITEM_TYPE_MLTEXT				15			// multiline text view
 #define ITEM_TYPE_LED					16			// little light
 #define ITEM_TYPE_TRICHECKBOX			17			// tri-state check box -- slothy
+#define ITEM_TYPE_LINK					18			// clickable text link
 #define ITEM_TYPE_PASSWORDFIELD			99			// editable password, masked text
 
 #define ITEM_ALIGN_LEFT					0			// left alignment
@@ -371,6 +372,7 @@
 
 #define UI_WEAPON_PREVIEW			235
 #define UI_CLASS_INVENTORY			236
+#define UI_FORT_MODEL				237			// spinning home-screen fortress logo model
 
 // Shuriken
 #define CG_ARMORTYPE_ICON			250

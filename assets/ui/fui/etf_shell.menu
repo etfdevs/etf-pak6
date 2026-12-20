@@ -159,12 +159,12 @@
 			cvarTest "ui_shell_page"
 			showCvar { page_home }
 			name "home_silhouette"
-			rect 20 30 360 360
-			layout right bottom
+			rect 115 -12 360 360
+			layout center middle
 			visible MENU_TRUE
 			decoration
-			background "ui/gfx/etf_fortress"
-			style WINDOW_STYLE_SHADER
+			type ITEM_TYPE_OWNERDRAW
+			ownerdraw UI_FORT_MODEL
 			forecolor .115 .165 .215 1
 		}
 
@@ -2997,23 +2997,32 @@
 		ETF_PAGE_PANEL(page_extras_community)
 		ETF_PAGE_HEADING(page_extras_community, "COMMUNITY", "WEBSITES AND IRC CHANNELS")
 		ETF_PAGE_BACK(page_extras_community, extras_community_back, shellback)
+		ETF_SETTING_SECTION(page_extras_community, 92, "ACTIVE")
+		ETF_LINK_TEXT(page_extras_community, community_discord, 108, "Discord - https://discord.gg/ZgD2NQSMad", "https://discord.gg/ZgD2NQSMad")
+		ETF_SETTING_SECTION(page_extras_community, 146, "GITHUB")
+		ETF_LINK_TEXT(page_extras_community, community_github_etf, 162, "ETF - https://github.com/etfdevs/ETF", "https://github.com/etfdevs/ETF")
+		ETF_LINK_TEXT(page_extras_community, community_github_pak6, 186, "etf-pak6 - https://github.com/etfdevs/etf-pak6", "https://github.com/etfdevs/etf-pak6")
+		ETF_LINK_TEXT(page_extras_community, community_github_ete, 210, "ETe - https://github.com/etfdevs/ETe", "https://github.com/etfdevs/ETe")
+		ETF_SETTING_SECTION(page_extras_community, 248, "ARCHIVE")
+		ETF_LINK_TEXT(page_extras_community, community_etfgame, 264, "www.etfgame.com", "https://www.etfgame.com")
+		ETF_LINK_TEXT(page_extras_community, community_splashdamage, 288, "www.splashdamage.com", "https://www.splashdamage.com")
+		ETF_LINK_TEXT(page_extras_community, community_planetetf, 312, "www.planetetf.com", "https://www.planetetf.com")
+		ETF_LINK_TEXT(page_extras_community, community_etfcenter, 336, "www.etf-center.com", "https://www.etf-center.com")
 		itemDef {
 			group page_extras_community
 			cvarTest "ui_shell_page"
 			showCvar { page_extras_community }
-			rect 272 110 40 290
+			rect 272 372 40 12
 			layout stretch top
 			visible MENU_TRUE
-			type ITEM_TYPE_MLTEXT
-			special 17
 			decoration
-			text "ACTIVE\nDiscord\nhttps://discord.gg/ZgD2NQSMad\n\nGitHub\nhttps://github.com/etfdevs/ETF\nhttps://github.com/etfdevs/etf-pak6\nhttps://github.com/etfdevs/ETe\n\nARCHIVE\nwww.etfgame.com\nwww.splashdamage.com\nwww.planetetf.com\nwww.etf-center.com\n#etfgame and #spontanetf on QuakeNet"
+			text "IRC: #etfgame and #spontanetf on QuakeNet"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 10
-			textscale .24
+			textscale .20
 			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor .82 .86 .90 1
+			forecolor .52 .57 .63 1
 		}
 
 		// ----------------------------------------------------------------
