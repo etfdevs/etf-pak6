@@ -45,3 +45,10 @@
 	"WHITE"; "white"; "RED"; "red"; "GREEN"; "green"; "BLUE"; "blue"; \
 	"CYAN"; "cyan"; "YELLOW"; "yellow"; "MAGENTA"; "magenta"; \
 	"ORANGE"; "orange"; "GREY"; "grey"
+
+// Weapon trail colour values accepted by cgame's colour parser; "0" disables the trail.
+#define ETF_TRAIL_COLOR_VALUES \
+	"DEFAULT"; "1"; "OFF"; "0"; "TEAM"; "team"; \
+	"WHITE"; "white"; "RED"; "red"; "GREEN"; "green"; "BLUE"; "blue"; \
+	"CYAN"; "cyan"; "YELLOW"; "yellow"; "MAGENTA"; "magenta"; \
+	"ORANGE"; "orange"; "GREY"; "grey"

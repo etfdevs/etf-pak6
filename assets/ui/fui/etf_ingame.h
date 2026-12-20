@@ -31,7 +31,7 @@ itemDef { \
 #define IG_POPUP_SCRIM(NAME, MENU) \
 itemDef { \
 	name NAME \
-	rect 0 56 0 0 \
+	rect 0 0 0 0 \
 	layout stretch stretch \
 	visible MENU_TRUE \
 	decoration \
@@ -42,7 +42,7 @@ itemDef { \
 #define IG_POPUP_SCRIM_HIT(NAME, MENU) \
 itemDef { \
 	name NAME \
-	rect 0 56 0 0 \
+	rect 0 0 0 0 \
 	layout stretch stretch \
 	visible MENU_TRUE \
 	type ITEM_TYPE_BUTTON \
@@ -232,6 +232,7 @@ itemDef { \
 	scale 1 \
 	tooltip DETAIL \
 	noPulseOnFocus \
+	noSliderValue \
 	onFocus { setitemcolor SLIDER_NAME bordercolor .77 .23 .20 .80 ; } \
 	mouseEnter { setitemcolor SLIDER_NAME bordercolor .77 .23 .20 .80 ; } \
 	mouseExit { setitemcolor SLIDER_NAME bordercolor .28 .34 .40 .65 ; } \
@@ -274,6 +275,390 @@ itemDef { \
 	textscale 0.17 \
 	textstyle ITEM_TEXTSTYLE_NORMAL \
 	forecolor 0.58 0.62 0.68 1 \
+}
+
+// ----------------------------------------------------------------
+// Compact modal controls for setup pages.
+// X is the item center offset (layout center middle).
+// ----------------------------------------------------------------
+
+#define IG_SECTION(NAME, X, Y, W, TEXT) \
+itemDef { \
+	name NAME \
+	rect X Y W 12 \
+	layout center middle \
+	visible MENU_TRUE \
+	text TEXT \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 2 \
+	textaligny 9.47 \
+	textscale 0.17 \
+	forecolor 0.52 0.57 0.63 1 \
+	decoration \
+}
+
+#define IG_CHECK(NAME, X, Y, W, CVAR, LABEL, TIP) \
+itemDef { \
+	name NAME \
+	rect X Y W 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_CHECKBOX \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 2 \
+	textaligny 13.47 \
+	textscale 0.17 \
+	forecolor 0.82 0.86 0.9 1 \
+	backcolor 0.055 0.07 0.09 0.55 \
+	style WINDOW_STYLE_FILLED \
+	cvar CVAR \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+}
+
+#define IG_CHECK_DISABLE(NAME, X, Y, W, CVAR, LABEL, TIP, TESTCVAR, TESTVAL) \
+itemDef { \
+	name NAME \
+	rect X Y W 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_CHECKBOX \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 2 \
+	textaligny 13.47 \
+	textscale 0.17 \
+	forecolor 0.82 0.86 0.9 1 \
+	backcolor 0.055 0.07 0.09 0.55 \
+	style WINDOW_STYLE_FILLED \
+	cvar CVAR \
+	cvarTest TESTCVAR \
+	disableCvar { TESTVAL } \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+}
+
+#define IG_MULTI_F(NAME, X, Y, W, CVAR, LABEL, VALUES, TIP) \
+itemDef { \
+	name NAME \
+	rect X Y W 22 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_MULTI \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 6 \
+	textaligny 13.47 \
+	textscale 0.17 \
+	forecolor 0.82 0.86 0.9 1 \
+	backcolor 0.055 0.07 0.09 0.85 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.2 0.26 0.32 0.55 \
+	cvar CVAR \
+	cvarFloatList VALUES \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+}
+
+#define IG_MULTI_S(NAME, X, Y, W, CVAR, LABEL, VALUES, TIP) \
+itemDef { \
+	name NAME \
+	rect X Y W 22 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_MULTI \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 6 \
+	textaligny 13.47 \
+	textscale 0.17 \
+	forecolor 0.82 0.86 0.9 1 \
+	backcolor 0.055 0.07 0.09 0.85 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.2 0.26 0.32 0.55 \
+	cvar CVAR \
+	cvarStrList VALUES \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+}
+
+#define IG_MULTI_S_TEST(NAME, X, Y, W, CVAR, LABEL, VALUES, TIP, TESTCVAR, TESTVAL) \
+itemDef { \
+	name NAME \
+	rect X Y W 22 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_MULTI \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 6 \
+	textaligny 13.47 \
+	textscale 0.17 \
+	forecolor 0.82 0.86 0.9 1 \
+	backcolor 0.055 0.07 0.09 0.85 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.2 0.26 0.32 0.55 \
+	cvar CVAR \
+	cvarTest TESTCVAR \
+	disableCvar { TESTVAL } \
+	cvarStrList VALUES \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+}
+
+#define IG_MULTI_F_SHOW(NAME, X, Y, W, CVAR, LABEL, VALUES, TIP, TESTCVAR, SHOWVALUES) \
+itemDef { \
+	name NAME \
+	rect X Y W 22 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_MULTI \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 6 \
+	textaligny 13.47 \
+	textscale 0.17 \
+	forecolor 0.82 0.86 0.9 1 \
+	backcolor 0.055 0.07 0.09 0.85 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.2 0.26 0.32 0.55 \
+	cvar CVAR \
+	cvarTest TESTCVAR \
+	showCvar { SHOWVALUES } \
+	cvarFloatList VALUES \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+}
+
+#define IG_CHECK_SHOW(NAME, X, Y, W, CVAR, LABEL, TIP, TESTCVAR, SHOWVALUES) \
+itemDef { \
+	name NAME \
+	rect X Y W 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_CHECKBOX \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 2 \
+	textaligny 13.47 \
+	textscale 0.17 \
+	forecolor 0.82 0.86 0.9 1 \
+	backcolor 0.055 0.07 0.09 0.55 \
+	style WINDOW_STYLE_FILLED \
+	cvar CVAR \
+	cvarTest TESTCVAR \
+	showCvar { SHOWVALUES } \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+}
+
+#define IG_SLIDER(NAME, X, Y, W, CVAR, DEF, MIN, MAX, SCALE, LABEL, TIP) \
+itemDef { \
+	name NAME \
+	rect X Y W 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_SLIDER \
+	text LABEL \
+	textalign ITEM_ALIGN_RIGHT \
+	textalignx 0 \
+	textaligny 12.47 \
+	textscale 0.17 \
+	forecolor 0.72 0.76 0.8 1 \
+	backcolor 0.055 0.07 0.09 0.85 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.2 0.26 0.32 0.55 \
+	cvarfloat CVAR DEF MIN MAX \
+	scale SCALE \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME bordercolor .77 .23 .20 .80 ; } \
+	mouseEnter { setitemcolor NAME bordercolor .77 .23 .20 .80 ; } \
+	mouseExit { setitemcolor NAME bordercolor .28 .34 .40 .65 ; } \
+	leaveFocus { setitemcolor NAME bordercolor .28 .34 .40 .65 ; } \
+}
+
+#define IG_SLIDER_TEST(NAME, X, Y, W, CVAR, DEF, MIN, MAX, SCALE, LABEL, TIP, TESTCVAR, TESTVAL) \
+itemDef { \
+	name NAME \
+	rect X Y W 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_SLIDER \
+	text LABEL \
+	textalign ITEM_ALIGN_RIGHT \
+	textalignx 0 \
+	textaligny 12.47 \
+	textscale 0.17 \
+	forecolor 0.72 0.76 0.8 1 \
+	backcolor 0.055 0.07 0.09 0.85 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.2 0.26 0.32 0.55 \
+	cvarTest TESTCVAR \
+	disableCvar { TESTVAL } \
+	cvarfloat CVAR DEF MIN MAX \
+	scale SCALE \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME bordercolor .77 .23 .20 .80 ; } \
+	mouseEnter { setitemcolor NAME bordercolor .77 .23 .20 .80 ; } \
+	mouseExit { setitemcolor NAME bordercolor .28 .34 .40 .65 ; } \
+	leaveFocus { setitemcolor NAME bordercolor .28 .34 .40 .65 ; } \
+}
+
+#define IG_NUMERIC(NAME, X, Y, W, CVAR, MAXCHARS, LABEL, TIP) \
+itemDef { \
+	name NAME \
+	rect X Y W 20 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_NUMERICFIELD \
+	maxchars MAXCHARS \
+	maxPaintChars MAXCHARS \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 6 \
+	textaligny 12.47 \
+	textscale 0.17 \
+	forecolor 0.82 0.86 0.9 1 \
+	backcolor 0.055 0.07 0.09 0.85 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.2 0.26 0.32 0.55 \
+	cvar CVAR \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+}
+
+#define IG_EDIT(NAME, X, Y, W, CVAR, MAXCHARS, TIP) \
+itemDef { \
+	name NAME \
+	rect X Y W 24 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_EDITFIELD \
+	maxchars MAXCHARS \
+	maxPaintChars MAXCHARS \
+	text "" \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 6 \
+	textaligny 14.67 \
+	textscale 0.18 \
+	forecolor 0.93 0.9 0.84 1 \
+	backcolor 0.03 0.04 0.054 0.9 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.28 0.34 0.4 0.65 \
+	cvar CVAR \
+	tooltip TIP \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME bordercolor .77 .23 .20 .80 ; } \
+	mouseEnter { setitemcolor NAME bordercolor .77 .23 .20 .80 ; } \
+	mouseExit { setitemcolor NAME bordercolor .28 .34 .40 .65 ; } \
+	leaveFocus { setitemcolor NAME bordercolor .28 .34 .40 .65 ; } \
+}
+
+#define IG_ACTION_BTN(NAME, X, Y, W, AX, LABEL, TIP, ACTION) \
+itemDef { \
+	name NAME \
+	rect X Y W 26 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text LABEL \
+	textalign ITEM_ALIGN_CENTER \
+	textalignx AX \
+	textaligny 15.67 \
+	textscale 0.18 \
+	forecolor 0.82 0.86 0.9 1 \
+	backcolor 0.055 0.07 0.09 0.85 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.2 0.26 0.32 0.55 \
+	tooltip TIP \
+	noPulseOnFocus \
+	action { ACTION } \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .28 ; setitemcolor NAME bordercolor .77 .23 .20 .75 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .85 ; setitemcolor NAME bordercolor .2 .26 .32 .55 ; } \
+}
+
+#define IG_HUB_ROW(NAME, Y, TITLE, DESC, TIP, ACTION) \
+itemDef { \
+	name NAME \
+	rect 0 Y 520 34 \
+	layout center middle \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text TITLE \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 16 \
+	textaligny 15 \
+	textscale 0.21 \
+	forecolor 0.93 0.90 0.84 1 \
+	backcolor 0.055 0.07 0.09 0.85 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor 0.2 0.26 0.32 0.55 \
+	tooltip TIP \
+	noPulseOnFocus \
+	action { ACTION } \
+	onFocus { setitemcolor NAME forecolor 0.93 0.9 0.84 1 ; setitemcolor NAME backcolor 0.77 0.23 0.2 0.28 ; setitemcolor NAME bordercolor 0.77 0.23 0.2 0.75 ; } \
+	mouseEnter { setitemcolor NAME forecolor 0.93 0.9 0.84 1 ; setitemcolor NAME backcolor 0.77 0.23 0.2 0.28 ; setitemcolor NAME bordercolor 0.77 0.23 0.2 0.75 ; } \
+	mouseExit { setitemcolor NAME forecolor 0.93 0.9 0.84 1 ; setitemcolor NAME backcolor 0.055 0.07 0.09 0.85 ; setitemcolor NAME bordercolor 0.2 0.26 0.32 0.55 ; } \
+	leaveFocus { setitemcolor NAME forecolor 0.93 0.9 0.84 1 ; setitemcolor NAME backcolor 0.055 0.07 0.09 0.85 ; setitemcolor NAME bordercolor 0.2 0.26 0.32 0.55 ; } \
+} \
+itemDef { \
+	rect 0 Y 520 34 \
+	layout center middle \
+	visible MENU_TRUE \
+	decoration \
+	text DESC \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 16 \
+	textaligny 27 \
+	textscale 0.15 \
+	forecolor 0.52 0.57 0.63 1 \
 }
 
 // ----------------------------------------------------------------

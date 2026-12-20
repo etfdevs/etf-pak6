@@ -2070,13 +2070,13 @@
 		}
 		itemDef {
 			name "admin_show_password"
-			rect -180 200 120 24
+			rect -16 200 112 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
 			text "SHOW PASSWORDS"
 			textalign ITEM_ALIGN_CENTER
-			textalignx 60
+			textalignx 56
 			textaligny 14.06
 			textscale 0.15
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2095,13 +2095,13 @@
 		}
 		itemDef {
 			name "admin_Auth"
-			rect 15 200 174 24
+			rect 106 200 112 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
 			text "SEND PASSWORDS"
 			textalign ITEM_ALIGN_CENTER
-			textalignx 87
+			textalignx 56
 			textaligny 14.06
 			textscale 0.15
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -2120,13 +2120,13 @@
 		}
 		itemDef {
 			name "admin_RconExec"
-			rect 198 200 172 24
+			rect 228 200 112 24
 			layout center middle
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
 			text "EXECUTE COMMAND"
 			textalign ITEM_ALIGN_CENTER
-			textalignx 86
+			textalignx 56
 			textaligny 14.06
 			textscale 0.15
 			textstyle ITEM_TEXTSTYLE_NORMAL

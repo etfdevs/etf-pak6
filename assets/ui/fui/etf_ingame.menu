@@ -49,7 +49,7 @@
 		}
 
 		IG_TAB(ig_tab_play,   -215, "PLAY",   "Resume play / select a team or class / set ready", menu_ingame_play)
-		IG_TAB(ig_tab_setup,  -129, "SETUP",  "Open options / view / controls / system / HUD selection", menu_ingame_setup)
+		IG_TAB(ig_tab_setup,  -129, "SETUP",  "Open gameplay / view / controls / classes / system", menu_ingame_setup)
 		IG_TAB(ig_tab_vote,    -43, "VOTE",   "Start a vote or vote on the current vote", menu_ingame_vote)
 		IG_TAB(ig_tab_help,     43, "HELP",   "Open the ETF help pages", menu_ingame_help)
 		IG_TAB(ig_tab_server,  129, "SERVER", "Open server admin and info menus", menu_ingame_admin)
@@ -196,7 +196,7 @@
 
 		itemDef {
 			name "ig_setup_panel"
-			rect -124 56 92 176
+			rect -124 56 92 128
 			layout center top
 			visible MENU_TRUE
 			decoration
@@ -206,19 +206,15 @@
 			bordercolor .24 .30 .36 .45
 		}
 
-		IG_BTN(ig_setup_options, -124, 60, 84, 42, "OPTIONS", "Gameplay, feedback, class, input and audio options", openfromtab menu_options)
+		IG_BTN(ig_setup_options, -124, 60, 84, 42, "OPTIONS", "Player name, auto reload, combat feedback and Agent options", openfromtab menu_options)
 
-		IG_BTN(ig_setup_view, -124, 84, 84, 42, "VIEW", "Crosshair / view / HUD options", openfromtab menu_viewoptions)
+		IG_BTN(ig_setup_view, -124, 84, 84, 42, "VIEW", "Crosshair, HUD, chat, camera, effects, interface and HUD selection", openfromtab menu_viewoptions)
 
-		IG_BTN(ig_setup_controls, -124, 108, 84, 42, "CONTROLS", "Key bindings / mouse and sensitivity", openfromtab menu_controls)
+		IG_BTN(ig_setup_controls, -124, 108, 84, 42, "CONTROLS", "Mouse, sensitivity and key bindings", openfromtab menu_controls)
 
-		IG_BTN(ig_setup_classes, -124, 132, 84, 42, "CLASSES", "Per-class configs and class-specific options", openfromtab menu_classes)
+		IG_BTN(ig_setup_classes, -124, 132, 84, 42, "CLASSES", "Map configs, per-class configs and global ammo defaults", openfromtab menu_classes)
 
-		IG_BTN(ig_setup_fortress, -124, 156, 84, 42, "FORTRESS", "ETF-specific gameplay, HUD, timers and defaults", openfromtab menu_fortress)
-
-		IG_BTN(ig_setup_system, -124, 180, 84, 42, "SYSTEM", "Display / sound / network / memory", openfromtab menu_system)
-
-		IG_BTN(ig_setup_selhud, -124, 204, 84, 42, "SELECT HUD", "Choose a HUD layout and style", openfromtab menu_selecthud)
+		IG_BTN(ig_setup_system, -124, 156, 84, 42, "SYSTEM", "Window, textures, lighting, performance, sound, network and memory", openfromtab menu_system)
 
 		IG_TAB_SCRIM_HIT(ig_setup_scrim, menu_ingame_setup)
 	}

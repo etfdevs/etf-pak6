@@ -327,6 +327,36 @@ itemDef { \
 	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .65 ; setitemcolor NAME bordercolor .20 .26 .32 .55 ; } \
 }
 
+// Fixed-width link/action row used in two-column setup lists.
+#define ETF_SETUP_LINK_AT(PAGE, NAME, X, Y, W, ANCHOR, LABEL, ACTION) \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	name NAME \
+	rect X Y W 24 \
+	layout ANCHOR top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_BUTTON \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 12 \
+	textaligny 17 \
+	textscale .25 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .82 .86 .90 1 \
+	backcolor .055 .070 .090 .65 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor .20 .26 .32 .55 \
+	noPulseOnFocus \
+	action { ACTION } \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; setitemcolor NAME bordercolor .77 .23 .20 .65 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; setitemcolor NAME bordercolor .77 .23 .20 .65 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .65 ; setitemcolor NAME bordercolor .20 .26 .32 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .65 ; setitemcolor NAME bordercolor .20 .26 .32 .55 ; } \
+}
+
 // Full-width checkbox row: the whole row is the hit rect and hover/focus target.
 #define ETF_SETTING_CHECKBOX(PAGE, NAME, Y, CVAR, LABEL, DETAIL) \
 itemDef { \
@@ -368,6 +398,37 @@ itemDef { \
 	visible MENU_TRUE \
 	type ITEM_TYPE_CHECKBOX \
 	cvar CVAR \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 2 \
+	textaligny 15 \
+	textscale .20 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .82 .86 .90 1 \
+	backcolor .055 .070 .090 .55 \
+	style WINDOW_STYLE_FILLED \
+	noPulseOnFocus \
+	tooltip DETAIL \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+}
+
+// Fixed-width checkbox disabled while TESTCVAR matches TESTVAL.
+#define ETF_SETTING_CHECKBOX_AT_DISABLE(PAGE, NAME, X, Y, W, ANCHOR, CVAR, LABEL, DETAIL, TESTCVAR, TESTVAL) \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	name NAME \
+	rect X Y W 20 \
+	layout ANCHOR top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_CHECKBOX \
+	cvar CVAR \
+	cvarTest TESTCVAR \
+	disableCvar { TESTVAL } \
 	text LABEL \
 	textalign ITEM_ALIGN_LEFT \
 	textalignx 2 \
@@ -475,6 +536,99 @@ itemDef { \
 	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
 }
 
+// Full-width multi/list selector shown only for selected cvars.
+#define ETF_SETTING_MULTI_SHOW(PAGE, NAME, Y, CVAR, LABEL, VALUES, DETAIL, TESTCVAR, SHOWVALUES) \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	name NAME \
+	rect 272 Y 40 20 \
+	layout stretch top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_MULTI \
+	cvar CVAR \
+	cvarTest TESTCVAR \
+	showCvarIf { SHOWVALUES } \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 6 \
+	textaligny 15 \
+	textscale .22 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .82 .86 .90 1 \
+	backcolor .055 .070 .090 .55 \
+	style WINDOW_STYLE_FILLED \
+	tooltip DETAIL \
+	noPulseOnFocus \
+	cvarFloatList VALUES \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+}
+
+// Full-width checkbox row shown only for selected cvars.
+#define ETF_SETTING_CHECKBOX_SHOW(PAGE, NAME, Y, CVAR, LABEL, DETAIL, TESTCVAR, SHOWVALUES) \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	name NAME \
+	rect 272 Y 40 20 \
+	layout stretch top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_CHECKBOX \
+	cvar CVAR \
+	cvarTest TESTCVAR \
+	showCvarIf { SHOWVALUES } \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 2 \
+	textaligny 15 \
+	textscale .22 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .82 .86 .90 1 \
+	backcolor .055 .070 .090 .55 \
+	style WINDOW_STYLE_FILLED \
+	noPulseOnFocus \
+	tooltip DETAIL \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+}
+
+// Fixed-width string multi selector used in two-column settings forms.
+#define ETF_SETTING_MULTI_STR_AT(PAGE, NAME, X, Y, W, ANCHOR, CVAR, LABEL, VALUES, DETAIL) \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	name NAME \
+	rect X Y W 20 \
+	layout ANCHOR top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_MULTI \
+	cvar CVAR \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 4 \
+	textaligny 15 \
+	textscale .20 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .82 .86 .90 1 \
+	backcolor .055 .070 .090 .55 \
+	style WINDOW_STYLE_FILLED \
+	tooltip DETAIL \
+	noPulseOnFocus \
+	cvarStrList VALUES \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+}
+
 // Slider row: label on the left, 128px slider anchored to the right margin.
 #define ETF_SETTING_SLIDER(PAGE, NAME, Y, CVAR, DEF, MIN, MAX, SCALE, LABEL, DETAIL) \
 itemDef { \
@@ -516,6 +670,79 @@ itemDef { \
 	leaveFocus { setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
 }
 
+// Compact fixed-width slider for two-column settings forms: label above bar.
+#define ETF_SETTING_SLIDER_AT(PAGE, NAME, X, LABEL_Y, SLIDER_Y, W, ANCHOR, CVAR, DEF, MIN, MAX, SCALE, LABEL, DETAIL) \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	rect X LABEL_Y W 10 \
+	layout ANCHOR top \
+	visible MENU_TRUE \
+	decoration \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 0 \
+	textaligny 9 \
+	textscale .17 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .82 .86 .90 1 \
+} \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	name NAME \
+	rect X SLIDER_Y W 16 \
+	layout ANCHOR top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_SLIDER \
+	cvarFloat CVAR DEF MIN MAX \
+	scale SCALE \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .82 .86 .90 1 \
+	backcolor .055 .070 .090 .55 \
+	style WINDOW_STYLE_FILLED \
+	tooltip DETAIL \
+	noPulseOnFocus \
+	onFocus { setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseEnter { setitemcolor NAME backcolor .77 .23 .20 .24 ; } \
+	mouseExit { setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+	leaveFocus { setitemcolor NAME backcolor .055 .070 .090 .55 ; } \
+}
+
+// Compact fixed-width numeric field for two-column settings forms.
+#define ETF_SETTING_NUMERIC_AT(PAGE, NAME, X, Y, W, ANCHOR, CVAR, MAXCHARS, LABEL, DETAIL) \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	name NAME \
+	rect X Y W 20 \
+	layout ANCHOR top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_NUMERICFIELD \
+	maxchars MAXCHARS \
+	maxPaintChars MAXCHARS \
+	cvar CVAR \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 4 \
+	textaligny 14 \
+	textscale .20 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .93 .90 .84 1 \
+	backcolor .055 .070 .090 .55 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor .28 .34 .40 .65 \
+	tooltip DETAIL \
+	onFocus { setitemcolor NAME bordercolor .77 .23 .20 .80 ; } \
+	mouseEnter { setitemcolor NAME bordercolor .77 .23 .20 .80 ; } \
+	mouseExit { setitemcolor NAME bordercolor .28 .34 .40 .65 ; } \
+	leaveFocus { setitemcolor NAME bordercolor .28 .34 .40 .65 ; } \
+}
+
 // Binding subpage: full-width controls list plus status/clear row.
 #define ETF_BIND_PAGE(PAGE, BACK_NAME, LIST_NAME, CLEAR_NAME, TITLE, FEEDER, BINDMODE) \
 	ETF_PAGE_PANEL(PAGE) \
@@ -526,7 +753,7 @@ itemDef { \
 		cvarTest "ui_shell_page" \
 		showCvar { PAGE } \
 		name LIST_NAME \
-		rect 272 102 40 262 \
+		rect 272 102 40 276 \
 		layout stretch top \
 		visible MENU_TRUE \
 		type ITEM_TYPE_LISTBOX \
@@ -551,7 +778,7 @@ itemDef { \
 		group PAGE \
 		cvarTest "ui_shell_page" \
 		showCvar { PAGE } \
-		rect 272 372 40 12 \
+		rect 272 384 40 12 \
 		layout stretch top \
 		visible MENU_TRUE \
 		decoration \
@@ -563,7 +790,7 @@ itemDef { \
 		textalignx 0 \
 		textaligny 3 \
 	} \
-	ETF_SETUP_LINK(PAGE, CLEAR_NAME, 390, "CLEAR SELECTED BINDING", uiScript clearBinding)
+	ETF_SETUP_LINK(PAGE, CLEAR_NAME, 400, "CLEAR SELECTED BINDING", uiScript clearBinding)
 
 // Shared class page header: description, class config activation, save/load.
 #define ETF_CLASS_PAGE_HEADER(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
@@ -639,9 +866,9 @@ itemDef { \
 // Per-class discard override sliders shown below the shared class page header.
 #define ETF_CLASS_PAGE_OVERRIDES(PAGE, CELLS_NAME, CELLS_CVAR, SHELLS_NAME, SHELLS_CVAR, ROCKETS_NAME, ROCKETS_CVAR) \
 	ETF_SETTING_SECTION(PAGE, 266, "AMMO DISCARD OVERRIDES") \
-	ETF_SETTING_SLIDER(PAGE, CELLS_NAME, 284, CELLS_CVAR, -1, -1, 100, 1, "CELLS LIMIT", "Cells to discard for this class; -1 uses the global Fortress default") \
-	ETF_SETTING_SLIDER(PAGE, SHELLS_NAME, 312, SHELLS_CVAR, -1, -1, 100, 1, "SHELLS LIMIT", "Shells to discard for this class; -1 uses the global Fortress default") \
-	ETF_SETTING_SLIDER(PAGE, ROCKETS_NAME, 340, ROCKETS_CVAR, -1, -1, 100, 1, "ROCKETS LIMIT", "Rockets to discard for this class; -1 uses the global Fortress default") \
+	ETF_SETTING_SLIDER(PAGE, CELLS_NAME, 284, CELLS_CVAR, -1, -1, 100, 1, "CELLS LIMIT", "Cells to discard for this class; -1 uses the global ammo default") \
+	ETF_SETTING_SLIDER(PAGE, SHELLS_NAME, 312, SHELLS_CVAR, -1, -1, 100, 1, "SHELLS LIMIT", "Shells to discard for this class; -1 uses the global ammo default") \
+	ETF_SETTING_SLIDER(PAGE, ROCKETS_NAME, 340, ROCKETS_CVAR, -1, -1, 100, 1, "ROCKETS LIMIT", "Rockets to discard for this class; -1 uses the global ammo default") \
 	itemDef { \
 		group PAGE \
 		cvarTest "ui_shell_page" \
@@ -650,7 +877,7 @@ itemDef { \
 		layout stretch top \
 		visible MENU_TRUE \
 		decoration \
-		text "SET A LIMIT TO -1 TO USE THE GLOBAL FORTRESS DEFAULT" \
+		text "SET A LIMIT TO -1 TO USE THE GLOBAL AMMO DEFAULT" \
 		textalign ITEM_ALIGN_LEFT \
 		textalignx 2 \
 		textaligny 10 \
