@@ -75,7 +75,7 @@
 		IG_MODAL_TITLE("SETUP VIEW")
 		IG_MODAL_CLOSE(menu_viewoptions_close, close menu_viewoptions, "Close this screen")
 		IG_MODAL_CONTENT
-		IG_HUB_ROW(vhub_view_crosshair, -100, "CROSSHAIR & SNIPER DOT", "Size, colours, alpha, offsets, health display and sniper dot", "Crosshair and sniper dot options", openfromtab menu_view_crosshair)
+		IG_HUB_ROW(vhub_view_crosshair, -100, "CROSSHAIR & SNIPER DOT", "Size, colors, alpha, offsets, health display and sniper dot", "Crosshair and sniper dot options", openfromtab menu_view_crosshair)
 		IG_HUB_ROW(vhub_view_hud, -62, "HUD", "Readouts, icons, identifiers, markers and widgets", "HUD options", openfromtab menu_view_hud)
 		IG_HUB_ROW(vhub_view_chat, -24, "CHAT & KILL FEED", "Chat filters, obituaries and kill feed layout", "Chat and kill feed options", openfromtab menu_chatfeedoptions)
 		IG_HUB_ROW(vhub_view_camera, 14, "CAMERA, VIEWMODEL & MOTION", "Field of view, viewmodel, gun offsets and view bobbing", "Camera, viewmodel and motion options", openfromtab menu_cameraoptions)
@@ -122,10 +122,10 @@
 		IG_MODAL_CONTENT
 		IG_SECTION(crosshair_hdr, -146, -118, 268, "CROSSHAIR")
 		IG_MULTI_F(xhairsize, -146, -94, 268, "cg_crosshairSize", "CROSSHAIR SIZE", { "TINY" 24 "SMALL" 32 "MEDIUM" 48 "LARGE" 64 "HUGE" 96 }, "Set the size of the in-game crosshair")
-		IG_MULTI_S_TEST(xhairprimcolor, -146, -68, 268, "cg_crosshairColor", "PRIMARY COLOR", { "White"; "white"; "Yellow"; "yellow"; "Red"; "red"; "Green"; "green"; "Blue"; "blue"; "Magenta"; "magenta"; "Cyan"; "cyan"; "Orange"; "orange"; "Light Blue"; "0xa0c0ff"; "Medium Blue"; "mdblue"; "Light Red"; "0xffc0a0"; "Medium Red"; "mdred"; "Light Green"; "0xa0ffc0"; "Medium Green"; "mdgreen"; "Dark Green"; "dkgreen"; "Medium Cyan"; "mdcyan"; "Medium Yellow"; "mdyellow"; "Medium Orange"; "mdorange"; "Light Grey"; "ltgrey"; "Medium Grey"; "mdgrey"; "Dark Grey"; "dkgrey"; "Black"; "black" }, "Select the colour of the primary crosshair", "cg_crosshairHealth", "1")
-		IG_MULTI_S_TEST(xhairaltcolor, -146, -42, 268, "cg_crosshairColorAlt", "ALTERNATE COLOR", { "White"; "white"; "Yellow"; "yellow"; "Red"; "red"; "Green"; "green"; "Blue"; "blue"; "Magenta"; "magenta"; "Cyan"; "cyan"; "Orange"; "orange"; "Light Blue"; "0xa0c0ff"; "Medium Blue"; "mdblue"; "Light Red"; "0xffc0a0"; "Medium Red"; "mdred"; "Light Green"; "0xa0ffc0"; "Medium Green"; "mdgreen"; "Dark Green"; "dkgreen"; "Medium Cyan"; "mdcyan"; "Medium Yellow"; "mdyellow"; "Medium Orange"; "mdorange"; "Light Grey"; "ltgrey"; "Medium Grey"; "mdgrey"; "Dark Grey"; "dkgrey"; "Black"; "black" }, "Select the colour of the alternate crosshair", "cg_crosshairHealth", "1")
-		IG_CHECK(vopt_friendly_crosshair, -146, -14, 268, "cg_friendlyCrosshair", "FRIENDLY CROSSHAIR", "Change crosshair colour to indicate teammates")
-		IG_CHECK(vopt_show_health_in_crosshair, -146, 10, 268, "cg_crosshairHealth", "HEALTH IN CROSSHAIR", "Crosshair colour represents your health")
+		IG_MULTI_S_TEST(xhairprimcolor, -146, -68, 268, "cg_crosshairColor", "PRIMARY COLOR", { "White"; "white"; "Yellow"; "yellow"; "Red"; "red"; "Green"; "green"; "Blue"; "blue"; "Magenta"; "magenta"; "Cyan"; "cyan"; "Orange"; "orange"; "Light Blue"; "0xa0c0ff"; "Medium Blue"; "mdblue"; "Light Red"; "0xffc0a0"; "Medium Red"; "mdred"; "Light Green"; "0xa0ffc0"; "Medium Green"; "mdgreen"; "Dark Green"; "dkgreen"; "Medium Cyan"; "mdcyan"; "Medium Yellow"; "mdyellow"; "Medium Orange"; "mdorange"; "Light Gray"; "ltgrey"; "Medium Gray"; "mdgrey"; "Dark Gray"; "dkgrey"; "Black"; "black" }, "Select the color of the primary crosshair", "cg_crosshairHealth", "1")
+		IG_MULTI_S_TEST(xhairaltcolor, -146, -42, 268, "cg_crosshairColorAlt", "ALTERNATE COLOR", { "White"; "white"; "Yellow"; "yellow"; "Red"; "red"; "Green"; "green"; "Blue"; "blue"; "Magenta"; "magenta"; "Cyan"; "cyan"; "Orange"; "orange"; "Light Blue"; "0xa0c0ff"; "Medium Blue"; "mdblue"; "Light Red"; "0xffc0a0"; "Medium Red"; "mdred"; "Light Green"; "0xa0ffc0"; "Medium Green"; "mdgreen"; "Dark Green"; "dkgreen"; "Medium Cyan"; "mdcyan"; "Medium Yellow"; "mdyellow"; "Medium Orange"; "mdorange"; "Light Gray"; "ltgrey"; "Medium Gray"; "mdgrey"; "Dark Gray"; "dkgrey"; "Black"; "black" }, "Select the color of the alternate crosshair", "cg_crosshairHealth", "1")
+		IG_CHECK(vopt_friendly_crosshair, -146, -14, 268, "cg_friendlyCrosshair", "FRIENDLY CROSSHAIR", "Change crosshair color to indicate teammates")
+		IG_CHECK(vopt_show_health_in_crosshair, -146, 10, 268, "cg_crosshairHealth", "HEALTH IN CROSSHAIR", "Crosshair color represents your health")
 		itemDef {
 			name "xhairsample"
 			rect 238 -78 64 64
@@ -144,7 +144,7 @@
 			leaveFocus { setitemcolor xhairsample bordercolor .28 .34 .40 .65 ; }
 		}
 		IG_SECTION(crosshair_dot_hdr, 146, -24, 268, "SNIPER DOT")
-		IG_CHECK(crosshair_dotcolors, 146, 4, 268, "cg_sniperDotColors", "SNIPER DOT COLORS", "Colour sniper dots with team colours")
+		IG_CHECK(crosshair_dotcolors, 146, 4, 268, "cg_sniperDotColors", "SNIPER DOT COLORS", "Color sniper dots with team colors")
 		IG_CHECK(crosshair_dotprediction, 146, 28, 268, "cg_sniperHistoricalSight", "SNIPER DOT PREDICTION", "Use historical data for sniper dot prediction")
 		IG_SLIDER(crosshair_dotscale, 203, 56, 146, "cg_sniperDotScale", 0.3, 0.1, 0.7, 1, "SNIPER DOT SCALE", "Size of the sniper dot (0.1 to 0.7)")
 		IG_SLIDER_TEST(xhairprimalpha, -57, 102, 146, "cg_crosshairAlpha", 1, 0, 1, 1, "PRIMARY ALPHA", "Transparency level of the primary crosshair", "cg_crosshairHealth", "1")
@@ -188,7 +188,7 @@
 		IG_CHECK(hudopt_attacker, 146, 0, 268, "cg_drawAttacker", "IDENTIFY ATTACKER", "Displays your most recent attacker on the HUD")
 		IG_CHECK(hudopt_targets, -146, 24, 268, "cg_drawCrosshairNames", "IDENTIFY TARGETS", "Show the name of the person in your crosshairs")
 		IG_CHECK(hudopt_sentry, 146, 24, 268, "cg_showSentryCam", "SHOW SENTRY CAM", "Shows an engineer what their sentry sees")
-		IG_MULTI_S(hudopt_markers, -146, 50, 268, "cg_drawFriend", "TEAM MARKERS", { ETF_TEAM_MARKER_VALUES }, "Choose OFF, ON, TEAM or a fixed colour for teammate markers")
+		IG_MULTI_S(hudopt_markers, -146, 50, 268, "cg_drawFriend", "TEAM MARKERS", { ETF_TEAM_MARKER_VALUES }, "Choose OFF, ON, TEAM or a fixed color for teammate markers")
 		IG_CHECK(hudopt_scorepopups, 146, 50, 268, "cg_scorePlums", "SCORE POPUPS", "Show floating score numbers where you earn points")
 		IG_SLIDER(hudopt_markersize, -57, 78, 146, "cg_drawFriendSize", 6, 6, 24, 1, "TEAM MARKER SIZE", "Size of teammate markers (6 to 24)")
 		IG_SECTION(hud_widgets_hdr, -146, 100, 268, "WIDGETS")
@@ -361,9 +361,9 @@
 		IG_CHECK(fx_shotgun_puff, -146, 122, 268, "cg_shotgunPuff", "SHOTGUN PUFF", "Show smoke puffs when shotguns fire; disabled by Low Effects")
 		IG_CHECK(fx_dart_trail, 146, 122, 268, "cg_dartTrail", "DART TRAILS", "Show smoke trails behind dart gun projectiles; disabled by Low Effects")
 		IG_CHECK(fx_napalm_trail, -146, 146, 268, "cg_napalmTrail", "NAPALM TRAILS", "Show smoke trails behind napalm cannon projectiles; disabled by Low Effects")
-		IG_MULTI_S(fx_rocket_trail, 146, 146, 268, "cg_rocketTrail", "ROCKET TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Rocket trail color: Default, Off, Team or a fixed colour; disabled by Low Effects")
-		IG_MULTI_S(fx_grenade_trail, -146, 170, 268, "cg_grenadeTrail", "GRENADE TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Grenade trail color: Default, Off, Team or a fixed colour; disabled by Low Effects")
-		IG_MULTI_S(fx_pipe_trail, 146, 170, 268, "cg_pipeTrail", "PIPE TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Pipe bomb trail color: Default, Off, Team or a fixed colour; disabled by Low Effects")
+		IG_MULTI_S(fx_rocket_trail, 146, 146, 268, "cg_rocketTrail", "ROCKET TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Rocket trail color: Default, Off, Team or a fixed color; disabled by Low Effects")
+		IG_MULTI_S(fx_grenade_trail, -146, 170, 268, "cg_grenadeTrail", "GRENADE TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Grenade trail color: Default, Off, Team or a fixed color; disabled by Low Effects")
+		IG_MULTI_S(fx_pipe_trail, 146, 170, 268, "cg_pipeTrail", "PIPE TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Pipe bomb trail color: Default, Off, Team or a fixed color; disabled by Low Effects")
 		IG_CHECK(fx_blood, -146, 194, 268, "com_blood", "BLOOD & GORE", "Show blood effects, damage bleed overlay and gib deaths")
 		IG_CHECK_DISABLE(fx_gibs, 146, 194, 268, "cg_gibs", "EXTRA GIBS", "Requires Blood & Gore; adds extra body-part gibs on death", "com_blood", "0")
 	}
@@ -1074,7 +1074,7 @@
 		IG_SECTION(sys_buffers_hdr, 146, -118, 268, "BUFFERS & PRESENTATION")
 		IG_CHECK(sys_ui_r_swapinterval, 146, -94, 268, "ui_r_swapInterval", "V-SYNC", "Sync buffer swaps to the monitor refresh rate")
 		IG_CHECK(sys_ui_r_ignorehwgamma, 146, -70, 268, "ui_r_ignorehwgamma", "IGNORE HW GAMMA", "Do not use hardware gamma correction")
-		IG_MULTI_F(sys_ui_r_colorbits, 146, -46, 268, "ui_r_colorbits", "COLOR DEPTH", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Select the desired colour depth")
+		IG_MULTI_F(sys_ui_r_colorbits, 146, -46, 268, "ui_r_colorbits", "COLOR DEPTH", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Select the desired color depth")
 		IG_MULTI_F(sys_ui_r_depthbits, 146, -22, 268, "ui_r_depthbits", "Z-BUFFER DEPTH", { "DEFAULT" 0 "16 BIT" 16 "24 BIT" 24 }, "Select the desired Z-buffer depth")
 		IG_MULTI_F(sys_ui_r_stencilbits, 146, 2, 268, "ui_r_stencilbits", "STENCIL BUFFER", { "NONE" 0 "4 BIT" 4 "8 BIT" 8 }, "Stencil buffer size; requires a video restart. 8 bit is recommended")
 		IG_CHECK(sys_ui_r_dither, 146, 26, 268, "ui_r_dither", "DITHERING (VULKAN)", "Enable ordered dithering in Vulkan; requires framebuffer objects")
@@ -1106,7 +1106,7 @@
 		IG_SECTION(sys_buffers_hdr, 146, -118, 268, "BUFFERS & DISPLAY")
 		IG_CHECK(sys_ui_r_swapinterval, 146, -94, 268, "ui_r_swapInterval", "V-SYNC", "Sync buffer swaps to the monitor refresh rate")
 		IG_CHECK(sys_ui_r_ignorehwgamma, 146, -70, 268, "ui_r_ignorehwgamma", "IGNORE HW GAMMA", "Do not use hardware gamma correction")
-		IG_MULTI_F(sys_ui_r_colorbits, 146, -46, 268, "ui_r_colorbits", "COLOR DEPTH", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Select the desired colour depth")
+		IG_MULTI_F(sys_ui_r_colorbits, 146, -46, 268, "ui_r_colorbits", "COLOR DEPTH", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Select the desired color depth")
 		IG_MULTI_F(sys_ui_r_depthbits, 146, -22, 268, "ui_r_depthbits", "Z-BUFFER DEPTH", { "DEFAULT" 0 "16 BIT" 16 "24 BIT" 24 }, "Select the desired Z-buffer depth")
 		IG_MULTI_F(sys_ui_r_stencilbits, 146, 2, 268, "ui_r_stencilbits", "STENCIL BUFFER", { "NONE" 0 "4 BIT" 4 "8 BIT" 8 }, "Stencil buffer size; requires a video restart. 8 bit is recommended")
 		IG_SLIDER(sys_ui_r_customaspect, -57, 46, 146, "ui_r_customaspect", 1, 0.5, 2, 1, "CUSTOM ASPECT", "Custom screen aspect ratio when using CUSTOM resolution")
@@ -1167,7 +1167,7 @@
 		IG_CHECK(sys_ui_r_aniso, 146, -70, 268, "ui_r_ext_texture_filter_anisotropic", "ANISOTROPIC FILTERING", "Allow anisotropic texture filtering; requires a video restart")
 		IG_MULTI_F(sys_ui_r_anisolevel, 146, -46, 268, "ui_r_ext_max_anisotropy", "ANISOTROPY LEVEL", { "1X" 1 "2X" 2 "4X" 4 "8X" 8 "16X" 16 }, "Maximum anisotropic filtering level")
 #ifdef ETE
-		IG_CHECK(sys_ui_r_fbo, 146, -22, 268, "ui_r_fbo", "FRAMEBUFFER OBJECTS", "Enable framebuffer objects; required for bloom, HDR, greyscale, MSAA and supersampling")
+		IG_CHECK(sys_ui_r_fbo, 146, -22, 268, "ui_r_fbo", "FRAMEBUFFER OBJECTS", "Enable framebuffer objects; required for bloom, HDR, grayscale, MSAA and supersampling")
 		IG_MULTI_F(sys_ui_r_msaa, 146, 2, 268, "ui_r_ext_multisample", "ANTI-ALIASING (MSAA)", { "OFF" 0 "2X" 2 "4X" 4 "6X" 6 "8X" 8 "16X" 16 }, "Multisample anti-aliasing; requires framebuffer objects")
 		IG_CHECK(sys_ui_r_ssaa, 146, 26, 268, "ui_r_ext_supersample", "SUPERSAMPLING", "Super-sample anti-aliasing; requires framebuffer objects and a video restart")
 		IG_SECTION(sys_brightness_hdr, 146, 54, 268, "BRIGHTNESS")
@@ -1227,21 +1227,21 @@
 		IG_SLIDER(sys_dlight_scale, -57, -16, 146, "ui_r_dlightScale", 0.5, 0.1, 1, 1, "LIGHT RADIUS", "Scale dynamic light radius (0.1 to 1.0)")
 		IG_SLIDER(sys_dlight_intensity, -57, 8, 146, "ui_r_dlightIntensity", 1, 0.1, 1, 1, "LIGHT INTENSITY", "Adjust dynamic light brightness without changing radius (0.1 to 1.0)")
 		IG_SLIDER(sys_dlight_maxintensity, -57, 32, 146, "ui_r_dlightMaxIntensity", 1.25, 0, 8, 1, "MAX INTENSITY", "Clamp non-directed dynamic light intensity in per-pixel modes (0 to 8; 0 = unlimited)")
-		IG_SLIDER(sys_dlight_saturation, -57, 56, 146, "ui_r_dlightSaturation", 1, 0, 1, 1, "LIGHT SATURATION", "Desaturate dynamic light colours (0 to 1)")
+		IG_SLIDER(sys_dlight_saturation, -57, 56, 146, "ui_r_dlightSaturation", 1, 0, 1, 1, "LIGHT SATURATION", "Desaturate dynamic light colors (0 to 1)")
 		IG_SECTION(sys_post_hdr, 146, -118, 268, "POST-PROCESSING")
 		IG_CHECK(sys_ui_r_bloom, 146, -94, 268, "ui_r_bloom", "BLOOM", "Enable bloom post-processing; requires framebuffer objects")
 		IG_CHECK(sys_ui_r_hdr, 146, -70, 268, "ui_r_hdr", "HDR FRAMEBUFFER", "Use a high dynamic range framebuffer in OpenGL; requires framebuffer objects")
-		IG_CHECK(sys_ui_r_greyscale, 146, -46, 268, "ui_r_greyscale", "GREYSCALE", "Desaturate the rendered frame; requires framebuffer objects")
+		IG_CHECK(sys_ui_r_greyscale, 146, -46, 268, "ui_r_greyscale", "GRAYSCALE", "Desaturate the rendered frame; requires framebuffer objects")
 		IG_CHECK(sys_ui_r_drawsun, 146, -22, 268, "ui_r_drawSun", "DRAW SUN", "Draw the sun shader in skies")
 		IG_SLIDER(sys_bloom_threshold, 203, 2, 146, "ui_r_bloomThreshold", 0.6, 0, 1, 1, "BLOOM THRESHOLD", "Brightness threshold for bloom extraction (0 to 1); requires Bloom and framebuffer objects")
 		IG_SLIDER(sys_bloom_intensity, 203, 26, 146, "ui_r_bloomIntensity", 0.5, 0, 1, 1, "BLOOM INTENSITY", "Final bloom blend strength (0 to 1); requires Bloom and framebuffer objects")
-		IG_SLIDER(sys_bloom_saturation, 203, 50, 146, "ui_r_bloomSaturation", 1, 0, 1, 1, "BLOOM SATURATION", "Bloom colour saturation, 0 neutral glow to 1 source colour; requires Bloom and framebuffer objects")
+		IG_SLIDER(sys_bloom_saturation, 203, 50, 146, "ui_r_bloomSaturation", 1, 0, 1, 1, "BLOOM SATURATION", "Bloom color saturation, 0 neutral glow to 1 source color; requires Bloom and framebuffer objects")
 		itemDef {
 			name "sys_lighting_fbo_note"
 			rect 0 74 560 12
 			layout center middle
 			visible MENU_TRUE
-			text "BLOOM, HDR, GREYSCALE AND BLOOM TUNING REQUIRE FRAMEBUFFER OBJECTS"
+			text "BLOOM, HDR, GRAYSCALE AND BLOOM TUNING REQUIRE FRAMEBUFFER OBJECTS"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 9.47

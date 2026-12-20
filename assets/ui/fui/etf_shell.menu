@@ -420,18 +420,18 @@
 			forecolor .52 .57 .63 1
 		}
 
-		ETF_BROWSER_FILTER(page_play_browser, play_browser_maxping, 272, 186, 88, "ui_browserMaxPing", "LATENCY", { "ANY" 0 "< 50" 50 "< 100" 100 "< 150" 150 "< 200" 200 "< 300" 300 }, "Only show servers below the selected latency")
-		ETF_BROWSER_FILTER(page_play_browser, play_browser_password_filter, 366, 186, 96, "ui_browserShowPasswordProtected", "PASSWORD", { "ANY" 1 "NO" 0 "YES" 2 }, "Filter by password protection: Any, No, or Yes (required)")
-		ETF_BROWSER_FILTER(page_play_browser, play_browser_pure, 468, 186, 76, "ui_browserPureFilter", "PURE", { "ANY" 0 "PURE" 1 "UNPURE" 2 }, "Filter pure or unpure servers")
-		ETF_BAR_BUTTON(page_play_browser, play_browser_clearfilters, 550, 186, 50, 25, "CLEAR", "Clear search and reset all browser filters", uiScript ClearFilters)
-		ETF_BROWSER_FILTER(page_play_browser, play_browser_players, 272, 210, 148, "ui_browserPlayersFilter", "PLAYERS", { "ANY" 0 "NOT EMPTY" 1 "NOT FULL" 2 "HAS HUMANS" 3 }, "Filter servers by player count or humans")
-		ETF_BROWSER_FILTER(page_play_browser, play_browser_bots, 426, 210, 92, "ui_browserBotsFilter", "BOTS", { "ANY" 0 "HAS BOTS" 1 "NO BOTS" 2 }, "Filter servers with or without bots")
+		ETF_BROWSER_FILTER(page_play_browser, play_browser_maxping, 272, 186, 90, "ui_browserMaxPing", "LATENCY", { "ANY" 0 "< 50" 50 "< 100" 100 "< 150" 150 "< 200" 200 "< 300" 300 }, "Only show servers below the selected latency")
+		ETF_BROWSER_FILTER(page_play_browser, play_browser_password_filter, 368, 186, 86, "ui_browserShowPasswordProtected", "PASSWORD", { "ANY" 1 "NO" 0 "YES" 2 }, "Filter by password protection: Any, No, or Yes (required)")
+		ETF_BROWSER_FILTER(page_play_browser, play_browser_pure, 460, 186, 128, "ui_browserPureFilter", "FILE SECURITY", { "ANY" 0 "YES" 1 "NO" 2 }, "Filter by server file security: YES = pure (official files only), NO = unpure (custom files allowed)")
+		ETF_BAR_BUTTON(page_play_browser, play_browser_clearfilters, 594, 186, 46, 25, "CLEAR", "Clear search and reset all browser filters", uiScript ClearFilters)
+		ETF_BROWSER_FILTER(page_play_browser, play_browser_players, 272, 210, 160, "ui_browserPlayersFilter", "PLAYERS", { "ANY" 0 "NOT EMPTY" 1 "NOT FULL" 2 "WITH HUMANS" 3 }, "Filter servers by player count: Any, Not Empty, Not Full, or With Humans (excludes bot-only servers)")
+		ETF_BROWSER_FILTER(page_play_browser, play_browser_bots, 438, 210, 100, "ui_browserBotsFilter", "BOTS", { "ANY" 0 "YES" 1 "NO" 2 }, "Filter servers with or without bots")
 		itemDef {
 			group page_play_browser
 			cvarTest "ui_shell_page"
 			showCvar { page_play_browser }
 			name "play_browser_redirect"
-			rect 526 211 13 13
+			rect 554 211 13 13
 			layout left top
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -781,7 +781,7 @@
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
 			cvar "ui_addSpecifyFavorites"
-			text "ADD TO FAVOURITES"
+			text "ADD TO FAVORITES"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
 			textaligny 12
@@ -798,7 +798,7 @@
 			layout left top
 			visible MENU_TRUE
 			decoration
-			text "FAVOURITE NAME (OPTIONAL)"
+			text "FAVORITE NAME (OPTIONAL)"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
 			textaligny 11
@@ -914,6 +914,25 @@
 			border WINDOW_BORDER_FULL
 			bordercolor .28 .34 .40 .65
 			doubleclick { uiScript FoundPlayerJoinServer }
+		}
+
+		itemDef {
+			group page_play_find
+			cvarTest "ui_shell_page"
+			showCvar { page_play_find }
+			name "play_find_empty"
+			rect 272 206 40 116
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_TEXT
+			decoration
+			cvar "ui_findPlayerStatus"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 12
+			textaligny 18
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
 		}
 
 		ETF_PAGE_BUTTON(page_play_find, play_find_join, 334, "JOIN SELECTED", uiScript FoundPlayerJoinServer)
@@ -1565,7 +1584,7 @@
 		ETF_PAGE_PANEL(page_setup_view)
 		ETF_PAGE_HEADING(page_setup_view, "VIEW & HUD", "CROSSHAIR, HUD, CHAT, CAMERA, EFFECTS, INTERFACE AND HUD SELECTION")
 		ETF_PAGE_BACK(page_setup_view, setup_view_back, shellback)
-		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_crosshair, 110, "CROSSHAIR & SNIPER DOT", "Size, colours, alpha, offsets, health display and sniper dot", shellpush page_setup_view_crosshair setup_view_crosshair_preview)
+		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_crosshair, 110, "CROSSHAIR & SNIPER DOT", "Size, colors, alpha, offsets, health display and sniper dot", shellpush page_setup_view_crosshair setup_view_crosshair_preview)
 		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_hud, 152, "HUD", "Readouts, icons, identifiers, markers and widgets", shellpush page_setup_view_hud setup_view_hud_status)
 		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_chat, 194, "CHAT & KILL FEED", "Chat filters, obituaries and kill feed layout", shellpush page_setup_view_chat setup_view_chat_single)
 		ETF_SETUP_HUB_ROW(page_setup_view, setup_view_camera, 236, "CAMERA, VIEWMODEL & MOTION", "Field of view, viewmodel, gun offsets and view bobbing", shellpush page_setup_view_camera setup_view_cam_fov)
@@ -1575,7 +1594,7 @@
 
 		// Setup / View / Crosshair & Sniper Dot
 		ETF_PAGE_PANEL(page_setup_view_crosshair)
-		ETF_PAGE_HEADING(page_setup_view_crosshair, "CROSSHAIR & SNIPER DOT", "CROSSHAIR COLOURS, ALPHA, OFFSETS, HEALTH AND SNIPER DOT")
+		ETF_PAGE_HEADING(page_setup_view_crosshair, "CROSSHAIR & SNIPER DOT", "CROSSHAIR COLORS, ALPHA, OFFSETS, HEALTH AND SNIPER DOT")
 		ETF_PAGE_BACK(page_setup_view_crosshair, setup_crosshair_back, shellback)
 		itemDef {
 			group page_setup_view_crosshair
@@ -1664,8 +1683,8 @@
 			backcolor .055 .070 .090 .55
 			style WINDOW_STYLE_FILLED
 			noPulseOnFocus
-			cvarStrList { "White"; "white"; "Yellow"; "yellow"; "Red"; "red"; "Green"; "green"; "Blue"; "blue"; "Magenta"; "magenta"; "Cyan"; "cyan"; "Orange"; "orange"; "Light Blue"; "0xa0c0ff"; "Medium Blue"; "mdblue"; "Light Red"; "0xffc0a0"; "Medium Red"; "mdred"; "Light Green"; "0xa0ffc0"; "Medium Green"; "mdgreen"; "Dark Green"; "dkgreen"; "Medium Cyan"; "mdcyan"; "Medium Yellow"; "mdyellow"; "Medium Orange"; "mdorange"; "Light Grey"; "ltgrey"; "Medium Grey"; "mdgrey"; "Dark Grey"; "dkgrey"; "Black"; "black" }
-			tooltip "Select the colour of the primary crosshair"
+			cvarStrList { "White"; "white"; "Yellow"; "yellow"; "Red"; "red"; "Green"; "green"; "Blue"; "blue"; "Magenta"; "magenta"; "Cyan"; "cyan"; "Orange"; "orange"; "Light Blue"; "0xa0c0ff"; "Medium Blue"; "mdblue"; "Light Red"; "0xffc0a0"; "Medium Red"; "mdred"; "Light Green"; "0xa0ffc0"; "Medium Green"; "mdgreen"; "Dark Green"; "dkgreen"; "Medium Cyan"; "mdcyan"; "Medium Yellow"; "mdyellow"; "Medium Orange"; "mdorange"; "Light Gray"; "ltgrey"; "Medium Gray"; "mdgrey"; "Dark Gray"; "dkgrey"; "Black"; "black" }
+			tooltip "Select the color of the primary crosshair"
 			onFocus { setitemcolor setup_view_crosshair_color forecolor .93 .90 .84 1 ; setitemcolor setup_view_crosshair_color backcolor .77 .23 .20 .24 ; }
 			mouseEnter { setitemcolor setup_view_crosshair_color forecolor .93 .90 .84 1 ; setitemcolor setup_view_crosshair_color backcolor .77 .23 .20 .24 ; }
 			mouseExit { setitemcolor setup_view_crosshair_color forecolor .82 .86 .90 1 ; setitemcolor setup_view_crosshair_color backcolor .055 .070 .090 .55 ; }
@@ -1693,8 +1712,8 @@
 			backcolor .055 .070 .090 .55
 			style WINDOW_STYLE_FILLED
 			noPulseOnFocus
-			cvarStrList { "White"; "white"; "Yellow"; "yellow"; "Red"; "red"; "Green"; "green"; "Blue"; "blue"; "Magenta"; "magenta"; "Cyan"; "cyan"; "Orange"; "orange"; "Light Blue"; "0xa0c0ff"; "Medium Blue"; "mdblue"; "Light Red"; "0xffc0a0"; "Medium Red"; "mdred"; "Light Green"; "0xa0ffc0"; "Medium Green"; "mdgreen"; "Dark Green"; "dkgreen"; "Medium Cyan"; "mdcyan"; "Medium Yellow"; "mdyellow"; "Medium Orange"; "mdorange"; "Light Grey"; "ltgrey"; "Medium Grey"; "mdgrey"; "Dark Grey"; "dkgrey"; "Black"; "black" }
-			tooltip "Select the colour of the alternate crosshair"
+			cvarStrList { "White"; "white"; "Yellow"; "yellow"; "Red"; "red"; "Green"; "green"; "Blue"; "blue"; "Magenta"; "magenta"; "Cyan"; "cyan"; "Orange"; "orange"; "Light Blue"; "0xa0c0ff"; "Medium Blue"; "mdblue"; "Light Red"; "0xffc0a0"; "Medium Red"; "mdred"; "Light Green"; "0xa0ffc0"; "Medium Green"; "mdgreen"; "Dark Green"; "dkgreen"; "Medium Cyan"; "mdcyan"; "Medium Yellow"; "mdyellow"; "Medium Orange"; "mdorange"; "Light Gray"; "ltgrey"; "Medium Gray"; "mdgrey"; "Dark Gray"; "dkgrey"; "Black"; "black" }
+			tooltip "Select the color of the alternate crosshair"
 			onFocus { setitemcolor setup_view_crosshair_altcolor forecolor .93 .90 .84 1 ; setitemcolor setup_view_crosshair_altcolor backcolor .77 .23 .20 .24 ; }
 			mouseEnter { setitemcolor setup_view_crosshair_altcolor forecolor .93 .90 .84 1 ; setitemcolor setup_view_crosshair_altcolor backcolor .77 .23 .20 .24 ; }
 			mouseExit { setitemcolor setup_view_crosshair_altcolor forecolor .82 .86 .90 1 ; setitemcolor setup_view_crosshair_altcolor backcolor .055 .070 .090 .55 ; }
@@ -1780,12 +1799,12 @@
 			mouseExit { setitemcolor setup_view_crosshair_altalpha backcolor .055 .070 .090 .55 ; }
 			leaveFocus { setitemcolor setup_view_crosshair_altalpha backcolor .055 .070 .090 .55 ; }
 		}
-		ETF_SETTING_CHECKBOX_AT(page_setup_view_crosshair, setup_view_crosshair_friendly, 272, 290, 150, left, "cg_friendlyCrosshair", "FRIENDLY CROSSHAIR", "Change crosshair colour to indicate teammates")
-		ETF_SETTING_CHECKBOX_AT(page_setup_view_crosshair, setup_view_crosshair_health, 44, 290, 150, right, "cg_crosshairHealth", "HEALTH IN CROSSHAIR", "Crosshair colour represents your health")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_crosshair, setup_view_crosshair_friendly, 272, 290, 150, left, "cg_friendlyCrosshair", "FRIENDLY CROSSHAIR", "Change crosshair color to indicate teammates")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_crosshair, setup_view_crosshair_health, 44, 290, 150, right, "cg_crosshairHealth", "HEALTH IN CROSSHAIR", "Crosshair color represents your health")
 		ETF_SETTING_SLIDER(page_setup_view_crosshair, setup_view_crosshair_x, 316, "cg_crosshairX", 0, -160, 160, 1, "HORIZONTAL OFFSET", "Move the crosshair left or right in screen units")
 		ETF_SETTING_SLIDER(page_setup_view_crosshair, setup_view_crosshair_y, 340, "cg_crosshairY", 0, -120, 120, 1, "VERTICAL OFFSET", "Move the crosshair up or down in screen units")
 		ETF_SETTING_SECTION(page_setup_view_crosshair, 366, "SNIPER DOT")
-		ETF_SETTING_CHECKBOX_AT(page_setup_view_crosshair, setup_view_crosshair_dotcolor, 272, 382, 150, left, "cg_sniperDotColors", "SNIPER DOT COLORS", "Colour sniper dots with team colours")
+		ETF_SETTING_CHECKBOX_AT(page_setup_view_crosshair, setup_view_crosshair_dotcolor, 272, 382, 150, left, "cg_sniperDotColors", "SNIPER DOT COLORS", "Color sniper dots with team colors")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_crosshair, setup_view_crosshair_dotpredict, 44, 382, 150, right, "cg_sniperHistoricalSight", "SNIPER DOT PREDICTION", "Use historical data for sniper dot prediction")
 		ETF_SETTING_SLIDER(page_setup_view_crosshair, setup_view_crosshair_dotscale, 406, "cg_sniperDotScale", .3, .1, .7, 1, "SNIPER DOT SCALE", "Size of the sniper dot (0.1 to 0.7)")
 
@@ -1805,7 +1824,7 @@
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_hud, setup_view_hud_attacker, 44, 210, 150, right, "cg_drawAttacker", "IDENTIFY ATTACKER", "Displays your most recent attacker on the HUD")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_hud, setup_view_hud_targets, 272, 234, 150, left, "cg_drawCrosshairNames", "IDENTIFY TARGETS", "Show the name of the person in your crosshairs")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_hud, setup_view_hud_sentry, 44, 234, 150, right, "cg_showSentryCam", "SHOW SENTRY CAM", "Shows an engineer what their sentry sees")
-		ETF_SETTING_MULTI_STR_AT(page_setup_view_hud, setup_view_hud_markers, 272, 258, 150, left, "cg_drawFriend", "TEAM MARKERS", { ETF_TEAM_MARKER_VALUES }, "Choose OFF, ON, TEAM or a fixed colour for teammate markers")
+		ETF_SETTING_MULTI_STR_AT(page_setup_view_hud, setup_view_hud_markers, 272, 258, 150, left, "cg_drawFriend", "TEAM MARKERS", { ETF_TEAM_MARKER_VALUES }, "Choose OFF, ON, TEAM or a fixed color for teammate markers")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_hud, setup_view_hud_scorepopups, 44, 258, 150, right, "cg_scorePlums", "SCORE POPUPS", "Show floating score numbers where you earn points")
 		ETF_SETTING_SLIDER(page_setup_view_hud, setup_view_hud_markersize, 284, "cg_drawFriendSize", 6, 6, 24, 1, "TEAM MARKER SIZE", "Size of teammate markers (6 to 24)")
 		ETF_SETTING_SECTION(page_setup_view_hud, 314, "WIDGETS")
@@ -1892,9 +1911,9 @@
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_shotgunpuff, 272, 280, 150, left, "cg_shotgunPuff", "SHOTGUN PUFF", "Show smoke puffs when shotguns fire; disabled by Low Effects")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_darttrail, 44, 280, 150, right, "cg_dartTrail", "DART TRAILS", "Show smoke trails behind dart gun projectiles; disabled by Low Effects")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_napalmtrail, 272, 304, 150, left, "cg_napalmTrail", "NAPALM TRAILS", "Show smoke trails behind napalm cannon projectiles; disabled by Low Effects")
-		ETF_SETTING_MULTI_STR(page_setup_view_effects, setup_view_fx_rockettrail, 328, "cg_rocketTrail", "ROCKET TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Rocket trail color: Default, Off, Team or a fixed colour; disabled by Low Effects")
-		ETF_SETTING_MULTI_STR(page_setup_view_effects, setup_view_fx_grenadetrail, 352, "cg_grenadeTrail", "GRENADE TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Grenade trail color: Default, Off, Team or a fixed colour; disabled by Low Effects")
-		ETF_SETTING_MULTI_STR(page_setup_view_effects, setup_view_fx_pipetrail, 376, "cg_pipeTrail", "PIPE TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Pipe bomb trail color: Default, Off, Team or a fixed colour; disabled by Low Effects")
+		ETF_SETTING_MULTI_STR(page_setup_view_effects, setup_view_fx_rockettrail, 328, "cg_rocketTrail", "ROCKET TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Rocket trail color: Default, Off, Team or a fixed color; disabled by Low Effects")
+		ETF_SETTING_MULTI_STR(page_setup_view_effects, setup_view_fx_grenadetrail, 352, "cg_grenadeTrail", "GRENADE TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Grenade trail color: Default, Off, Team or a fixed color; disabled by Low Effects")
+		ETF_SETTING_MULTI_STR(page_setup_view_effects, setup_view_fx_pipetrail, 376, "cg_pipeTrail", "PIPE TRAIL", { ETF_TRAIL_COLOR_VALUES }, "Pipe bomb trail color: Default, Off, Team or a fixed color; disabled by Low Effects")
 		ETF_SETTING_CHECKBOX_AT(page_setup_view_effects, setup_view_fx_blood, 272, 402, 150, left, "com_blood", "BLOOD & GORE", "Show blood effects, damage bleed overlay and gib deaths")
 		ETF_SETTING_CHECKBOX_AT_DISABLE(page_setup_view_effects, setup_view_fx_gibs, 44, 402, 150, right, "cg_gibs", "EXTRA GIBS", "Requires Blood & Gore; adds extra body-part gibs on death", "com_blood", "0")
 
@@ -2258,7 +2277,7 @@
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_display, setup_sys_vsync, 272, 234, 150, left, "ui_r_swapInterval", "V-SYNC", "Sync buffer swaps to the monitor refresh rate")
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_display, setup_sys_ignoregamma, 44, 234, 150, right, "ui_r_ignorehwgamma", "IGNORE HW GAMMA", "Do not use hardware gamma correction")
 		ETF_SETTING_SECTION(page_setup_system_display, 260, "BUFFERS & PRESENTATION")
-		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_colorbits, 272, 276, 150, left, "ui_r_colorbits", "COLOR DEPTH", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Select the desired colour depth")
+		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_colorbits, 272, 276, 150, left, "ui_r_colorbits", "COLOR DEPTH", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Select the desired color depth")
 		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_depthbits, 44, 276, 150, right, "ui_r_depthbits", "Z-BUFFER DEPTH", { "DEFAULT" 0 "16 BIT" 16 "24 BIT" 24 }, "Select the desired Z-buffer depth")
 		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_stencilbits, 272, 300, 150, left, "ui_r_stencilbits", "STENCIL BUFFER", { "NONE" 0 "4 BIT" 4 "8 BIT" 8 }, "Stencil buffer size; requires a video restart. 8 bit is recommended")
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_display, setup_ete_dither, 44, 300, 150, right, "ui_r_dither", "DITHERING (VULKAN)", "Enable ordered dithering in Vulkan; requires framebuffer objects")
@@ -2278,7 +2297,7 @@
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_display, setup_sys_vsync, 272, 184, 150, left, "ui_r_swapInterval", "V-SYNC", "Sync buffer swaps to the monitor refresh rate")
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_display, setup_sys_ignoregamma, 44, 184, 150, right, "ui_r_ignorehwgamma", "IGNORE HW GAMMA", "Do not use hardware gamma correction")
 		ETF_SETTING_SECTION(page_setup_system_display, 210, "BUFFERS & PRESENTATION")
-		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_colorbits, 272, 226, 150, left, "ui_r_colorbits", "COLOR DEPTH", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Select the desired colour depth")
+		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_colorbits, 272, 226, 150, left, "ui_r_colorbits", "COLOR DEPTH", { "DEFAULT" 0 "16 BIT" 16 "32 BIT" 32 }, "Select the desired color depth")
 		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_depthbits, 44, 226, 150, right, "ui_r_depthbits", "Z-BUFFER DEPTH", { "DEFAULT" 0 "16 BIT" 16 "24 BIT" 24 }, "Select the desired Z-buffer depth")
 		ETF_SETTING_MULTI_AT(page_setup_system_display, setup_sys_stencilbits, 272, 250, 150, left, "ui_r_stencilbits", "STENCIL BUFFER", { "NONE" 0 "4 BIT" 4 "8 BIT" 8 }, "Stencil buffer size; requires a video restart. 8 bit is recommended")
 		ETF_SETTING_SLIDER_AT(page_setup_system_display, setup_sys_brightness, 272, 280, 290, 150, left, "ui_r_gamma", 1.3, 0.5, 3, 1, "BRIGHTNESS", "Set the brightness level of the game graphics")
@@ -2323,7 +2342,7 @@
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_textures, setup_sys_aniso, 44, 266, 150, right, "ui_r_ext_texture_filter_anisotropic", "ANISOTROPIC FILTERING", "Allow anisotropic texture filtering; requires a video restart")
 		ETF_SETTING_MULTI_AT(page_setup_system_textures, setup_sys_anisolevel, 272, 290, 150, left, "ui_r_ext_max_anisotropy", "ANISOTROPY LEVEL", { "1X" 1 "2X" 2 "4X" 4 "8X" 8 "16X" 16 }, "Maximum anisotropic filtering level")
 #ifdef ETE
-		ETF_SETTING_CHECKBOX_AT(page_setup_system_textures, setup_ete_fbo, 44, 290, 150, right, "ui_r_fbo", "FRAMEBUFFER OBJECTS", "Enable framebuffer objects; required for bloom, HDR, greyscale, MSAA and supersampling")
+		ETF_SETTING_CHECKBOX_AT(page_setup_system_textures, setup_ete_fbo, 44, 290, 150, right, "ui_r_fbo", "FRAMEBUFFER OBJECTS", "Enable framebuffer objects; required for bloom, HDR, grayscale, MSAA and supersampling")
 		ETF_SETTING_MULTI_AT(page_setup_system_textures, setup_ete_msaa, 272, 314, 150, left, "ui_r_ext_multisample", "ANTI-ALIASING", { "OFF" 0 "2X" 2 "4X" 4 "6X" 6 "8X" 8 "16X" 16 }, "Multisample anti-aliasing (MSAA); requires framebuffer objects")
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_textures, setup_ete_ssaa, 44, 314, 150, right, "ui_r_ext_supersample", "SUPERSAMPLING", "Super-sample anti-aliasing (SSAA); requires framebuffer objects and a video restart")
 		ETF_SETUP_LINK(page_setup_system_textures, setup_sys_textures_apply, 342, "APPLY & RESTART VIDEO", uiScript ETFapplySystemSettings ; exec vid_restart)
@@ -2378,15 +2397,15 @@
 		ETF_SETTING_SLIDER_AT(page_setup_system_lighting, setup_sys_dlight_scale, 272, 180, 190, 150, left, "ui_r_dlightScale", 0.5, 0.1, 1, 1, "LIGHT RADIUS", "Scale dynamic light radius (0.1 to 1.0)")
 		ETF_SETTING_SLIDER_AT(page_setup_system_lighting, setup_sys_dlight_intensity, 44, 180, 190, 150, right, "ui_r_dlightIntensity", 1, 0.1, 1, 1, "LIGHT INTENSITY", "Adjust dynamic light brightness without changing radius (0.1 to 1.0)")
 		ETF_SETTING_SLIDER_AT(page_setup_system_lighting, setup_sys_dlight_maxintensity, 272, 212, 222, 150, left, "ui_r_dlightMaxIntensity", 1.25, 0, 8, 1, "MAX INTENSITY", "Clamp non-directed dynamic light intensity in per-pixel modes (0 to 8; 0 = unlimited)")
-		ETF_SETTING_SLIDER_AT(page_setup_system_lighting, setup_sys_dlight_saturation, 44, 212, 222, 150, right, "ui_r_dlightSaturation", 1, 0, 1, 1, "LIGHT SATURATION", "Desaturate dynamic light colours (0 to 1)")
+		ETF_SETTING_SLIDER_AT(page_setup_system_lighting, setup_sys_dlight_saturation, 44, 212, 222, 150, right, "ui_r_dlightSaturation", 1, 0, 1, 1, "LIGHT SATURATION", "Desaturate dynamic light colors (0 to 1)")
 		ETF_SETTING_SECTION(page_setup_system_lighting, 246, "POST-PROCESSING")
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_lighting, setup_sys_bloom, 272, 264, 150, left, "ui_r_bloom", "BLOOM", "Enable bloom post-processing; requires framebuffer objects")
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_lighting, setup_sys_hdr, 44, 264, 150, right, "ui_r_hdr", "HDR FRAMEBUFFER", "Use a high dynamic range framebuffer in OpenGL; requires framebuffer objects")
-		ETF_SETTING_CHECKBOX_AT(page_setup_system_lighting, setup_sys_greyscale, 272, 288, 150, left, "ui_r_greyscale", "GREYSCALE", "Desaturate the rendered frame; requires framebuffer objects")
+		ETF_SETTING_CHECKBOX_AT(page_setup_system_lighting, setup_sys_greyscale, 272, 288, 150, left, "ui_r_greyscale", "GRAYSCALE", "Desaturate the rendered frame; requires framebuffer objects")
 		ETF_SETTING_CHECKBOX_AT(page_setup_system_lighting, setup_sys_drawsun, 44, 288, 150, right, "ui_r_drawSun", "DRAW SUN", "Draw the sun shader in skies")
 		ETF_SETTING_SLIDER_AT(page_setup_system_lighting, setup_sys_bloom_threshold, 272, 312, 322, 150, left, "ui_r_bloomThreshold", 0.6, 0, 1, 1, "BLOOM THRESHOLD", "Brightness threshold for bloom extraction (0 to 1); requires Bloom and framebuffer objects")
 		ETF_SETTING_SLIDER_AT(page_setup_system_lighting, setup_sys_bloom_intensity, 44, 312, 322, 150, right, "ui_r_bloomIntensity", 0.5, 0, 1, 1, "BLOOM INTENSITY", "Final bloom blend strength (0 to 1); requires Bloom and framebuffer objects")
-		ETF_SETTING_SLIDER_AT(page_setup_system_lighting, setup_sys_bloom_saturation, 272, 344, 354, 150, left, "ui_r_bloomSaturation", 1, 0, 1, 1, "BLOOM SATURATION", "Bloom colour saturation, 0 neutral glow to 1 source colour; requires Bloom and framebuffer objects")
+		ETF_SETTING_SLIDER_AT(page_setup_system_lighting, setup_sys_bloom_saturation, 272, 344, 354, 150, left, "ui_r_bloomSaturation", 1, 0, 1, 1, "BLOOM SATURATION", "Bloom color saturation, 0 neutral glow to 1 source color; requires Bloom and framebuffer objects")
 		ETF_SETUP_LINK(page_setup_system_lighting, setup_sys_lighting_apply, 376, "APPLY & RESTART VIDEO", uiScript ETFapplySystemSettings ; exec vid_restart)
 		ETF_SETUP_LINK(page_setup_system_lighting, setup_sys_lighting_revert, 402, "REVERT CHANGES", uiScript ETFreadSystemSettings)
 #else
@@ -2950,6 +2969,24 @@
 			bordercolor .20 .26 .32 .55
 			doubleclick { uiScript playMovie }
 		}
+		itemDef {
+			group page_extras_movies
+			cvarTest "ui_shell_page"
+			showCvar { page_extras_movies }
+			name "extras_movies_empty"
+			rect 272 104 40 270
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_TEXT
+			decoration
+			cvar "ui_moviesStatus"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 12
+			textaligny 18
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+		}
 		ETF_SETUP_LINK(page_extras_movies, extras_movies_play, 388, "PLAY MOVIE", uiScript playMovie)
 
 		// Extras / Demos
@@ -2978,6 +3015,24 @@
 			border WINDOW_BORDER_FULL
 			bordercolor .20 .26 .32 .55
 			doubleclick { uiScript RunDemo }
+		}
+		itemDef {
+			group page_extras_demos
+			cvarTest "ui_shell_page"
+			showCvar { page_extras_demos }
+			name "extras_demos_empty"
+			rect 272 104 40 270
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_TEXT
+			decoration
+			cvar "ui_demosStatus"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 12
+			textaligny 18
+			textscale .20
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
 		}
 		ETF_SETUP_LINK(page_extras_demos, extras_demos_play, 388, "RUN DEMO", uiScript RunDemo)
 
@@ -3237,7 +3292,7 @@
 			layout left top
 			visible MENU_TRUE
 			decoration
-			text "ARMOUR"
+			text "ARMOR"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
 			textaligny 9

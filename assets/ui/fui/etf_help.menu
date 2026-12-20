@@ -479,7 +479,7 @@
 			rect -250 134 60 12
 			layout center middle
 			visible MENU_TRUE
-			text "ARMOUR"
+			text "ARMOR"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
 			textaligny 9.47
