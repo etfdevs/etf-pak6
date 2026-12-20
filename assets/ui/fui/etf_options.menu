@@ -426,7 +426,7 @@
 		smallFont "fonts/veramobd" 20
 		bigFont "fonts/veramobd" 32
 
-		onOpen { uiScript setConfigReadMode CONFIG_READ_NORMAL ; uiScript ExecConfig ; uiScript readBindings ; setfocus chub_controls_mouse }
+		onOpen { uiScript setConfigReadMode CONFIG_READ_NORMAL ; uiScript readBindings ; setfocus chub_controls_mouse }
 		onESC { close menu_controls }
 		onClose { conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
 
@@ -529,12 +529,13 @@
 		onOpen { uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_MOVE ; setfocus movebindingFeeder }
 		onESC { close menu_bind_move }
 		onKey 127 { uiScript clearBinding }
-		onClose { uiScript applyBindings ; uiScript saveBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+		onClose { uiScript applyBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
 
 		IG_MODAL_DIM
 		IG_MODAL_PANEL
 		IG_MODAL_TITLE("MOVEMENT BINDINGS")
 		IG_MODAL_NAV(menu_bind_move_back, 200, 52, 26, "BACK", "Back to Controls options", openfromtab menu_controls)
+		IG_MODAL_NAV(menu_bind_move_reset, 122, 92, 46, "RESET DEFAULTS", "Reset movement bindings to defaults", uiScript resetBindings)
 		IG_MODAL_CLOSE(menu_bind_move_close, close menu_bind_move, "Close this screen")
 		IG_MODAL_CONTENT
 		itemDef {
@@ -609,12 +610,13 @@
 		onOpen { uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_SHOOT ; setfocus shootbindingFeeder }
 		onESC { close menu_bind_combat }
 		onKey 127 { uiScript clearBinding }
-		onClose { uiScript applyBindings ; uiScript saveBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+		onClose { uiScript applyBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
 
 		IG_MODAL_DIM
 		IG_MODAL_PANEL
 		IG_MODAL_TITLE("COMBAT BINDINGS")
 		IG_MODAL_NAV(menu_bind_combat_back, 200, 52, 26, "BACK", "Back to Controls options", openfromtab menu_controls)
+		IG_MODAL_NAV(menu_bind_combat_reset, 122, 92, 46, "RESET DEFAULTS", "Reset combat bindings to defaults", uiScript resetBindings)
 		IG_MODAL_CLOSE(menu_bind_combat_close, close menu_bind_combat, "Close this screen")
 		IG_MODAL_CONTENT
 		itemDef {
@@ -689,12 +691,13 @@
 		onOpen { uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_CLASS ; setfocus classbindingFeeder }
 		onESC { close menu_bind_class }
 		onKey 127 { uiScript clearBinding }
-		onClose { uiScript applyBindings ; uiScript saveBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+		onClose { uiScript applyBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
 
 		IG_MODAL_DIM
 		IG_MODAL_PANEL
 		IG_MODAL_TITLE("CLASS ABILITY BINDINGS")
 		IG_MODAL_NAV(menu_bind_class_back, 200, 52, 26, "BACK", "Back to Controls options", openfromtab menu_controls)
+		IG_MODAL_NAV(menu_bind_class_reset, 122, 92, 46, "RESET DEFAULTS", "Reset class ability bindings to defaults", uiScript resetBindings)
 		IG_MODAL_CLOSE(menu_bind_class_close, close menu_bind_class, "Close this screen")
 		IG_MODAL_CONTENT
 		itemDef {
@@ -769,12 +772,13 @@
 		onOpen { uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_GESTURES ; setfocus gesturebindingFeeder }
 		onESC { close menu_bind_gestures }
 		onKey 127 { uiScript clearBinding }
-		onClose { uiScript applyBindings ; uiScript saveBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+		onClose { uiScript applyBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
 
 		IG_MODAL_DIM
 		IG_MODAL_PANEL
 		IG_MODAL_TITLE("GESTURE BINDINGS")
 		IG_MODAL_NAV(menu_bind_gestures_back, 200, 52, 26, "BACK", "Back to Controls options", openfromtab menu_controls)
+		IG_MODAL_NAV(menu_bind_gestures_reset, 122, 92, 46, "RESET DEFAULTS", "Reset gesture bindings to defaults", uiScript resetBindings)
 		IG_MODAL_CLOSE(menu_bind_gestures_close, close menu_bind_gestures, "Close this screen")
 		IG_MODAL_CONTENT
 		itemDef {
@@ -849,12 +853,13 @@
 		onOpen { uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_COMS ; setfocus comsbindingFeeder }
 		onESC { close menu_bind_comms }
 		onKey 127 { uiScript clearBinding }
-		onClose { uiScript applyBindings ; uiScript saveBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+		onClose { uiScript applyBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
 
 		IG_MODAL_DIM
 		IG_MODAL_PANEL
 		IG_MODAL_TITLE("COMMUNICATIONS BINDINGS")
 		IG_MODAL_NAV(menu_bind_comms_back, 200, 52, 26, "BACK", "Back to Controls options", openfromtab menu_controls)
+		IG_MODAL_NAV(menu_bind_comms_reset, 122, 92, 46, "RESET DEFAULTS", "Reset communication bindings to defaults", uiScript resetBindings)
 		IG_MODAL_CLOSE(menu_bind_comms_close, close menu_bind_comms, "Close this screen")
 		IG_MODAL_CONTENT
 		itemDef {
@@ -929,12 +934,13 @@
 		onOpen { uiScript readBindings ; uiScript setBindingFeederMode BINDING_TABLE_MISC ; setfocus miscbindingFeeder }
 		onESC { close menu_bind_utility }
 		onKey 127 { uiScript clearBinding }
-		onClose { uiScript applyBindings ; uiScript saveBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
+		onClose { uiScript applyBindings ; conditionalScript isconnected 2 ( "setmenufocus menubar" ) ( "setmenufocus ingame" ) }
 
 		IG_MODAL_DIM
 		IG_MODAL_PANEL
 		IG_MODAL_TITLE("INTERFACE & UTILITY BINDINGS")
 		IG_MODAL_NAV(menu_bind_utility_back, 200, 52, 26, "BACK", "Back to Controls options", openfromtab menu_controls)
+		IG_MODAL_NAV(menu_bind_utility_reset, 122, 92, 46, "RESET DEFAULTS", "Reset interface and utility bindings to defaults", uiScript resetBindings)
 		IG_MODAL_CLOSE(menu_bind_utility_close, close menu_bind_utility, "Close this screen")
 		IG_MODAL_CONTENT
 		itemDef {

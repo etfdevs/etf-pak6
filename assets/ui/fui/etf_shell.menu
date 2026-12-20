@@ -1100,7 +1100,7 @@
 			type ITEM_TYPE_EDITFIELD
 			maxchars 63
 			maxPaintChars 63
-			cvar "hostname"
+			cvar "sv_hostname"
 			text "SERVER NAME"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 6
@@ -2115,7 +2115,7 @@
 			layout stretch top
 			visible MENU_TRUE
 			decoration
-			text "BACK APPLIES AND SAVES KEY BINDINGS"
+			text "BACK APPLIES KEY BINDINGS"
 			textalign ITEM_ALIGN_LEFT
 			textalignx 2
 			textaligny 10
@@ -2149,12 +2149,12 @@
 		}
 
 		// Setup / Controls / Bindings
-		ETF_BIND_PAGE(page_setup_controls_move, setup_bind_move_back, setup_bind_move_list, setup_bind_move_clear, "MOVEMENT BINDINGS", FEEDER_BIND_MOVE, BINDING_TABLE_MOVE)
-		ETF_BIND_PAGE(page_setup_controls_shoot, setup_bind_shoot_back, setup_bind_shoot_list, setup_bind_shoot_clear, "COMBAT BINDINGS", FEEDER_BIND_SHOOT, BINDING_TABLE_SHOOT)
-		ETF_BIND_PAGE(page_setup_controls_class, setup_bind_class_back, setup_bind_class_list, setup_bind_class_clear, "CLASS ABILITY BINDINGS", FEEDER_BIND_CLASS, BINDING_TABLE_CLASS)
-		ETF_BIND_PAGE(page_setup_controls_gestures, setup_bind_gestures_back, setup_bind_gestures_list, setup_bind_gestures_clear, "GESTURE BINDINGS", FEEDER_BIND_GESTURES, BINDING_TABLE_GESTURES)
-		ETF_BIND_PAGE(page_setup_controls_coms, setup_bind_coms_back, setup_bind_coms_list, setup_bind_coms_clear, "COMMUNICATIONS BINDINGS", FEEDER_BIND_COMS, BINDING_TABLE_COMS)
-		ETF_BIND_PAGE(page_setup_controls_misc, setup_bind_misc_back, setup_bind_misc_list, setup_bind_misc_clear, "INTERFACE & UTILITY BINDINGS", FEEDER_BIND_MISC, BINDING_TABLE_MISC)
+		ETF_BIND_PAGE(page_setup_controls_move, setup_bind_move_back, setup_bind_move_list, setup_bind_move_clear, setup_bind_move_reset, "MOVEMENT BINDINGS", FEEDER_BIND_MOVE, BINDING_TABLE_MOVE)
+		ETF_BIND_PAGE(page_setup_controls_shoot, setup_bind_shoot_back, setup_bind_shoot_list, setup_bind_shoot_clear, setup_bind_shoot_reset, "COMBAT BINDINGS", FEEDER_BIND_SHOOT, BINDING_TABLE_SHOOT)
+		ETF_BIND_PAGE(page_setup_controls_class, setup_bind_class_back, setup_bind_class_list, setup_bind_class_clear, setup_bind_class_reset, "CLASS ABILITY BINDINGS", FEEDER_BIND_CLASS, BINDING_TABLE_CLASS)
+		ETF_BIND_PAGE(page_setup_controls_gestures, setup_bind_gestures_back, setup_bind_gestures_list, setup_bind_gestures_clear, setup_bind_gestures_reset, "GESTURE BINDINGS", FEEDER_BIND_GESTURES, BINDING_TABLE_GESTURES)
+		ETF_BIND_PAGE(page_setup_controls_coms, setup_bind_coms_back, setup_bind_coms_list, setup_bind_coms_clear, setup_bind_coms_reset, "COMMUNICATIONS BINDINGS", FEEDER_BIND_COMS, BINDING_TABLE_COMS)
+		ETF_BIND_PAGE(page_setup_controls_misc, setup_bind_misc_back, setup_bind_misc_list, setup_bind_misc_clear, setup_bind_misc_reset, "INTERFACE & UTILITY BINDINGS", FEEDER_BIND_MISC, BINDING_TABLE_MISC)
 
 		// Setup / Class options landing
 		ETF_PAGE_PANEL(page_setup_classes)

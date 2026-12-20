@@ -803,8 +803,8 @@ itemDef { \
 	leaveFocus { setitemcolor NAME bordercolor .28 .34 .40 .65 ; } \
 }
 
-// Binding subpage: full-width controls list plus status/clear row.
-#define ETF_BIND_PAGE(PAGE, BACK_NAME, LIST_NAME, CLEAR_NAME, TITLE, FEEDER, BINDMODE) \
+// Binding subpage: full-width controls list plus status/clear/reset row.
+#define ETF_BIND_PAGE(PAGE, BACK_NAME, LIST_NAME, CLEAR_NAME, RESET_NAME, TITLE, FEEDER, BINDMODE) \
 	ETF_PAGE_PANEL(PAGE) \
 	ETF_PAGE_HEADING(PAGE, TITLE, "DOUBLE-CLICK A COMMAND TO REBIND") \
 	ETF_PAGE_BACK(PAGE, BACK_NAME, uiScript applyBindingsOnBack ; shellback) \
@@ -850,7 +850,8 @@ itemDef { \
 		textalignx 0 \
 		textaligny 3 \
 	} \
-	ETF_SETUP_LINK(PAGE, CLEAR_NAME, 400, "CLEAR SELECTED BINDING", uiScript clearBinding)
+	ETF_SETUP_LINK_AT(PAGE, CLEAR_NAME, 272, 400, 266, left, "CLEAR SELECTED BINDING", uiScript clearBinding) \
+	ETF_SETUP_LINK_AT(PAGE, RESET_NAME, 40, 400, 266, right, "RESET PAGE TO DEFAULTS", uiScript resetBindings)
 
 // Shared class page header: description, class config activation, save/load.
 #define ETF_CLASS_PAGE_HEADER(PAGE, BACK_NAME, CONFIG_NAME, SAVE_NAME, LOAD_NAME, NUM, TITLE, DESC) \
