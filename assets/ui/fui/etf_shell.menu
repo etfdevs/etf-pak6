@@ -182,37 +182,116 @@
 		ETF_PAGE_PANEL(page_play)
 		ETF_PAGE_HEADING(page_play, "PLAY", "JOIN OR HOST A GAME")
 		ETF_PAGE_BACK(page_play, play_back, shellback)
-		ETF_PAGE_BUTTON(page_play, play_browser, 104, "SERVER BROWSER", uiScript UpdateFilter ; shellpush page_play_browser play_browser_list)
-		ETF_PAGE_BUTTON(page_play, play_create, 136, "CREATE GAME", uiScript loadArenas main ; uiScript setupGameIndexMulti ; shellpush page_play_create play_create_maps)
-		ETF_PAGE_BUTTON(page_play, play_quick, 168, "QUICK CONNECT", shellpush page_play_quick play_quick_server)
-		ETF_PAGE_BUTTON(page_play, play_find, 200, "FIND A PLAYER", shellpush page_play_find play_find_name)
+		ETF_SETUP_HUB_ROW(page_play, play_browser, 104, "SERVER BROWSER", "Browse internet and favorite servers, then join", uiScript UpdateFilter ; shellpush page_play_browser play_browser_list)
+		ETF_SETUP_HUB_ROW(page_play, play_create, 146, "CREATE GAME", "Host a local or dedicated match on a map and mode", uiScript loadArenas main ; uiScript setupGameIndexMulti ; shellpush page_play_create play_create_maps)
+		itemDef {
+			group page_play
+			cvarTest "ui_shell_page"
+			showCvar { page_play }
+			name "play_training"
+			rect 272 188 40 32
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_BUTTON
+			text ""
+			backcolor .055 .070 .090 .65
+			style WINDOW_STYLE_FILLED
+			border WINDOW_BORDER_FULL
+			bordercolor .20 .26 .32 .55
+			cvarTest "ui_shell_page"
+			disableCvar { page_play }
+			noPulseOnFocus
+			tooltip "Offline training against bots is coming soon"
+		}
+		itemDef {
+			group page_play
+			cvarTest "ui_shell_page"
+			showCvar { page_play }
+			rect 284 188 40 32
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "TRAINING"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 17
+			textscale .27
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .45 .48 .52 1
+		}
+		itemDef {
+			group page_play
+			cvarTest "ui_shell_page"
+			showCvar { page_play }
+			rect 284 188 40 32
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "Practice offline against bots - coming soon"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 28
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .38 .43 .49 1
+		}
+		ETF_SETUP_HUB_ROW(page_play, play_quick, 230, "QUICK CONNECT", "Connect directly to a server address and port", shellpush page_play_quick play_quick_server)
+		ETF_SETUP_HUB_ROW(page_play, play_find, 272, "FIND A PLAYER", "Search online servers for a player's name", shellpush page_play_find play_find_name)
 		itemDef {
 			group page_play
 			cvarTest "ui_shell_page"
 			showCvar { page_play }
 			name "play_reconnect"
-			rect 272 232 40 26
+			rect 272 314 40 32
 			layout stretch top
 			visible MENU_TRUE
 			type ITEM_TYPE_BUTTON
-			text "RECONNECT LAST"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 14
-			textaligny 19
-			textscale .38
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor .80 .84 .88 1
-			backcolor .070 .088 .110 .70
+			text ""
+			backcolor .055 .070 .090 .65
 			style WINDOW_STYLE_FILLED
 			border WINDOW_BORDER_FULL
 			bordercolor .20 .26 .32 .55
 			disableEmptyCvar "cl_reconnectArgs"
 			noPulseOnFocus
 			action { uiScript reconnect }
-			onFocus { setitemcolor play_reconnect forecolor .93 .90 .84 1 ; setitemcolor play_reconnect backcolor .77 .23 .20 .24 ; setitemcolor play_reconnect bordercolor .77 .23 .20 .65 ; }
-			mouseEnter { setitemcolor play_reconnect forecolor .93 .90 .84 1 ; setitemcolor play_reconnect backcolor .77 .23 .20 .24 ; setitemcolor play_reconnect bordercolor .77 .23 .20 .65 ; }
-			mouseExit { setitemcolor play_reconnect forecolor .80 .84 .88 1 ; setitemcolor play_reconnect backcolor .070 .088 .110 .70 ; setitemcolor play_reconnect bordercolor .20 .26 .32 .55 ; }
-			leaveFocus { setitemcolor play_reconnect forecolor .80 .84 .88 1 ; setitemcolor play_reconnect backcolor .070 .088 .110 .70 ; setitemcolor play_reconnect bordercolor .20 .26 .32 .55 ; }
+			onFocus { setitemcolor play_reconnect backcolor .77 .23 .20 .24 ; setitemcolor play_reconnect bordercolor .77 .23 .20 .65 ; }
+			mouseEnter { setitemcolor play_reconnect backcolor .77 .23 .20 .24 ; setitemcolor play_reconnect bordercolor .77 .23 .20 .65 ; }
+			mouseExit { setitemcolor play_reconnect backcolor .055 .070 .090 .65 ; setitemcolor play_reconnect bordercolor .20 .26 .32 .55 ; }
+			leaveFocus { setitemcolor play_reconnect backcolor .055 .070 .090 .65 ; setitemcolor play_reconnect bordercolor .20 .26 .32 .55 ; }
+		}
+		itemDef {
+			group page_play
+			cvarTest "ui_shell_page"
+			showCvar { page_play }
+			rect 284 314 40 32
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "RECONNECT LAST"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 17
+			textscale .27
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .93 .90 .84 1
+			disableEmptyCvar "cl_reconnectArgs"
+		}
+		itemDef {
+			group page_play
+			cvarTest "ui_shell_page"
+			showCvar { page_play }
+			rect 284 314 40 32
+			layout stretch top
+			visible MENU_TRUE
+			decoration
+			text "Rejoin the last server you connected to"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 0
+			textaligny 28
+			textscale .18
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
+			disableEmptyCvar "cl_reconnectArgs"
 		}
 
 		// Play / Server Browser
@@ -307,6 +386,7 @@
 			maxchars 32
 			maxPaintChars 32
 			cvar "ui_browserGameIndexFilter"
+			tooltip "Filter by game index; comma-separated values are supported"
 			text ""
 			textalign ITEM_ALIGN_LEFT
 			textalignx 78
@@ -340,101 +420,18 @@
 			forecolor .52 .57 .63 1
 		}
 
-		itemDef {
-			group page_play_browser
-			cvarTest "ui_shell_page"
-			showCvar { page_play_browser }
-			name "play_browser_empty"
-			rect 272 164 13 13
-			layout left top
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			cvar "ui_browserShowEmpty"
-			text "EMPTY"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 0
-			textaligny 11
-			textscale .19
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor .72 .76 .80 1
-			action { uiScript RefreshFilter }
-		}
-
-		itemDef {
-			group page_play_browser
-			cvarTest "ui_shell_page"
-			showCvar { page_play_browser }
-			name "play_browser_full"
-			rect 336 164 13 13
-			layout left top
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			cvar "ui_browserShowFull"
-			text "FULL"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 0
-			textaligny 11
-			textscale .19
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor .72 .76 .80 1
-			action { uiScript RefreshFilter }
-		}
-
-		itemDef {
-			group page_play_browser
-			cvarTest "ui_shell_page"
-			showCvar { page_play_browser }
-			name "play_browser_clearfilters"
-			rect 380 163 44 15
-			layout left top
-			visible MENU_TRUE
-			type ITEM_TYPE_BUTTON
-			text "CLEAR"
-			textalign ITEM_ALIGN_CENTER
-			textalignx 22
-			textaligny 9.75
-			textscale .16
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor .80 .84 .88 1
-			backcolor .085 .105 .13 1
-			style WINDOW_STYLE_FILLED
-			border WINDOW_BORDER_FULL
-			bordercolor .28 .34 .40 .65
-			tooltip "Clear search and reset all browser filters"
-			noPulseOnFocus
-			action { uiScript ClearFilters }
-			onFocus { setitemcolor play_browser_clearfilters forecolor .93 .90 .84 1 ; setitemcolor play_browser_clearfilters backcolor .77 .23 .20 .28 ; setitemcolor play_browser_clearfilters bordercolor .77 .23 .20 .75 ; }
-			mouseEnter { setitemcolor play_browser_clearfilters forecolor .93 .90 .84 1 ; setitemcolor play_browser_clearfilters backcolor .77 .23 .20 .28 ; setitemcolor play_browser_clearfilters bordercolor .77 .23 .20 .75 ; }
-			mouseExit { setitemcolor play_browser_clearfilters forecolor .80 .84 .88 1 ; setitemcolor play_browser_clearfilters backcolor .085 .105 .13 1 ; setitemcolor play_browser_clearfilters bordercolor .28 .34 .40 .65 ; }
-			leaveFocus { setitemcolor play_browser_clearfilters forecolor .80 .84 .88 1 ; setitemcolor play_browser_clearfilters backcolor .085 .105 .13 1 ; setitemcolor play_browser_clearfilters bordercolor .28 .34 .40 .65 ; }
-		}
-
-		itemDef {
-			group page_play_browser
-			cvarTest "ui_shell_page"
-			showCvar { page_play_browser }
-			name "play_browser_pass"
-			rect 272 180 13 13
-			layout left top
-			visible MENU_TRUE
-			type ITEM_TYPE_CHECKBOX
-			cvar "ui_browserShowPasswordProtected"
-			text "PASSWORD"
-			textalign ITEM_ALIGN_LEFT
-			textalignx 0
-			textaligny 11
-			textscale .19
-			textstyle ITEM_TEXTSTYLE_NORMAL
-			forecolor .72 .76 .80 1
-			action { uiScript RefreshFilter }
-		}
-
+		ETF_BROWSER_FILTER(page_play_browser, play_browser_maxping, 272, 186, 88, "ui_browserMaxPing", "LATENCY", { "ANY" 0 "< 50" 50 "< 100" 100 "< 150" 150 "< 200" 200 "< 300" 300 }, "Only show servers below the selected latency")
+		ETF_BROWSER_FILTER(page_play_browser, play_browser_password_filter, 366, 186, 96, "ui_browserShowPasswordProtected", "PASSWORD", { "ANY" 1 "NO" 0 "YES" 2 }, "Filter by password protection: Any, No, or Yes (required)")
+		ETF_BROWSER_FILTER(page_play_browser, play_browser_pure, 468, 186, 76, "ui_browserPureFilter", "PURE", { "ANY" 0 "PURE" 1 "UNPURE" 2 }, "Filter pure or unpure servers")
+		ETF_BAR_BUTTON(page_play_browser, play_browser_clearfilters, 550, 186, 50, 25, "CLEAR", "Clear search and reset all browser filters", uiScript ClearFilters)
+		ETF_BROWSER_FILTER(page_play_browser, play_browser_players, 272, 210, 148, "ui_browserPlayersFilter", "PLAYERS", { "ANY" 0 "NOT EMPTY" 1 "NOT FULL" 2 "HAS HUMANS" 3 }, "Filter servers by player count or humans")
+		ETF_BROWSER_FILTER(page_play_browser, play_browser_bots, 426, 210, 92, "ui_browserBotsFilter", "BOTS", { "ANY" 0 "HAS BOTS" 1 "NO BOTS" 2 }, "Filter servers with or without bots")
 		itemDef {
 			group page_play_browser
 			cvarTest "ui_shell_page"
 			showCvar { page_play_browser }
 			name "play_browser_redirect"
-			rect 350 180 13 13
+			rect 526 211 13 13
 			layout left top
 			visible MENU_TRUE
 			type ITEM_TYPE_CHECKBOX
@@ -482,7 +479,7 @@
 			cvarTest "ui_shell_page"
 			showCvar { page_play_browser }
 			name "play_browser_list"
-			rect 272 196 40 180
+			rect 272 234 40 142
 			layout stretch top
 			visible MENU_TRUE
 			type ITEM_TYPE_LISTBOX
@@ -492,7 +489,7 @@
 			feeder FEEDER_SERVERS
 			flexcolumns
 			columnmap { 5 7 0 1 2 3 }
-			columnsortkeys { -1 -1 0 1 2 3 }
+			columnsortkeys { -1 -1 0 1 2 4 }
 			columns 6	0 -28 4
 					0 -34 4
 					0 60 40
@@ -587,6 +584,25 @@
 			action { uiScript JoinServer }
 			onFocus { setitemcolor play_browser_password bordercolor .77 .23 .20 .8 ; }
 			leaveFocus { setitemcolor play_browser_password bordercolor .28 .34 .40 .65 ; }
+		}
+
+		itemDef {
+			group page_play_browser
+			cvarTest "ui_shell_page"
+			showCvar { page_play_browser }
+			name "play_browser_status"
+			rect 272 427 40 12
+			layout stretch top
+			visible MENU_TRUE
+			type ITEM_TYPE_TEXT
+			decoration
+			cvar "ui_browserStatus"
+			textalign ITEM_ALIGN_LEFT
+			textalignx 2
+			textaligny 10
+			textscale .16
+			textstyle ITEM_TEXTSTYLE_NORMAL
+			forecolor .52 .57 .63 1
 		}
 
 		// Play / Quick Connect

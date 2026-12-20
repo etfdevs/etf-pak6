@@ -249,6 +249,39 @@ itemDef { \
 	leaveFocus { setitemcolor NAME forecolor .80 .84 .88 1 ; setitemcolor NAME backcolor .085 .105 .13 1 ; setitemcolor NAME bordercolor .28 .34 .40 .65 ; } \
 }
 
+// Compact fixed-width multi selector used by the server browser filter rows.
+#define ETF_BROWSER_FILTER(PAGE, NAME, X, Y, W, CVAR, LABEL, VALUES, DETAIL) \
+itemDef { \
+	group PAGE \
+	cvarTest "ui_shell_page" \
+	showCvar { PAGE } \
+	name NAME \
+	rect X Y W 20 \
+	layout left top \
+	visible MENU_TRUE \
+	type ITEM_TYPE_MULTI \
+	cvar CVAR \
+	text LABEL \
+	textalign ITEM_ALIGN_LEFT \
+	textalignx 4 \
+	textaligny 15 \
+	textscale .19 \
+	textstyle ITEM_TEXTSTYLE_NORMAL \
+	forecolor .82 .86 .90 1 \
+	backcolor .055 .070 .090 .55 \
+	style WINDOW_STYLE_FILLED \
+	border WINDOW_BORDER_FULL \
+	bordercolor .20 .26 .32 .55 \
+	tooltip DETAIL \
+	noPulseOnFocus \
+	cvarFloatList VALUES \
+	action { uiScript RefreshFilter } \
+	onFocus { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; setitemcolor NAME bordercolor .77 .23 .20 .65 ; } \
+	mouseEnter { setitemcolor NAME forecolor .93 .90 .84 1 ; setitemcolor NAME backcolor .77 .23 .20 .24 ; setitemcolor NAME bordercolor .77 .23 .20 .65 ; } \
+	mouseExit { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; setitemcolor NAME bordercolor .20 .26 .32 .55 ; } \
+	leaveFocus { setitemcolor NAME forecolor .82 .86 .90 1 ; setitemcolor NAME backcolor .055 .070 .090 .55 ; setitemcolor NAME bordercolor .20 .26 .32 .55 ; } \
+}
+
 // Small muted heading used to group settings rows.
 #define ETF_SETTING_SECTION(PAGE, Y, LABEL) \
 itemDef { \
